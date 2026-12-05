@@ -6,5 +6,8 @@
   "description": "Pure TypeScript slot engine: seeded RNG, grid generation, evaluators, spin pipeline, state machine. No DOM, timers or rendering.",
   "exports": {
     ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@sgpt/schema": "workspace:*"
   }
 }

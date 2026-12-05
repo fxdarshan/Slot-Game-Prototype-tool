@@ -459,6 +459,7 @@ Stage
 └── DevOverlays (safe areas, device frames, grid coordinates, FPS)
 ```
 
+- **Phase 1 note:** the HUD is React, laid under the stage (decision D11). The standalone player gets its own HUD in Phase 2.
 - **Design resolution**: 1920×1080 landscape and 1080×1920 portrait. Each layout zone is defined as a rectangle in design units and can be dragged in the *Look & Feel* panel.
 - **Symbol pooling** keeps garbage collection low during fast spins and long tumble chains.
 - **Reel motion**: a strip scrolls with motion blur placeholders; stops use configurable easing, bounce, stagger and anticipation slowdown.

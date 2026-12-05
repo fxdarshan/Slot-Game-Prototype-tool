@@ -2,6 +2,18 @@
 
 All notable changes to the Slot Game Prototype Tool. Dates are in IST.
 
+## [0.1.0] — 2026-12-06 · Phase 1: Foundations, "It spins"
+
+### Added
+- **Playable greybox game in the studio**: Classic 5×3 · 20 lines and 243 Ways templates.
+- Engine: seeded RNG, weighted reels, lines / ways / scatter evaluators, spin pipeline with hooks, max-win cap, replayable sessions.
+- Presenter: PixiJS stage with placeholder symbols, spinning reels with staggered bouncy stops, win lines, frames, count-up and win cycling.
+- Studio: play controls (space bar spins, press again to hurry, auto), replay last spin, speed ¼×–2×, greybox / colour-coded looks, live timing sliders, event timeline, session stats, read-only setup panels, quick RTP estimate.
+- Tests: 92 unit, engine and golden tests; 3 browser tests including 200 auto-spins.
+
+### Changed
+- Direction A · Midnight Studio confirmed as the studio look (D8).
+
 ## [0.0.1] — 2026-12-06 · Phase 0: Setup and decisions
 
 ### Added

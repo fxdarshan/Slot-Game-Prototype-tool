@@ -2,4 +2,4 @@
 
 GameConfig Zod schemas, defaults, migrations and validation rules.
 
-Design: [`docs/architecture.md`](../../docs/architecture.md) (§6). Planned for Phase 1.
+Design: [`docs/architecture.md`](../../docs/architecture.md) (§6). Built in Phase 1.

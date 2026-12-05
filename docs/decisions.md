@@ -11,8 +11,10 @@ Decisions that change what gets built. **Provisional** means the default from th
 | D5 | Branding on exports | Neutral; studio name can be set in settings | Provisional (default) | Darshan | 2026-12-06 | Phase 2 |
 | D6 | Audience for shared demos | Internal first; a "clean client export" option in Phase 2 | Provisional (default) | Darshan | 2026-12-06 | Phase 2 |
 | D7 | First real test game | *The Lost Gold Train*, once its GDD and pay table are shared | Provisional (default) | Darshan | 2026-12-06 | Phase 3 |
-| D8 | Studio visual direction | A · Midnight Studio (see `design/visual-directions.html`) | Provisional (recommended) | Darshan | 2026-12-06 | Phase 1 |
+| D8 | Studio visual direction | A · Midnight Studio (see `design/visual-directions.html`) | Confirmed | Darshan | 2026-12-06 | Phase 1 |
 | D9 | Repo layout | pnpm monorepo: `apps/` (studio, player) + `packages/` (schema, engine, features, presenter, simulator, manifest, templates) | Decided | Claude | 2026-12-06 | All |
+| D11 | Phase 1 HUD | The player HUD (balance, bet, spin, win, auto) is React under the stage, not drawn in Pixi. The standalone player gets its own HUD in Phase 2. | Decided | Claude | 2026-12-06 | Phase 1–2 |
+| D12 | Starter template maths | Classic lines ≈ 92.5% RTP, a win 1 spin in 3.0; 243 Ways ≈ 94%, 1 in 3.1 (1M spins). Demo maths only. | Decided | Claude | 2026-12-06 | Phase 1 |
 | D10 | Tooling versions | Node 22+, pnpm 10, TypeScript 5.9, Vite 7, React 19, Tailwind 4, Vitest 4, Playwright | Decided | Claude | 2026-12-06 | All |
 
 ## How to change a decision

@@ -15,7 +15,8 @@
     "@sgpt/schema": "workspace:*",
     "@sgpt/templates": "workspace:*",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.0",

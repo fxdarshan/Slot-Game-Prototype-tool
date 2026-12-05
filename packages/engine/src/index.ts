@@ -1,9 +1,13 @@
 /**
- * @sgpt/engine
- *
- * Pure TypeScript slot engine: seeded RNG, grid generation, evaluators, spin pipeline, state machine. No DOM, timers or rendering.
- * See architecture.md §7. First real code lands in Phase 1 (docs/implementation_plan.md).
+ * @sgpt/engine — pure TypeScript slot engine (architecture.md §7, ADR 002).
+ * No DOM, timers or rendering: it returns SpinResults made of ordered events.
  */
+export * from "./types";
+export * from "./rng";
+export * from "./evaluate";
+export * from "./pipeline";
+export * from "./session";
+
 export const packageInfo = {
   name: "@sgpt/engine",
   implementedInPhase: 1,

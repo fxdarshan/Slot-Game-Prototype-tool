@@ -1,6 +1,6 @@
 # Design tokens
 
-> **Status: provisional.** Direction A "Midnight Studio" is applied until a direction is chosen (decision D8 in [`../decisions.md`](../decisions.md)). Compare the directions in [`visual-directions.html`](./visual-directions.html).
+> **Status: confirmed.** Direction A "Midnight Studio" (decision D8 in [`../decisions.md`](../decisions.md)). The other directions are kept for reference in [`visual-directions.html`](./visual-directions.html).
 >
 > Code copy: `apps/studio/src/app/theme.css` (Tailwind v4 `@theme`). Change a value here first, then in the code.
 

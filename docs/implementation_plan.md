@@ -63,6 +63,8 @@ Task IDs (for example `P2-WP3-T4`) are used in commit messages and the progress 
 
 ## 3. Phase 0 — Setup and decisions (2–3 days)
 
+> **Status:** complete (6 Dec 2026).
+
 ### Goal
 Settle the choices that change the build, so Phase 1 runs without rework.
 
@@ -100,6 +102,8 @@ Decisions log (`docs/decisions.md`), visual direction mock-up, a working empty r
 ---
 
 ## 4. Phase 1 — Foundations: "It spins" (1.5–2 weeks)
+
+> **Status (6 Dec 2026):** built and tested; awaiting the demo-checkpoint review. See [`progress.md`](./progress.md).
 
 ### Goal
 Prove the core architecture from start to finish: config → engine → events → presenter → screen. The result is a greybox 5×3 lines game that spins, pays and shows wins, running inside the studio shell. There is no editing yet.

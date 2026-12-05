@@ -1,9 +1,12 @@
 /**
- * @sgpt/schema
- *
- * GameConfig Zod schemas, defaults, migrations and validation rules.
- * See architecture.md §6. First real code lands in Phase 1 (docs/implementation_plan.md).
+ * @sgpt/schema — GameConfig schemas, defaults, validation and compilation.
+ * See architecture.md §6.
  */
+export * from "./config";
+export * from "./validate";
+export * from "./compile";
+export * from "./migrate";
+
 export const packageInfo = {
   name: "@sgpt/schema",
   implementedInPhase: 1,

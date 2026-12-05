@@ -2,7 +2,15 @@
 
 A no-code studio that turns a slot game setup (grid, symbols, pay table, spin type, features and a little maths) into a **playable demo with placeholder art**. The team can see the game working, and tweak it, before production begins. It is built for artists and animators, not as a coding tool.
 
-> **Status:** Phase 0 complete (setup and decisions). The studio opens as an empty shell; the first playable game arrives in Phase 1.
+> **Status:** Phase 1 complete, awaiting the feel review. The studio plays a greybox 5×3 lines game and a 243 Ways game. Editing the game setup arrives in Phase 2.
+
+## Try it
+
+- Press **Spin** or the **space bar**. Press again mid-spin to hurry.
+- **Test & review** (right): replay the last spin, change speed (¼× to 2×), switch Greybox / Colour-coded.
+- **Spin** panel (left): try reel and win timings live.
+- Switch template at the top: Classic 5×3 · 20 lines or 243 Ways.
+- Add `?speed=4` to the address to start at a faster speed.
 
 ## Documents
 
@@ -48,10 +56,10 @@ apps/
   studio/        Editor: setup panels around a live game stage (React + Tailwind)
   player/        Standalone player, built to ONE html file for sharing
 packages/
-  schema/        GameConfig schemas, defaults, migrations, validation      (Phase 1)
-  engine/        Pure TS slot engine: RNG, evaluators, spin pipeline       (Phase 1)
-  presenter/     Timeline player, PixiJS stage, placeholders, asset swap   (Phase 1)
-  templates/     Starter games                                             (Phase 1)
+  schema/        GameConfig schemas, defaults, migrations, validation      ✅ Phase 1
+  engine/        Pure TS slot engine: RNG, evaluators, spin pipeline       ✅ Phase 1
+  presenter/     Timeline player, PixiJS stage, placeholders, asset swap   ✅ Phase 1
+  templates/     Starter games                                             ✅ Phase 1
   features/      Feature modules: free spins, wilds, Hold & Win…           (Phase 2+)
   simulator/     Web Worker stats runner (demo maths)                      (Phase 2+)
   manifest/      Asset & animation list generator                          (Phase 3)

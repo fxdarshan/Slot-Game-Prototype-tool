@@ -6,5 +6,11 @@
   "description": "Timeline player, PixiJS scene graph, placeholder generator and asset resolver.",
   "exports": {
     ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@sgpt/engine": "workspace:*",
+    "@sgpt/schema": "workspace:*",
+    "gsap": "^3.15.1",
+    "pixi.js": "^8.23.0"
   }
 }
