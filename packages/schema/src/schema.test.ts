@@ -37,7 +37,7 @@ describe("validation messages are plain language", () => {
     if (c.paySystem.type === "lines") c.paySystem.lines[6] = [0, 1, 2, 3, 0];
     const r = parseConfig(c);
     expect(r.ok).toBe(false);
-    expect(r.issues[0]?.message).toBe("Line 7 goes to row 4 on reel 4, outside a 3-row grid.");
+    expect(r.issues[0]?.message).toBe("Line 7 goes to row 4 on reel 4, outside a 3-row reel.");
     expect(r.issues[0]?.path).toEqual(["paySystem", "lines", 6, 3]);
   });
 

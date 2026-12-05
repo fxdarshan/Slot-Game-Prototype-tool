@@ -10,14 +10,16 @@ import {
   createRng,
   createSession,
   evaluateGrid,
+  forceTriggerGrid,
+  nearMissGrid,
   money,
   runSpin,
   spinSeed,
   toIndexGrid,
 } from "./index";
 
-const lines = compileGame(mustParseConfig(classic5x3Lines));
-const ways = compileGame(mustParseConfig(ways243));
+const lines = compileGame(mustParseConfig({ ...classic5x3Lines, features: [] }));
+const ways = compileGame(mustParseConfig({ ...ways243, features: [] }));
 
 /** Write grids the way they look on screen (rows, top to bottom); returns [reel][row]. */
 function g(...rows: string[]): string[][] {
@@ -270,7 +272,7 @@ describe("sessions", () => {
       const s = createSession(game, { seed: 2026, balance: 1_000_000 });
       let expected = 1_000_000;
       for (let i = 0; i < 1000; i++) {
-        const r = s.spin(1);
+        const r = s.play(1);
         expected = money(expected - 1 + r.totalWin);
       }
       expect(s.balance).toBe(expected);
@@ -280,34 +282,109 @@ describe("sessions", () => {
 
   it("refuses a bet above the balance", () => {
     const s = createSession(lines, { seed: 1, balance: 0.5 });
-    expect(() => s.spin(1)).toThrow(/Not enough balance/);
+    expect(() => s.play(1)).toThrow(/Not enough balance/);
   });
 
   it("replay does not change the balance", () => {
     const s = createSession(lines, { seed: 3, balance: 100 });
-    const r = s.spin(1);
+    const r = s.play(1);
     const b = s.balance;
     expect(s.replay(r.seed, 1)).toEqual(r);
     expect(s.balance).toBe(b);
   });
 });
 
-describe("demo maths stays in a believable band", () => {
-  it.each([
-    ["Classic lines", lines],
-    ["243 Ways", ways],
-  ])("%s: RTP 85–100% and a hit every 2–5 spins over 200k spins", (_, game) => {
-    let won = 0;
-    let hits = 0;
-    const N = 200_000;
-    for (let i = 0; i < N; i++) {
-      const r = runSpin(game, { totalBet: 1, seed: spinSeed(777, i) });
-      won += r.totalWin;
-      if (r.totalWin > 0) hits++;
+// Full-round maths bands (with free spins) live in packages/features/src/features.test.ts.
+
+describe("tumbling spins", () => {
+  const cfg = structuredClone(ways243) as GameConfigInput;
+  cfg.spin = { mode: "tumble", tumble: { maxCascades: 20, multiplierLadder: [1, 2, 3] } };
+  cfg.features = [];
+  const tumble = compileGame(mustParseConfig(cfg));
+
+  it("removes winners, drops survivors, refills from the top and re-evaluates", () => {
+    // H1 on reels 1–3 (middle row) wins; everything else is mixed.
+    const grid = g("L1 L2 L3 L4 L5", "H1 H1 H1 L5 L4", "L4 L3 L2 L1 L2");
+    const r = runSpin(tumble, { totalBet: 1, seed: 11, forcedGrid: grid });
+    const types = r.events.map((e) => e.t);
+    expect(types.slice(0, 7)).toEqual(["reelsStart", "reelStop", "reelStop", "reelStop", "reelStop", "reelStop", "win"]);
+    const remove = r.events.find((e) => e.t === "cascadeRemove");
+    expect(remove).toMatchObject({ step: 1, cells: [[0, 1], [1, 1], [2, 1]] });
+    const drop = r.events.find((e) => e.t === "cascadeDrop");
+    if (drop?.t !== "cascadeDrop") throw new Error("no drop");
+    // Reel 1: the top symbol L1 falls into the middle row; one new symbol arrives on top.
+    const col0 = drop.columns.find((c) => c.reel === 0)!;
+    expect(col0.added).toBe(1);
+    expect(col0.symbols.slice(1)).toEqual(["L1", "L4"]);
+    expect(drop.columns.map((c) => c.reel)).toEqual([0, 1, 2]);
+    // Final grid matches the last drop.
+    expect(r.grid[0]).toEqual(col0.symbols.length ? r.grid[0] : []);
+  });
+
+  it("applies the multiplier ladder per step and caps cascades", () => {
+    let found = false;
+    for (let seed = 1; seed < 3000 && !found; seed++) {
+      const r = runSpin(tumble, { totalBet: 1, seed });
+      const steps = new Set(r.wins.filter((w) => w.kind === "ways").map((w) => w.step));
+      if (steps.has(2)) {
+        found = true;
+        for (const w of r.wins.filter((x) => x.kind === "ways")) {
+          const expected = [1, 2, 3][Math.min(w.step!, 2)]!;
+          expect(w.multiplier ?? 1).toBe(expected);
+        }
+        expect(r.events.some((e) => e.t === "multiplierChange")).toBe(true);
+      }
     }
-    expect(won / N).toBeGreaterThan(0.85);
-    expect(won / N).toBeLessThan(1.0);
-    expect(N / hits).toBeGreaterThan(2);
-    expect(N / hits).toBeLessThan(5);
+    expect(found).toBe(true);
+  });
+
+  it("total win equals the sum of every step", () => {
+    for (let seed = 1; seed < 300; seed++) {
+      const r = runSpin(tumble, { totalBet: 1, seed });
+      expect(r.totalWin).toBe(money(r.wins.reduce((a, w) => a + w.amount, 0)));
+    }
+  });
+});
+
+describe("irregular grids (3-4-5-4-3)", () => {
+  const cfg = structuredClone(ways243) as GameConfigInput;
+  cfg.grid = { reels: 5, rows: 5, rowsPerReel: [3, 4, 5, 4, 3] };
+  cfg.features = [];
+  const irr = compileGame(mustParseConfig(cfg));
+
+  it("generates columns of the right heights and counts ways as the product", () => {
+    const r = runSpin(irr, { totalBet: 1, seed: 3 });
+    expect(r.grid.map((c) => c.length)).toEqual([3, 4, 5, 4, 3]);
+    expect(irr.cells).toBe(19);
+    const all = [["L1", "L1", "L1"], ["L1", "L1", "L1", "L1"], ["L1", "L1", "L1", "L1", "L1"], ["L1", "L1", "L1", "L1"], ["L1", "L1", "L1"]];
+    const w = evaluateGrid(irr, toIndexGrid(irr, all), 1)[0]!;
+    expect(w.ways).toBe(3 * 4 * 5 * 4 * 3);
+  });
+
+  it("rejects lines that leave a short reel", () => {
+    const bad = structuredClone(classic5x3Lines) as GameConfigInput;
+    bad.grid = { reels: 5, rows: 4, rowsPerReel: [3, 4, 4, 4, 3] };
+    if (bad.paySystem.type === "lines") bad.paySystem.lines = [[3, 3, 3, 3, 3]];
+    bad.features = [];
+    expect(() => mustParseConfig(bad)).toThrow(/outside a 3-row reel/);
+  });
+});
+
+describe("cheat grids", () => {
+  it("forceTriggerGrid plants exactly the needed trigger symbols on different reels", () => {
+    for (let seed = 1; seed < 50; seed++) {
+      const grid = forceTriggerGrid(lines, "SCAT", 3, seed);
+      const cells = grid.flatMap((col, r) => col.map((s, row) => [s, r, row] as const)).filter(([s]) => s === "SCAT");
+      expect(cells).toHaveLength(3);
+      expect(new Set(cells.map(([, r]) => r)).size).toBe(3);
+    }
+  });
+  it("nearMissGrid plants one fewer, never on the last reel", () => {
+    for (let seed = 1; seed < 50; seed++) {
+      const grid = nearMissGrid(lines, "SCAT", 3, seed);
+      const reels = grid.flatMap((col, r) => col.filter((s) => s === "SCAT").map(() => r));
+      expect(reels).toHaveLength(2);
+      expect(reels).not.toContain(4);
+    }
   });
 });

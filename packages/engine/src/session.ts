@@ -1,32 +1,40 @@
 import type { CompiledGame } from "@sgpt/schema";
 import { money } from "./evaluate";
-import { runSpin, type HookMap } from "./pipeline";
+import type { HookMap } from "./pipeline";
 import { spinSeed } from "./rng";
-import type { SpinResult } from "./types";
+import { playRound, type FeatureRuntime, type RoundResult } from "./round";
 
 /**
- * A play session: balance, bet and spin history. Spin N always uses spinSeed(sessionSeed, N),
- * so a whole session is reproducible from its seed.
+ * A play session: balance and round history. Round N uses spinSeed(sessionSeed, N), so a whole
+ * session is reproducible from its seed. Free spins inside a round are paid for by the round's bet.
  */
+export interface PlayOptions {
+  forcedGrid?: string[][];
+  /** Play this exact seed instead of the next one (e.g. a seed found by a cheat search). */
+  seed?: number;
+}
+
 export interface Session {
   readonly sessionSeed: number;
   readonly balance: number;
   readonly spinCount: number;
-  readonly last: SpinResult | null;
-  /** Pay the bet, spin, add the win. Throws if the balance is too low. */
-  spin(totalBet: number, opts?: { forcedGrid?: string[][] }): SpinResult;
-  /** Re-run a spin from its seed without touching the balance (for review). */
-  replay(seed: number, totalBet: number, opts?: { forcedGrid?: string[][] }): SpinResult;
+  readonly last: RoundResult | null;
+  /** Pay the bet, play a round, add the win. Throws if the balance is too low. */
+  play(totalBet: number, opts?: PlayOptions): RoundResult;
+  /** Re-run a round from its seed without touching the balance (for review). */
+  replay(seed: number, totalBet: number, opts?: { forcedGrid?: string[][] }): RoundResult;
   setBalance(value: number): void;
 }
 
 export function createSession(
   game: CompiledGame,
-  init: { seed: number; balance: number; hooks?: HookMap },
+  init: { seed: number; balance: number; features?: FeatureRuntime[]; hooks?: HookMap },
 ): Session {
   let balance = init.balance;
   let index = 0;
-  let last: SpinResult | null = null;
+  let last: RoundResult | null = null;
+  const round = (seed: number, totalBet: number, forcedGrid?: string[][]) =>
+    playRound(game, { seed, totalBet, forcedGrid, features: init.features, hooks: init.hooks });
   return {
     sessionSeed: init.seed,
     get balance() {
@@ -38,18 +46,19 @@ export function createSession(
     get last() {
       return last;
     },
-    spin(totalBet, opts) {
+    play(totalBet, opts) {
       if (totalBet <= 0) throw new Error("Bet must be above 0.");
       if (balance < totalBet - 1e-9) throw new Error("Not enough balance for this bet.");
-      const seed = spinSeed(init.seed, index++);
+      const seed = opts?.seed ?? spinSeed(init.seed, index);
+      index++;
       balance = money(balance - totalBet);
-      const r = runSpin(game, { totalBet, seed, forcedGrid: opts?.forcedGrid, hooks: init.hooks });
+      const r = round(seed, totalBet, opts?.forcedGrid);
       balance = money(balance + r.totalWin);
       last = r;
       return r;
     },
     replay(seed, totalBet, opts) {
-      return runSpin(game, { totalBet, seed, forcedGrid: opts?.forcedGrid, hooks: init.hooks });
+      return round(seed, totalBet, opts?.forcedGrid);
     },
     setBalance(value) {
       balance = money(value);

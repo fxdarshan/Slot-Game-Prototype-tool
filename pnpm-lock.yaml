@@ -17,6 +17,9 @@ importers:
       '@sgpt/engine':
         specifier: workspace:*
         version: link:packages/engine
+      '@sgpt/features':
+        specifier: workspace:*
+        version: link:packages/features
       '@sgpt/schema':
         specifier: workspace:*
         version: link:packages/schema
@@ -116,7 +119,21 @@ importers:
         specifier: workspace:*
         version: link:../schema
 
-  packages/features: {}
+  packages/features:
+    dependencies:
+      '@sgpt/engine':
+        specifier: workspace:*
+        version: link:../engine
+      '@sgpt/schema':
+        specifier: workspace:*
+        version: link:../schema
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@sgpt/templates':
+        specifier: workspace:*
+        version: link:../templates
 
   packages/manifest: {}
 

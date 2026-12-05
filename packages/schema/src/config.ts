@@ -1,11 +1,12 @@
 import { z } from "zod";
 
 /**
- * GameConfig v1 — the single source of truth for a game (architecture.md §6, ADR 005).
- * Phase 1 covers: fixed grid, lines or ways, regular/wild/scatter symbols, weights,
- * normal spins and the timing profile. Later phases extend this schema and add migrations.
+ * GameConfig — the single source of truth for a game (architecture.md §6, ADR 005).
+ * v1 (Phase 1): fixed grid, lines/ways, regular/wild/scatter, weights, normal spins, timing.
+ * v2 (Phase 2): irregular grids, tumbling spins, stop order, anticipation, feature modules,
+ *               win tiers, highlight style, layout zones.
  */
-export const SCHEMA_VERSION = 1 as const;
+export const SCHEMA_VERSION = 2 as const;
 
 const id = z
   .string()
@@ -32,14 +33,14 @@ export type PlaceholderShape = z.infer<typeof PlaceholderShape>;
 
 export const SymbolDef = z.object({
   id,
-  name: z.string().min(1).max(40),
+  name: z.string().min(1, "Give the symbol a name").max(40),
   tier: z.enum(["low", "high", "special"]),
   kind: SymbolKind.default("regular"),
   /** Wilds only: which symbols the wild can stand in for. */
   substitutes: z.union([z.literal("all"), z.array(id)]).optional(),
   placeholder: z.object({
     shape: PlaceholderShape.default("box"),
-    color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+    color: z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a colour like #3DD6F5"),
     label: z.string().max(8).optional(),
   }),
 });
@@ -47,7 +48,10 @@ export type SymbolDef = z.infer<typeof SymbolDef>;
 
 export const GridConfig = z.object({
   reels: z.number().int().min(3).max(8),
+  /** Tallest reel. */
   rows: z.number().int().min(2).max(8),
+  /** Irregular grids (e.g. 3-4-5-4-3): rows on each reel, each ≤ rows. Omit for a regular grid. */
+  rowsPerReel: z.array(z.number().int().min(1).max(8)).optional(),
 });
 export type GridConfig = z.infer<typeof GridConfig>;
 
@@ -55,10 +59,7 @@ export const PaySystem = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("lines"),
     /** Each line lists the row index (0 = top) on every reel, left to right. */
-    lines: z
-      .array(z.array(z.number().int().min(0)))
-      .min(1)
-      .max(100),
+    lines: z.array(z.array(z.number().int().min(0))).min(1, "Add at least one line").max(100),
     bothWays: z.boolean().default(false),
   }),
   z.object({ type: z.literal("ways") }),
@@ -75,7 +76,7 @@ export const PaytableEntry = z.object({
 export type PaytableEntry = z.infer<typeof PaytableEntry>;
 
 export const BetConfig = z.object({
-  levels: z.array(z.number().positive()).min(1),
+  levels: z.array(z.number().positive()).min(1, "Add at least one bet level"),
   defaultLevel: z.number().int().min(0).default(0),
   /**
    * What paytable values multiply:
@@ -91,16 +92,40 @@ export const BetConfig = z.object({
 });
 export type BetConfig = z.infer<typeof BetConfig>;
 
+export const ReelWeights = z.array(z.record(id, z.number().min(0)));
+export type ReelWeights = z.infer<typeof ReelWeights>;
 export const ReelsConfig = z.object({
   mode: z.literal("weights"),
   /** One entry per reel: symbolId → relative weight. 0 or missing = never appears on that reel. */
-  weights: z.array(z.record(id, z.number().min(0))),
+  weights: ReelWeights,
 });
 export type ReelsConfig = z.infer<typeof ReelsConfig>;
 
 export const SpinConfig = z.object({
-  mode: z.literal("normal").default("normal"),
+  mode: z.enum(["normal", "tumble"]).default("normal"),
+  /** Order the reels stop in. */
+  stopOrder: z.enum(["ltr", "together", "random"]).default("ltr"),
+  /** Slow the remaining reels when a feature is one trigger symbol away. */
+  anticipation: z.boolean().default(true),
+  tumble: z
+    .object({
+      /** Most cascades in one spin. */
+      maxCascades: z.number().int().min(1).max(50).default(20),
+      /** Win multiplier for each cascade step: [1, 2, 3, 5] = ×1 first, ×2 after the first tumble… Empty = none. */
+      multiplierLadder: z.array(z.number().min(1).max(1000)).max(20).default([]),
+    })
+    .default({ maxCascades: 20, multiplierLadder: [] }),
 });
+export type SpinConfig = z.infer<typeof SpinConfig>;
+
+/** A feature module switched on for this game. Its config is checked by the module's own schema. */
+export const FeatureInstance = z.object({
+  id: z.string().min(1).max(40),
+  type: z.string().min(1),
+  enabled: z.boolean().default(true),
+  config: z.record(z.string(), z.unknown()).default({}),
+});
+export type FeatureInstance = z.infer<typeof FeatureInstance>;
 
 /** All presentation timings are in milliseconds unless noted. */
 export const TimingProfile = z.object({
@@ -112,17 +137,67 @@ export const TimingProfile = z.object({
   spinSpeed: z.number().min(2).max(80).default(24),
   /** 0 = hard stop, 1 = big bounce. */
   stopBounce: z.number().min(0).max(1).default(0.4),
+  /** Extra spin time per reel while anticipating a feature. */
+  anticipationMs: z.number().min(0).max(5000).default(1200),
   /** Time all wins are shown together before cycling. */
   winShowAllMs: z.number().min(0).max(10000).default(1400),
   /** Time each win is shown while cycling. */
   winCycleMs: z.number().min(200).max(10000).default(1100),
   countUpMs: z.number().min(0).max(10000).default(900),
+  /** Tumble: show the step's wins, pop them, drop the new symbols. */
+  tumbleWinMs: z.number().min(0).max(5000).default(700),
+  tumbleRemoveMs: z.number().min(0).max(3000).default(280),
+  tumbleDropMs: z.number().min(0).max(3000).default(380),
+  /** Feature intro and outro placeholder screens. */
+  featureIntroMs: z.number().min(0).max(10000).default(2200),
+  featureOutroMs: z.number().min(0).max(10000).default(2600),
 });
 export type TimingProfile = z.infer<typeof TimingProfile>;
+
+export const RectSchema = z.object({
+  x: z.number(),
+  y: z.number(),
+  w: z.number().positive(),
+  h: z.number().positive(),
+});
+export type ZoneRect = z.infer<typeof RectSchema>;
+
+export const LayoutZones = z.object({
+  /** Area the reels are fitted into. */
+  reels: RectSchema,
+  logo: RectSchema,
+});
+export type LayoutZones = z.infer<typeof LayoutZones>;
+
+export const DEFAULT_LAYOUT: { landscape: LayoutZones; portrait: LayoutZones } = {
+  landscape: { reels: { x: 300, y: 190, w: 1320, h: 760 }, logo: { x: 730, y: 48, w: 460, h: 100 } },
+  portrait: { reels: { x: 40, y: 520, w: 1000, h: 900 }, logo: { x: 240, y: 220, w: 600, h: 180 } },
+};
+
+const Tier = z.object({
+  /** Threshold as a multiple of the total bet. */
+  x: z.number().positive(),
+  /** Celebration length. */
+  ms: z.number().min(0).max(20000),
+});
 
 export const PresentationConfig = z.object({
   look: z.enum(["greybox", "colour"]).default("greybox"),
   timing: TimingProfile.default(TimingProfile.parse({})),
+  highlight: z
+    .object({
+      lines: z.boolean().default(true),
+      frames: z.boolean().default(true),
+      dim: z.boolean().default(true),
+      cycle: z.boolean().default(true),
+    })
+    .default({ lines: true, frames: true, dim: true, cycle: true }),
+  winTiers: z
+    .object({ big: Tier, mega: Tier, epic: Tier })
+    .default({ big: { x: 10, ms: 2500 }, mega: { x: 25, ms: 4000 }, epic: { x: 50, ms: 6000 } }),
+  layout: z
+    .object({ landscape: LayoutZones, portrait: LayoutZones })
+    .default(() => structuredClone(DEFAULT_LAYOUT)),
 });
 export type PresentationConfig = z.infer<typeof PresentationConfig>;
 
@@ -130,18 +205,23 @@ export const GameConfig = z.object({
   schemaVersion: z.literal(SCHEMA_VERSION),
   meta: z.object({
     id: z.string().min(1),
-    name: z.string().min(1).max(60),
+    name: z.string().min(1, "Give the game a name").max(60),
     themeNotes: z.string().max(2000).optional(),
     orientation: z.enum(["landscape", "portrait", "both"]).default("landscape"),
+    /** Set when this game was duplicated from another (for later A/B comparison). */
+    parentId: z.string().optional(),
   }),
   bet: BetConfig,
   grid: GridConfig,
   paySystem: PaySystem,
-  symbols: z.array(SymbolDef).min(2),
+  symbols: z.array(SymbolDef).min(2, "A game needs at least two symbols"),
   paytable: z.array(PaytableEntry),
   reels: ReelsConfig,
-  spin: SpinConfig.default({ mode: "normal" }),
-  presentation: PresentationConfig.default(PresentationConfig.parse({})),
+  spin: SpinConfig.default(() => SpinConfig.parse({})),
+  features: z.array(FeatureInstance).default([]),
+  /** Feature ids in trigger priority order. Missing ids come after, in list order. */
+  bonusHierarchy: z.array(z.string()).default([]),
+  presentation: PresentationConfig.default(() => PresentationConfig.parse({})),
 });
 export type GameConfig = z.infer<typeof GameConfig>;
 /** Config as written in templates and files, before defaults are filled in. */

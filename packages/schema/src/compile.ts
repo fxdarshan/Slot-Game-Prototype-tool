@@ -1,4 +1,5 @@
-import type { GameConfig, SymbolDef } from "./config";
+import type { GameConfig, ReelWeights, SymbolDef } from "./config";
+import { rowsOf } from "./validate";
 
 /**
  * CompiledGame: precomputed lookups so the engine never reads the raw config while spinning
@@ -7,12 +8,17 @@ import type { GameConfig, SymbolDef } from "./config";
 export interface CompiledGame {
   config: GameConfig;
   reels: number;
+  /** Tallest reel. */
   rows: number;
+  /** Rows on each reel (irregular grids). */
+  rowsOf: number[];
+  /** Total cells on the grid. */
+  cells: number;
   symbols: SymbolDef[];
   symbolIndex: Map<string, number>;
   /** Per reel: symbol indexes with weight > 0 and their cumulative weights. */
-  reelTables: { symbols: Int32Array; cumulative: Float64Array; total: number }[];
-  /** pays[symbol][count] = multiple of the bet unit (0 = no pay). Length per symbol = maxCount + 1. */
+  reelTables: ReelTable[];
+  /** pays[symbol][count] = multiple of the bet unit (0 = no pay). */
   pays: Float64Array[];
   /** Smallest count that pays, per symbol (Infinity if none). */
   minPayCount: number[];
@@ -24,15 +30,32 @@ export interface CompiledGame {
   lines: Int32Array[];
   bothWays: boolean;
   paySystem: GameConfig["paySystem"]["type"];
+  spinMode: GameConfig["spin"]["mode"];
 }
 
-export function compileGame(config: GameConfig): CompiledGame {
+export interface ReelTable {
+  symbols: Int32Array;
+  cumulative: Float64Array;
+  total: number;
+}
+
+export interface CompileOverrides {
+  /** Different reel weights (e.g. for free spins). */
+  weights?: ReelWeights;
+  /** Paytable rows that replace the base rows for the same symbol. */
+  paytable?: GameConfig["paytable"];
+}
+
+export function compileGame(config: GameConfig, overrides: CompileOverrides = {}): CompiledGame {
   const { reels, rows } = config.grid;
+  const rowCounts = rowsOf(config);
+  const cells = rowCounts.reduce((a, b) => a + b, 0);
   const symbols = config.symbols;
   const symbolIndex = new Map(symbols.map((s, i) => [s.id, i]));
   const n = symbols.length;
 
-  const reelTables = config.reels.weights.map((w) => {
+  const weights = overrides.weights ?? config.reels.weights;
+  const reelTables = weights.map((w) => {
     const syms: number[] = [];
     const cum: number[] = [];
     let total = 0;
@@ -47,10 +70,13 @@ export function compileGame(config: GameConfig): CompiledGame {
     return { symbols: Int32Array.from(syms), cumulative: Float64Array.from(cum), total };
   });
 
-  const maxCount = Math.max(reels, reels * rows);
+  const paytable = new Map(config.paytable.map((e) => [e.symbolId, e]));
+  for (const e of overrides.paytable ?? []) paytable.set(e.symbolId, e);
+
+  const maxCount = Math.max(reels, cells);
   const pays = symbols.map(() => new Float64Array(maxCount + 1));
   const minPayCount = symbols.map(() => Infinity);
-  for (const e of config.paytable) {
+  for (const e of paytable.values()) {
     const si = symbolIndex.get(e.symbolId);
     if (si === undefined) continue;
     for (const [k, v] of Object.entries(e.pays)) {
@@ -80,6 +106,8 @@ export function compileGame(config: GameConfig): CompiledGame {
     config,
     reels,
     rows,
+    rowsOf: rowCounts,
+    cells,
     symbols,
     symbolIndex,
     reelTables,
@@ -91,6 +119,7 @@ export function compileGame(config: GameConfig): CompiledGame {
     lines: ps.type === "lines" ? ps.lines.map((l) => Int32Array.from(l)) : [],
     bothWays: ps.type === "lines" ? ps.bothWays : false,
     paySystem: ps.type,
+    spinMode: config.spin.mode,
   };
 }
 
@@ -107,7 +136,7 @@ export function betUnit(game: CompiledGame, totalBet: number): number {
   }
 }
 
-/** Number of ways on a full grid (rows ^ reels) — shown in the UI for ways games. */
-export function waysCount(game: CompiledGame): number {
-  return game.rows ** game.reels;
+/** Number of ways on a full grid (product of rows per reel) — shown in the UI for ways games. */
+export function waysCount(game: Pick<CompiledGame, "rowsOf">): number {
+  return game.rowsOf.reduce((a, b) => a * b, 1);
 }

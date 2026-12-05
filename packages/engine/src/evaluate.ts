@@ -6,10 +6,15 @@ export const money = (x: number): number => Math.round(x * 100) / 100;
 
 /** Pay-system evaluators (architecture.md §7.4). Each returns wins for one grid. */
 export function evaluateGrid(game: CompiledGame, grid: Grid, totalBet: number): Win[] {
+  return evaluatePays(game, grid, totalBet).concat(evaluateScatters(game, grid, totalBet));
+}
+
+/** Line or ways wins only (no scatters). */
+export function evaluatePays(game: CompiledGame, grid: Grid, totalBet: number): Win[] {
   const unit = betUnit(game, totalBet);
-  const wins =
-    game.paySystem === "lines" ? evaluateLines(game, grid, unit) : evaluateWays(game, grid, unit);
-  return wins.concat(evaluateScatters(game, grid, totalBet));
+  return game.paySystem === "lines"
+    ? evaluateLines(game, grid, unit)
+    : evaluateWays(game, grid, unit);
 }
 
 // ---------- Lines ----------

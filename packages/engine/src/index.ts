@@ -7,8 +7,10 @@ export * from "./rng";
 export * from "./evaluate";
 export * from "./pipeline";
 export * from "./session";
+export * from "./round";
+export * from "./cheats";
 
 export const packageInfo = {
   name: "@sgpt/engine",
-  implementedInPhase: 1,
+  implementedInPhase: 2,
 } as const;
