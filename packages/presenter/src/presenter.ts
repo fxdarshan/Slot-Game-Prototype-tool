@@ -1,43 +1,73 @@
-import { Application, Container, Graphics, Text, type Texture } from "pixi.js";
+import { Application, Container, Graphics, Sprite, Text, type FederatedPointerEvent, type Texture } from "pixi.js";
 import { gsap } from "gsap";
-import type { CompiledGame, TimingProfile } from "@sgpt/schema";
-import type { SpinResult, Win } from "@sgpt/engine";
-import { computeLayout, DESIGN, fitToViewport, type StageLayout } from "./layout";
+import type { CompiledGame, LayoutZones, PresentationConfig, TimingProfile } from "@sgpt/schema";
+import type { Cell, RoundResult, SpinResult, Win } from "@sgpt/engine";
+import { emptyAssets, type LoadedAssets } from "./assets";
+import { computeLayout, fitToViewport, phoneVisibleArea, type Orientation, type StageLayout } from "./layout";
 import { makeSymbolTextures, type Look } from "./placeholders";
-import { Reel } from "./reel";
-import { planSpin, type SpinPlan } from "./timeline";
+import { Reel, type SymbolArt } from "./reel";
+import {
+  landedGrid,
+  planRound,
+  planSpin,
+  RETRIGGER_MS,
+  tierFor,
+  TRIGGER_MS,
+  type PlanInfo,
+  type RoundPlan,
+} from "./timeline";
 
 /**
  * The presenter turns engine results into motion (architecture.md §9, ADR 002).
- * Everything timed runs through GSAP, so setSpeed() slows or speeds the whole presentation.
+ * Everything timed runs through GSAP, so setSpeed() and setPaused() control the whole show.
  */
 export interface PresenterOptions {
-  timing: TimingProfile;
-  look: Look;
-  /** Called during the count-up with the win shown so far. */
+  presentation: PresentationConfig;
+  orientation?: Orientation;
+  /** Trigger symbol and count for anticipation and near-miss, from the first feature. */
+  anticipation?: { symbolId: string; needed: number };
+  assets?: LoadedAssets;
+  /** Running win for the HUD (round total so far). */
   onWinCount?: (value: number) => void;
+  /** Short status line, e.g. "Free spins 3 / 10". null when idle. */
+  onStatus?: (text: string | null) => void;
+}
+
+export interface Overlays {
+  safeArea: boolean;
+  device: "none" | "phone";
 }
 
 export interface Presenter {
-  present(result: SpinResult): Promise<SpinPlan>;
+  presentRound(round: RoundResult): Promise<RoundPlan>;
   /** Show a grid with no spin (e.g. on load). */
   showGrid(grid: string[][]): void;
-  /** Hurry the current spin (second press of Spin). */
+  /** Hurry the current round (second press of Spin). */
   hurry(): void;
   setSpeed(speed: number): void;
+  setPaused(paused: boolean): void;
   setTiming(timing: TimingProfile): void;
   setLook(look: Look): void;
+  setPresentation(p: PresentationConfig): void;
+  setAssets(assets: LoadedAssets): void;
+  setOverlays(o: Overlays): void;
+  /** Drag and resize the reel and logo zones. `onChange` fires on release. */
+  setLayoutEditing(on: boolean, onChange?: (zones: LayoutZones) => void): void;
+  planInfo(): PlanInfo;
   readonly busy: boolean;
   destroy(): void;
 }
 
 const ACCENT = 0x3dd6f5;
-const LINE_COLOURS = [
-  0x3dd6f5, 0xf472b6, 0x34d399, 0xfacc15, 0xa78bfa, 0xfb923c, 0x60a5fa, 0xf87171, 0x4ade80,
-  0xe879f9,
-];
+const LINE_COLOURS = [0x3dd6f5, 0xf472b6, 0x34d399, 0xfacc15, 0xa78bfa, 0xfb923c, 0x60a5fa, 0xf87171, 0x4ade80, 0xe879f9];
 const FONT = "Inter, Segoe UI, system-ui, sans-serif";
 const fmt = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+const text = (s: string, size: number, fill = 0xe6ecf5, weight: "400" | "600" | "700" | "800" = "700", spacing = 0) => {
+  const t = new Text({ text: s, style: { fontFamily: FONT, fontSize: size, fontWeight: weight, fill, letterSpacing: spacing } });
+  t.anchor.set(0.5);
+  return t;
+};
 
 export async function createPresenter(
   host: HTMLElement,
@@ -56,19 +86,37 @@ export async function createPresenter(
   host.appendChild(app.canvas);
   app.canvas.style.display = "block";
 
-  let timing = options.timing;
-  let look = options.look;
+  let pres = options.presentation;
+  let timing = pres.timing;
+  let look: Look = pres.look;
+  let assets = options.assets ?? emptyAssets();
+  const orientation: Orientation = options.orientation ?? "landscape";
   let speed = 1;
   let busy = false;
+  let hurried = false;
   let generation = 0;
-  const L: StageLayout = computeLayout(game.reels, game.rows);
+  const L: StageLayout = computeLayout(game.rowsOf, pres.layout[orientation], orientation);
+  const D = L.design;
 
-  // ---- Scene graph ----
+  // ---------- Scene graph ----------
   const root = new Container();
   app.stage.addChild(root);
-  root.addChild(drawBackground(L), drawFrame(L));
+  const bgLayer = new Container();
+  const frameLayer = new Container();
+  const reelLayer = new Container();
+  const winGfx = new Graphics();
+  const hudLayer = new Container();
+  const overlayLayer = new Container();
+  const guideLayer = new Container();
+  const editLayer = new Container();
+  root.addChild(bgLayer, frameLayer, reelLayer, winGfx, hudLayer, overlayLayer, guideLayer, editLayer);
 
-  let textures: Map<string, Texture> = makeSymbolTextures(app.renderer, game.symbols, look, L.cell);
+  let placeholders: Map<string, Texture> = makeSymbolTextures(app.renderer, game.symbols, look, L.cell);
+  const art: SymbolArt = {
+    texture: (id) => assets.images.get(`sym.${id}`) ?? placeholders.get(id)!,
+    sheet: (id, state) => assets.sheets.get(`sym.${id}.${state}`),
+  };
+
   const randomSymbolFor = (reel: number) => {
     const t = game.reelTables[reel]!;
     return () => {
@@ -78,168 +126,522 @@ export async function createPresenter(
       return game.symbols[t.symbols[i]!]!.id;
     };
   };
-  const reels = Array.from({ length: game.reels }, (_, i) => {
-    const reel = new Reel(game.rows, L.cell, L.pitch, textures, randomSymbolFor(i));
-    reel.view.position.set(L.gridX + i * L.pitch, L.gridY);
-    root.addChild(reel.view);
+  const reels = game.rowsOf.map((rows, i) => {
+    const reel = new Reel(rows, L.cell, L.pitch, art, randomSymbolFor(i));
+    reel.view.position.set(L.reelX[i]!, L.reelY[i]!);
+    reelLayer.addChild(reel.view);
     return reel;
   });
 
-  const winLayer = new Container();
-  const winGfx = new Graphics();
-  winLayer.addChild(winGfx);
-  root.addChild(winLayer);
-
+  // Labels and HUD pieces on the stage
   const label = new Container();
   const labelBg = new Graphics();
-  const labelText = new Text({
-    text: "",
-    style: { fontFamily: FONT, fontSize: 34, fontWeight: "600", fill: 0xe6ecf5 },
-  });
-  labelText.anchor.set(0.5);
+  const labelText = text("", 34, 0xe6ecf5, "600");
   label.addChild(labelBg, labelText);
-  label.position.set(DESIGN.w / 2, L.frame.y + L.frame.h + 52);
+  label.position.set(L.gridX + L.gridW / 2, Math.min(D.h - 50, L.frame.y + L.frame.h + 52));
   label.visible = false;
-  root.addChild(label);
 
   const total = new Container();
   const totalBg = new Graphics();
-  const totalText = new Text({
-    text: "",
-    style: { fontFamily: FONT, fontSize: 72, fontWeight: "800", fill: 0x04222b },
-  });
-  totalText.anchor.set(0.5);
+  const totalText = text("", 72, 0x04222b, "800");
   total.addChild(totalBg, totalText);
-  total.position.set(DESIGN.w / 2, L.gridY + L.gridH / 2);
+  total.position.set(L.gridX + L.gridW / 2, L.gridY + L.gridH / 2);
   total.visible = false;
-  root.addChild(total);
+
+  const badge = new Container();
+  const badgeBg = new Graphics();
+  const badgeText = text("", 40, 0x0b0f17, "800");
+  badge.addChild(badgeBg, badgeText);
+  badge.position.set(L.frame.x + L.frame.w - 10, L.frame.y - 6);
+  badge.visible = false;
+
+  const counter = new Container();
+  const counterBg = new Graphics();
+  const counterText = text("", 34, 0xe6ecf5, "700");
+  counter.addChild(counterBg, counterText);
+  counter.position.set(L.gridX + L.gridW / 2, Math.max(40, L.frame.y - 46));
+  counter.visible = false;
+  hudLayer.addChild(label, badge, counter, total);
+
+  function drawScene(inFeature = false) {
+    bgLayer.removeChildren().forEach((c) => c.destroy({ children: true }));
+    frameLayer.removeChildren().forEach((c) => c.destroy({ children: true }));
+    const bgTex = (inFeature && assets.images.get("bg.freeSpins")) || assets.images.get("bg.base");
+    if (bgTex) {
+      const s = new Sprite(bgTex);
+      const k = Math.max(D.w / bgTex.width, D.h / bgTex.height);
+      s.scale.set(k);
+      s.anchor.set(0.5);
+      s.position.set(D.w / 2, D.h / 2);
+      bgLayer.addChild(s);
+      const m = new Graphics().rect(0, 0, D.w, D.h).fill(0xffffff);
+      bgLayer.addChild(m);
+      s.mask = m;
+    } else {
+      bgLayer.addChild(drawPlaceholderBackground(D, inFeature));
+    }
+    const logoTex = assets.images.get("ui.logo");
+    if (logoTex) {
+      const s = new Sprite(logoTex);
+      const k = Math.min(L.logo.w / logoTex.width, L.logo.h / logoTex.height);
+      s.scale.set(k);
+      s.anchor.set(0.5);
+      s.position.set(L.logo.x + L.logo.w / 2, L.logo.y + L.logo.h / 2);
+      bgLayer.addChild(s);
+    } else {
+      bgLayer.addChild(drawLogoZone(L.logo));
+    }
+    const frameTex = assets.images.get("ui.frame");
+    if (frameTex) {
+      const s = new Sprite(frameTex);
+      const pad = L.cell * 0.18;
+      s.position.set(L.frame.x - pad, L.frame.y - pad);
+      s.width = L.frame.w + pad * 2;
+      s.height = L.frame.h + pad * 2;
+      frameLayer.addChild(s);
+    } else {
+      frameLayer.addChild(drawFrame(L, game.rowsOf));
+    }
+  }
+  drawScene();
 
   const resize = () => {
-    const f = fitToViewport(
-      app.renderer.width / app.renderer.resolution,
-      app.renderer.height / app.renderer.resolution,
-    );
+    const f = fitToViewport(app.renderer.width / app.renderer.resolution, app.renderer.height / app.renderer.resolution, D);
     root.scale.set(f.scale);
     root.position.set(f.x, f.y);
   };
   app.renderer.on("resize", resize);
   resize();
 
-  // ---- Helpers ----
-  const wait = (ms: number) => new Promise<void>((res) => gsap.delayedCall(ms / 1000, res));
-  const cellCentre = (reel: number, row: number) => ({
-    x: L.gridX + reel * L.pitch + L.cell / 2,
-    y: L.gridY + row * L.pitch + L.cell / 2,
+  // ---------- Helpers ----------
+  const alive = (gen: number) => gen === generation;
+  const wait = (ms: number) => new Promise<void>((res) => gsap.delayedCall(Math.max(0, ms) / 1000, res));
+  const centre = (reel: number, row: number) => ({
+    x: L.reelX[reel]! + L.cell / 2,
+    y: L.reelY[reel]! + row * L.pitch + L.cell / 2,
+  });
+  const info = (): PlanInfo => ({
+    rowsOf: game.rowsOf,
+    timing,
+    stopOrder: game.config.spin.stopOrder,
+    anticipation: game.config.spin.anticipation ? options.anticipation : undefined,
+    tumble: game.spinMode === "tumble",
+    tiers: pres.winTiers,
   });
 
+  let shownWin = 0;
+  const setWin = (v: number) => {
+    shownWin = v;
+    options.onWinCount?.(v);
+  };
+  function countTo(target: number, ms: number): Promise<void> {
+    const c = { v: shownWin };
+    return new Promise((res) =>
+      gsap.to(c, {
+        v: target,
+        duration: Math.max(0.01, ms / 1000),
+        ease: "power1.out",
+        onUpdate: () => setWin(c.v),
+        onComplete: () => {
+          setWin(target);
+          res();
+        },
+      }),
+    );
+  }
+
   function clearWins() {
-    gsap.killTweensOf([total, total.scale, label]);
+    gsap.killTweensOf([total, total.scale, label, badge, badge.scale]);
     winGfx.clear();
     label.visible = false;
     total.visible = false;
     reels.forEach((r) => r.resetEffects());
   }
 
-  function setLabel(text: string, colour = ACCENT) {
-    labelText.text = text;
+  function setLabel(s: string, colour = ACCENT) {
+    labelText.text = s;
     const w = labelText.width + 56;
-    const h = 64;
-    labelBg
-      .clear()
-      .roundRect(-w / 2, -h / 2, w, h, 32)
-      .fill({ color: 0x121826, alpha: 0.92 })
-      .stroke({ width: 3, color: colour });
+    labelBg.clear().roundRect(-w / 2, -32, w, 64, 32).fill({ color: 0x121826, alpha: 0.92 }).stroke({ width: 3, color: colour });
     label.visible = true;
   }
 
-  function highlight(wins: Win[], showLines: boolean) {
-    winGfx.clear();
-    const winning = new Set<string>();
-    for (const w of wins) for (const [r, row] of w.positions) winning.add(`${r}:${row}`);
-
-    reels.forEach((reel, r) => {
-      for (let row = 0; row < game.rows; row++) {
-        const s = reel.spriteAt(row);
-        if (!s) continue;
-        gsap.killTweensOf(s.scale);
-        s.width = s.height = L.cell;
-        if (winning.has(`${r}:${row}`)) {
-          s.alpha = 1;
-          const base = s.scale.x;
-          gsap.to(s.scale, {
-            x: base * 1.08,
-            y: base * 1.08,
-            duration: 0.35,
-            yoyo: true,
-            repeat: -1,
-            ease: "sine.inOut",
-          });
-        } else {
-          s.alpha = 0.32;
-        }
-      }
-    });
-
-    for (const w of wins) {
-      const colour =
-        w.lineIndex !== undefined ? LINE_COLOURS[w.lineIndex % LINE_COLOURS.length]! : ACCENT;
-      if (showLines && w.kind === "line" && w.lineIndex !== undefined) {
-        const line = game.lines[w.lineIndex]!;
-        const pts = Array.from(line, (row, reel) => cellCentre(reel, row));
-        winGfx.moveTo(L.gridX - L.gap, pts[0]!.y);
-        for (const p of pts) winGfx.lineTo(p.x, p.y);
-        winGfx.lineTo(L.gridX + L.gridW + L.gap, pts[pts.length - 1]!.y);
-        winGfx.stroke({
-          width: wins.length > 1 ? 6 : 9,
-          color: colour,
-          alpha: 0.85,
-          cap: "round",
-          join: "round",
-        });
-      }
-      for (const [r, row] of w.positions) {
-        const x = L.gridX + r * L.pitch;
-        const y = L.gridY + row * L.pitch;
-        winGfx
-          .roundRect(x - 3, y - 3, L.cell + 6, L.cell + 6, L.cell * 0.16)
-          .stroke({ width: 5, color: colour });
-      }
-    }
+  function setCounter(s: string | null) {
+    counter.visible = !!s;
+    if (!s) return;
+    counterText.text = s;
+    const w = counterText.width + 64;
+    counterBg.clear().roundRect(-w / 2, -34, w, 68, 18).fill({ color: 0x121826, alpha: 0.94 }).stroke({ width: 3, color: 0x38bdf8 });
   }
 
-  function describe(w: Win): string {
-    const what =
-      w.kind === "line"
-        ? `Line ${w.lineIndex! + 1}`
-        : w.kind === "ways"
-          ? `${w.ways} way${w.ways === 1 ? "" : "s"}`
-          : "Scatter";
-    return `${what} · ${w.symbolId} ×${w.count} · ${fmt.format(w.amount)}`;
-  }
-
-  async function cycle(wins: Win[], gen: number) {
-    for (let i = 0; gen === generation; i = (i + 1) % wins.length) {
-      const w = wins[i]!;
-      highlight([w], true);
-      setLabel(
-        describe(w),
-        w.lineIndex !== undefined ? LINE_COLOURS[w.lineIndex % LINE_COLOURS.length] : ACCENT,
-      );
-      await wait(timing.winCycleMs);
-    }
+  function setBadge(value: number) {
+    badge.visible = value > 1;
+    if (value <= 1) return;
+    badgeText.text = `×${value}`;
+    const w = Math.max(96, badgeText.width + 40);
+    badgeBg.clear().roundRect(-w, -40, w, 80, 40).fill(0xfacc15).stroke({ width: 4, color: 0xffffff, alpha: 0.6 });
+    badgeText.position.set(-w / 2, 0);
+    gsap.fromTo(badge.scale, { x: 1.4, y: 1.4 }, { x: 1, y: 1, duration: 0.35, ease: "back.out(3)" });
   }
 
   function showTotal(value: number) {
     totalText.text = fmt.format(value);
     const w = Math.max(280, totalText.width + 80);
-    totalBg
-      .clear()
-      .roundRect(-w / 2, -60, w, 120, 60)
-      .fill({ color: ACCENT })
-      .stroke({ width: 4, color: 0xffffff, alpha: 0.5 });
+    totalBg.clear().roundRect(-w / 2, -60, w, 120, 60).fill({ color: ACCENT }).stroke({ width: 4, color: 0xffffff, alpha: 0.5 });
   }
 
-  // ---- API ----
+  function highlight(wins: Win[], opts: { lines?: boolean; colour?: number } = {}) {
+    const h = pres.highlight;
+    winGfx.clear();
+    const winning = new Set<string>();
+    for (const w of wins) for (const [r, row] of w.positions) winning.add(`${r}:${row}`);
+    reels.forEach((reel, r) => {
+      for (let row = 0; row < reel.rows; row++) {
+        const s = reel.spriteAt(row);
+        if (!s) continue;
+        gsap.killTweensOf(s.scale);
+        const k = reel.baseScale(s);
+        s.scale.set(k);
+        if (winning.has(`${r}:${row}`)) {
+          s.alpha = 1;
+          if (!reel.playState(row, "win", true)) {
+            gsap.to(s.scale, { x: k * 1.08, y: k * 1.08, duration: 0.35, yoyo: true, repeat: -1, ease: "sine.inOut" });
+          }
+        } else {
+          s.alpha = h.dim ? 0.32 : 1;
+        }
+      }
+    });
+    for (const w of wins) {
+      const colour = opts.colour ?? (w.lineIndex !== undefined ? LINE_COLOURS[w.lineIndex % LINE_COLOURS.length]! : ACCENT);
+      if (h.lines && opts.lines !== false && w.kind === "line" && w.lineIndex !== undefined) {
+        const line = game.lines[w.lineIndex]!;
+        const pts = Array.from(line, (row, reel) => centre(reel, row));
+        winGfx.moveTo(L.gridX - L.gap, pts[0]!.y);
+        for (const p of pts) winGfx.lineTo(p.x, p.y);
+        winGfx.lineTo(L.gridX + L.gridW + L.gap, pts[pts.length - 1]!.y);
+        winGfx.stroke({ width: wins.length > 1 ? 6 : 9, color: colour, alpha: 0.85, cap: "round", join: "round" });
+      }
+      if (h.frames) {
+        for (const [r, row] of w.positions) {
+          const x = L.reelX[r]!;
+          const y = L.reelY[r]! + row * L.pitch;
+          winGfx.roundRect(x - 3, y - 3, L.cell + 6, L.cell + 6, L.cell * 0.16).stroke({ width: 5, color: colour });
+        }
+      }
+    }
+  }
+
+  function framesOnly(cells: Cell[], colour: number) {
+    for (const [r, row] of cells) {
+      const x = L.reelX[r]!;
+      const y = L.reelY[r]! + row * L.pitch;
+      winGfx.roundRect(x - 3, y - 3, L.cell + 6, L.cell + 6, L.cell * 0.16).stroke({ width: 6, color: colour });
+      const s = reels[r]?.spriteAt(row);
+      if (s) {
+        const k = reels[r]!.baseScale(s);
+        gsap.to(s.scale, { x: k * 1.12, y: k * 1.12, duration: 0.3, yoyo: true, repeat: -1, ease: "sine.inOut" });
+      }
+    }
+  }
+
+  function describe(w: Win): string {
+    const what = w.kind === "line" ? `Line ${w.lineIndex! + 1}` : w.kind === "ways" ? `${w.ways} way${w.ways === 1 ? "" : "s"}` : "Scatter";
+    const mult = w.multiplier && w.multiplier !== 1 ? ` ×${w.multiplier}` : "";
+    return `${what} · ${w.symbolId} ×${w.count}${mult} · ${fmt.format(w.amount)}`;
+  }
+
+  async function cycle(wins: Win[], gen: number) {
+    if (!pres.highlight.cycle || wins.length === 0) return;
+    for (let i = 0; alive(gen); i = (i + 1) % wins.length) {
+      const w = wins[i]!;
+      highlight([w]);
+      setLabel(describe(w), w.lineIndex !== undefined ? LINE_COLOURS[w.lineIndex % LINE_COLOURS.length] : ACCENT);
+      await wait(timing.winCycleMs);
+    }
+  }
+
+  // ---------- One spin ----------
+  async function presentSpin(result: SpinResult, gen: number, opts: { quick?: boolean; baseWin?: number; anticipation?: boolean }) {
+    clearWins();
+    setBadge(1);
+    const plan = planSpin(result, opts.anticipation === false ? { ...info(), anticipation: undefined } : info(), { quick: opts.quick });
+    const first = landedGrid(result);
+    const a = info().anticipation;
+
+    reels.forEach((r) => r.start(timing));
+    // Anticipation glow on reels that spin on.
+    if (plan.anticipating.length) {
+      const startGlow = Math.min(...plan.anticipating.map((r) => plan.stopStartMs[r]!)) - timing.anticipationMs;
+      void wait(startGlow).then(() => {
+        if (!alive(gen)) return;
+        plan.anticipating.forEach((r) => reels[r]!.setAnticipation(true));
+      });
+    }
+    await Promise.all(
+      reels.map(async (reel, i) => {
+        await wait(plan.stopStartMs[i]!);
+        if (!alive(gen)) return;
+        await reel.stop(first[i]!, timing);
+        // Trigger symbols pulse as they land while anticipating.
+        if (a && plan.anticipating.length && alive(gen)) {
+          first[i]!.forEach((s, row) => {
+            if (s !== a.symbolId) return;
+            const sp = reel.spriteAt(row);
+            if (!sp) return;
+            const k = reel.baseScale(sp);
+            gsap.fromTo(sp.scale, { x: k * 1.25, y: k * 1.25 }, { x: k, y: k, duration: 0.4, ease: "back.out(2)" });
+          });
+        }
+      }),
+    );
+    if (!alive(gen)) return plan;
+
+    const baseWin = opts.baseWin ?? 0;
+    const tumble = game.spinMode === "tumble";
+    let running = 0;
+    if (tumble) {
+      // Walk the cascade events step by step.
+      const ev = result.events;
+      for (let i = 0; i < ev.length && alive(gen); i++) {
+        const e = ev[i]!;
+        if (e.t === "cascadeRemove") {
+          const stepWins = result.wins.filter((w) => w.step === e.step - 1 && w.kind !== "scatter");
+          highlight(stepWins, { lines: false });
+          const stepTotal = stepWins.reduce((s, w) => s + w.amount, 0);
+          running += stepTotal;
+          setLabel(stepWins.length === 1 ? describe(stepWins[0]!) : `${stepWins.length} wins · ${fmt.format(stepTotal)}`);
+          void countTo(baseWin + running, timing.tumbleWinMs);
+          await wait(timing.tumbleWinMs);
+          if (!alive(gen)) break;
+          winGfx.clear();
+          label.visible = false;
+          const byReel = new Map<number, number[]>();
+          for (const [r, row] of e.cells) byReel.set(r, [...(byReel.get(r) ?? []), row]);
+          reels.forEach((reel) => {
+            for (let row = 0; row < reel.rows; row++) {
+              const s = reel.spriteAt(row);
+              if (s) s.alpha = 1;
+            }
+          });
+          await Promise.all([...byReel].map(([r, rows]) => reels[r]!.pop(rows, timing.tumbleRemoveMs)));
+          const drop = ev[i + 1];
+          if (drop?.t === "cascadeDrop") {
+            i++;
+            await Promise.all(
+              drop.columns.map((c) => reels[c.reel]!.drop((byReel.get(c.reel) ?? []).sort((x, y) => x - y), c.symbols, timing.tumbleDropMs)),
+            );
+          }
+        } else if (e.t === "multiplierChange") {
+          setBadge(e.value);
+        }
+      }
+      if (!alive(gen)) return plan;
+      const finalWins = result.wins.filter(
+        (w) => w.kind === "scatter" || w.step === Math.max(0, ...result.wins.filter((x) => x.kind !== "scatter").map((x) => x.step ?? 0)),
+      );
+      const last = finalWins.filter((w) => !result.events.some((e) => e.t === "cascadeRemove" && e.step === (w.step ?? -1) + 1));
+      if (last.length) highlight(last, { lines: false });
+    }
+
+    if (result.wins.length > 0) {
+      if (!tumble) highlight(result.wins);
+      if (result.capped) setLabel("Max win reached", 0xfacc15);
+      const showAll = opts.quick ? Math.min(timing.winShowAllMs, 900) : Math.max(timing.winShowAllMs, timing.countUpMs);
+      total.visible = true;
+      showTotal(result.totalWin);
+      total.scale.set(0.6);
+      gsap.to(total.scale, { x: 1, y: 1, duration: 0.35, ease: "back.out(2)" });
+      const c = { v: running };
+      gsap.to(c, {
+        v: result.totalWin,
+        duration: Math.min(showAll, timing.countUpMs) / 1000,
+        ease: "power1.out",
+        onUpdate: () => {
+          showTotal(c.v);
+          setWin(baseWin + c.v);
+        },
+      });
+      await wait(showAll);
+      if (!alive(gen)) return plan;
+      showTotal(result.totalWin);
+      setWin(baseWin + result.totalWin);
+      gsap.to(total, { alpha: 0, duration: 0.25, onComplete: () => void ((total.visible = false), (total.alpha = 1)) });
+    }
+    return plan;
+  }
+
+  // ---------- Overlays: feature screens and win tiers ----------
+  function screen(opts: { tag: string; title: string; lines: string[]; colour: number }) {
+    const c = new Container();
+    c.addChild(new Graphics().rect(0, 0, D.w, D.h).fill({ color: 0x05070b, alpha: 0.78 }));
+    const pw = Math.min(D.w * 0.72, 1100);
+    const ph = Math.min(D.h * 0.5, 520);
+    const panel = new Container();
+    panel.position.set(D.w / 2, D.h / 2);
+    const g = new Graphics().roundRect(-pw / 2, -ph / 2, pw, ph, 28).fill({ color: 0x121826, alpha: 0.96 });
+    dashedRect(g, -pw / 2 + 14, -ph / 2 + 14, pw - 28, ph - 28, opts.colour);
+    panel.addChild(g);
+    const tag = text(opts.tag, 20, 0x8c95a6, "600", 2);
+    tag.position.set(0, -ph / 2 + 44);
+    const t = text(opts.title, 96, opts.colour, "800", 4);
+    t.position.set(0, -50);
+    panel.addChild(tag, t);
+    const sub: Text[] = opts.lines.map((s, i) => {
+      const x = text(s, 46, 0xe6ecf5, "700");
+      x.position.set(0, 50 + i * 60);
+      panel.addChild(x);
+      return x;
+    });
+    c.addChild(panel);
+    overlayLayer.addChild(c);
+    panel.scale.set(0.7);
+    c.alpha = 0;
+    gsap.to(c, { alpha: 1, duration: 0.25 });
+    gsap.to(panel.scale, { x: 1, y: 1, duration: 0.45, ease: "back.out(1.8)" });
+    return {
+      sub,
+      title: t,
+      close: () =>
+        new Promise<void>((res) =>
+          gsap.to(c, {
+            alpha: 0,
+            duration: 0.25,
+            onComplete: () => {
+              c.destroy({ children: true });
+              res();
+            },
+          }),
+        ),
+    };
+  }
+
+  async function celebrate(tier: "big" | "mega" | "epic", amount: number, x: number, gen: number) {
+    const tiers = pres.winTiers;
+    const order = (["big", "mega", "epic"] as const).filter((k) => tiers[k].x <= x);
+    const totalMs = order.reduce((a, k) => a + tiers[k].ms, 0);
+    const s = screen({ tag: "WIN CELEBRATION · placeholder", title: "BIG WIN", lines: [fmt.format(0)], colour: 0xfacc15 });
+    const coins = new Container();
+    overlayLayer.addChild(coins);
+    for (let i = 0; i < 46; i++) {
+      const c = new Graphics().circle(0, 0, 14 + Math.random() * 10).fill(0xfacc15).stroke({ width: 3, color: 0xb45309 });
+      c.position.set(Math.random() * D.w, -60 - Math.random() * D.h * 0.6);
+      coins.addChild(c);
+      gsap.to(c, { y: D.h + 80, duration: 1.4 + Math.random() * 1.4, repeat: -1, delay: Math.random() * 1.2, ease: "power1.in" });
+    }
+    const title = s.sub;
+    const counterObj = { v: 0 };
+    const heading = s.title;
+    gsap.to(counterObj, {
+      v: amount,
+      duration: totalMs / 1000,
+      ease: "power1.inOut",
+      onUpdate: () => {
+        title[0]!.text = fmt.format(counterObj.v);
+        const now = counterObj.v / (amount / x);
+        const name = now >= tiers.epic.x ? "EPIC WIN" : now >= tiers.mega.x ? "MEGA WIN" : "BIG WIN";
+        if (heading.text !== name) {
+          heading.text = name;
+          gsap.fromTo(heading.scale, { x: 1.3, y: 1.3 }, { x: 1, y: 1, duration: 0.4, ease: "back.out(3)" });
+        }
+      },
+    });
+    void tier;
+    await wait(totalMs + 400);
+    coins.children.forEach((c) => gsap.killTweensOf(c));
+    coins.destroy({ children: true });
+    await s.close();
+    if (!alive(gen)) return;
+  }
+
+  // ---------- Layout editing ----------
+  let editing: { onChange?: (z: LayoutZones) => void } | null = null;
+  function drawEditHandles() {
+    editLayer.removeChildren().forEach((c) => c.destroy({ children: true }));
+    if (!editing) return;
+    const zones: LayoutZones = structuredClone(pres.layout[orientation]);
+    const make = (key: keyof LayoutZones, colour: number, name: string) => {
+      const z = zones[key];
+      const box = new Container();
+      const g = new Graphics();
+      const handle = new Graphics();
+      const tag = new Container();
+      const tagText = new Text({ text: name, style: { fontFamily: FONT, fontSize: 22, fontWeight: "700", fill: 0x0b0f17 } });
+      const tagBg = new Graphics();
+      tag.addChild(tagBg, tagText);
+      const redraw = () => {
+        g.clear().rect(z.x, z.y, z.w, z.h).fill({ color: colour, alpha: 0.08 }).stroke({ width: 4, color: colour });
+        handle.clear().roundRect(z.x + z.w - 18, z.y + z.h - 18, 36, 36, 8).fill(colour).stroke({ width: 3, color: 0x0b0f17 });
+        tagText.text = `${name} · ${Math.round(z.w)}×${Math.round(z.h)}`;
+        tagBg.clear().roundRect(0, 0, tagText.width + 20, 34, 8).fill(colour);
+        tagText.position.set(10, 4);
+        tag.position.set(z.x, z.y - 40);
+      };
+      redraw();
+      box.addChild(g, handle, tag);
+      editLayer.addChild(box);
+      for (const [target, mode] of [[g, "move"], [handle, "resize"]] as const) {
+        target.eventMode = "static";
+        target.cursor = mode === "move" ? "move" : "nwse-resize";
+        target.on("pointerdown", (e: FederatedPointerEvent) => {
+          const start = root.toLocal(e.global);
+          const orig = { ...z };
+          const move = (ev: FederatedPointerEvent) => {
+            const p = root.toLocal(ev.global);
+            const dx = p.x - start.x;
+            const dy = p.y - start.y;
+            if (mode === "move") {
+              z.x = clamp(orig.x + dx, 0, D.w - z.w);
+              z.y = clamp(orig.y + dy, 0, D.h - z.h);
+            } else {
+              z.w = clamp(orig.w + dx, 120, D.w - z.x);
+              z.h = clamp(orig.h + dy, 60, D.h - z.y);
+            }
+            redraw();
+          };
+          const up = () => {
+            app.stage.off("globalpointermove", move);
+            app.stage.off("pointerup", up);
+            app.stage.off("pointerupoutside", up);
+            editing?.onChange?.(structuredClone(zones));
+          };
+          app.stage.eventMode = "static";
+          app.stage.hitArea = app.screen;
+          app.stage.on("globalpointermove", move);
+          app.stage.on("pointerup", up);
+          app.stage.on("pointerupoutside", up);
+        });
+      }
+    };
+    make("reels", ACCENT, "REELS");
+    make("logo", 0xa78bfa, "LOGO");
+  }
+
+  function drawGuides(o: Overlays) {
+    guideLayer.removeChildren().forEach((c) => c.destroy({ children: true }));
+    if (o.safeArea) {
+      const g = new Graphics();
+      for (const [k, colour, name] of [[0.9, 0x34d399, "ACTION SAFE 90%"], [0.8, 0xfacc15, "TITLE SAFE 80%"]] as const) {
+        const w = D.w * k;
+        const h = D.h * k;
+        dashedRect(g, (D.w - w) / 2, (D.h - h) / 2, w, h, colour);
+        const t = text(name, 18, colour, "700", 2);
+        t.anchor.set(0, 0);
+        t.position.set((D.w - w) / 2 + 10, (D.h - h) / 2 + 8);
+        guideLayer.addChild(t);
+      }
+      guideLayer.addChildAt(g, 0);
+    }
+    if (o.device === "phone") {
+      const v = phoneVisibleArea(orientation);
+      const g = new Graphics().rect(0, 0, D.w, D.h).fill({ color: 0x000000, alpha: 0.55 }).rect(v.x, v.y, v.w, v.h).cut();
+      g.roundRect(v.x, v.y, v.w, v.h, 40).stroke({ width: 6, color: 0xe6ecf5 });
+      const t = text("PHONE 19.5:9 · VISIBLE AREA", 20, 0xe6ecf5, "700", 2);
+      t.position.set(v.x + v.w / 2, v.y + 26);
+      guideLayer.addChild(g, t);
+    }
+  }
+
+  // ---------- API ----------
   const presenter: Presenter = {
     get busy() {
       return busy;
@@ -248,73 +650,112 @@ export async function createPresenter(
     showGrid(grid) {
       generation++;
       clearWins();
+      setCounter(null);
+      setBadge(1);
       reels.forEach((r, i) => r.show(grid[i]!));
     },
 
-    async present(result) {
+    async presentRound(round) {
       const gen = ++generation;
       busy = true;
+      hurried = false;
       gsap.globalTimeline.timeScale(speed);
-      clearWins();
-      options.onWinCount?.(0);
-      const plan = planSpin(result, game.reels, game.rows, timing);
+      overlayLayer.removeChildren().forEach((c) => c.destroy({ children: true }));
+      setCounter(null);
+      setWin(0);
+      options.onStatus?.(null);
+      const plan = planRound(round, info());
+      const done = () => {
+        busy = false;
+        hurried = false;
+        gsap.globalTimeline.timeScale(speed);
+        options.onStatus?.(null);
+        return plan;
+      };
 
-      reels.forEach((r) => r.start(timing));
-      await Promise.all(
-        reels.map(async (reel, i) => {
-          await wait(plan.stopStartMs[i]!);
-          if (gen !== generation) return;
-          await reel.stop(result.grid[i]!, timing);
-        }),
-      );
-      if (gen !== generation) return plan;
+      await presentSpin(round.base, gen, {});
+      if (!alive(gen)) return plan;
 
-      if (result.wins.length > 0) {
-        highlight(result.wins, true);
-        if (result.capped) setLabel("Max win reached", 0xfacc15);
-        total.visible = true;
-        const counter = { v: 0 };
-        showTotal(0);
-        total.scale.set(0.6);
-        gsap.to(total.scale, { x: 1, y: 1, duration: 0.35, ease: "back.out(2)" });
-        gsap.to(counter, {
-          v: result.totalWin,
-          duration: timing.countUpMs / 1000,
+      const f = round.feature;
+      if (f) {
+        // Trigger
+        clearWins();
+        framesOnly(f.trigger.cells, 0x38bdf8);
+        setLabel(`${f.trigger.cells.length} × ${options.anticipation?.symbolId ?? "trigger"} · ${f.title}`, 0x38bdf8);
+        await wait(TRIGGER_MS);
+        if (!alive(gen)) return plan;
+        // Intro
+        clearWins();
+        const intro = screen({
+          tag: "fs.intro · INTRO SCREEN · placeholder",
+          title: f.title,
+          lines: [`${f.awarded} SPINS`, ...(f.multiplier > 1 ? [`ALL WINS ×${f.multiplier}`] : [])],
+          colour: 0x38bdf8,
+        });
+        await wait(timing.featureIntroMs);
+        await intro.close();
+        if (!alive(gen)) return plan;
+        drawScene(true);
+        const mult = f.multiplier > 1 ? `   ×${f.multiplier}` : "";
+        for (const s of f.spins) {
+          if (!alive(gen)) return plan;
+          const status = `${f.title} ${s.index} / ${s.total}`;
+          setCounter(`${status}   WIN ${fmt.format(s.runningWin - s.result.totalWin)}${mult}`);
+          options.onStatus?.(status);
+          await presentSpin(s.result, gen, { quick: true, baseWin: round.base.totalWin + s.runningWin - s.result.totalWin, anticipation: false });
+          if (!alive(gen)) return plan;
+          setCounter(`${status}   WIN ${fmt.format(s.runningWin)}${mult}`);
+          if (s.retrigger) {
+            clearWins();
+            framesOnly(s.retrigger.cells, 0x38bdf8);
+            setLabel(`+${s.retrigger.added} SPINS`, 0x38bdf8);
+            await wait(RETRIGGER_MS);
+          }
+        }
+        if (!alive(gen)) return plan;
+        // Outro
+        clearWins();
+        setCounter(null);
+        const outro = screen({ tag: "fs.outro · TOTAL WIN SCREEN · placeholder", title: "FEATURE WIN", lines: [fmt.format(0)], colour: 0x38bdf8 });
+        const c = { v: 0 };
+        gsap.to(c, {
+          v: f.totalWin,
+          duration: Math.max(0.01, (timing.featureOutroMs * 0.6) / 1000),
           ease: "power1.out",
-          onUpdate: () => {
-            showTotal(counter.v);
-            options.onWinCount?.(counter.v);
-          },
+          onUpdate: () => void (outro.sub[0]!.text = fmt.format(c.v)),
         });
-        await wait(Math.max(timing.winShowAllMs, timing.countUpMs));
-        if (gen !== generation) return plan;
-        showTotal(result.totalWin);
-        options.onWinCount?.(result.totalWin);
-        gsap.to(total, {
-          alpha: 0,
-          duration: 0.25,
-          onComplete: () => {
-            total.visible = false;
-            total.alpha = 1;
-          },
-        });
-        busy = false;
-        gsap.globalTimeline.timeScale(speed);
-        void cycle(result.wins, gen);
-      } else {
-        busy = false;
-        gsap.globalTimeline.timeScale(speed);
+        await wait(timing.featureOutroMs);
+        await outro.close();
+        if (!alive(gen)) return plan;
+        drawScene(false);
+        reels.forEach((r, i) => r.show(round.base.grid[i]!));
+        setWin(round.totalWin);
       }
+
+      const tier = tierFor(round.x, pres.winTiers);
+      if (tier && !hurried) {
+        await celebrate(tier, round.totalWin, round.x, gen);
+        if (!alive(gen)) return plan;
+      }
+      setWin(round.totalWin);
+      done();
+      if (!f && game.spinMode !== "tumble" && round.base.wins.length > 0) void cycle(round.base.wins, gen);
       return plan;
     },
 
     hurry() {
-      if (busy) gsap.globalTimeline.timeScale(Math.max(speed, 1) * 6);
+      if (!busy) return;
+      hurried = true;
+      gsap.globalTimeline.timeScale(Math.max(speed, 1) * 6);
     },
 
     setSpeed(s) {
       speed = s;
-      gsap.globalTimeline.timeScale(s);
+      gsap.globalTimeline.timeScale(hurried ? Math.max(s, 1) * 6 : s);
+    },
+
+    setPaused(p) {
+      gsap.globalTimeline.paused(p);
     },
 
     setTiming(t) {
@@ -324,74 +765,91 @@ export async function createPresenter(
     setLook(l) {
       if (l === look) return;
       look = l;
-      const old = textures;
-      textures = makeSymbolTextures(app.renderer, game.symbols, look, L.cell);
-      reels.forEach((r) => r.setTextures(textures));
+      const old = placeholders;
+      placeholders = makeSymbolTextures(app.renderer, game.symbols, look, L.cell);
+      reels.forEach((r) => r.setArt(art));
       for (const t of old.values()) t.destroy(true);
     },
+
+    setPresentation(p) {
+      const lookChanged = p.look !== pres.look;
+      pres = p;
+      timing = p.timing;
+      if (lookChanged) this.setLook(p.look);
+    },
+
+    setAssets(a) {
+      assets = a;
+      reels.forEach((r) => r.setArt(art));
+      drawScene(false);
+    },
+
+    setOverlays(o) {
+      drawGuides(o);
+    },
+
+    setLayoutEditing(on, onChange) {
+      editing = on ? { onChange } : null;
+      drawEditHandles();
+    },
+
+    planInfo: info,
 
     destroy() {
       generation++;
       gsap.globalTimeline.timeScale(1);
+      gsap.globalTimeline.paused(false);
       clearWins();
       reels.forEach((r) => r.destroy());
       app.renderer.off("resize", resize);
-      for (const t of textures.values()) t.destroy(true);
+      for (const t of placeholders.values()) t.destroy(true);
       app.destroy({ removeView: true }, { children: true });
     },
   };
   return presenter;
 }
 
-function drawBackground(L: StageLayout): Container {
+const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+
+function drawPlaceholderBackground(D: { w: number; h: number }, inFeature: boolean): Container {
   const c = new Container();
   const g = new Graphics();
-  const { w, h } = L.background;
-  g.rect(0, 0, w, h).fill(0x161a22);
-  // Diagonal greybox stripes mark the background zone as a placeholder.
-  for (let x = -h; x < w; x += 56) g.moveTo(x, h).lineTo(x + h, 0);
-  g.stroke({ width: 22, color: 0x1a1f29 });
-  g.rect(1, 1, w - 2, h - 2).stroke({ width: 2, color: 0x3b4252 });
+  g.rect(0, 0, D.w, D.h).fill(inFeature ? 0x0f1d2b : 0x161a22);
+  for (let x = -D.h; x < D.w; x += 56) g.moveTo(x, D.h).lineTo(x + D.h, 0);
+  g.stroke({ width: 22, color: inFeature ? 0x12263a : 0x1a1f29 });
+  g.rect(1, 1, D.w - 2, D.h - 2).stroke({ width: 2, color: inFeature ? 0x38bdf8 : 0x3b4252 });
   c.addChild(g);
-  c.addChild(zoneTag("BACKGROUND", 24, 22));
-
-  const logo = new Graphics();
-  const { x, y, w: lw, h: lh } = L.logo;
-  dashedRect(logo, x, y, lw, lh, 0x5a6377);
-  c.addChild(logo);
+  const tag = new Container();
   const t = new Text({
-    text: "LOGO",
-    style: { fontFamily: FONT, fontSize: 30, fontWeight: "600", fill: 0x8c95a6, letterSpacing: 4 },
+    text: inFeature ? "BACKGROUND · FREE SPINS" : "BACKGROUND",
+    style: { fontFamily: FONT, fontSize: 18, fontWeight: "600", fill: inFeature ? 0x38bdf8 : 0x8c95a6, letterSpacing: 2 },
   });
-  t.anchor.set(0.5);
-  t.position.set(x + lw / 2, y + lh / 2);
+  const bg = new Graphics().roundRect(0, 0, t.width + 20, t.height + 10, 6).fill({ color: 0x0c0f14, alpha: 0.8 });
+  t.position.set(10, 5);
+  tag.addChild(bg, t);
+  tag.position.set(24, 22);
+  c.addChild(tag);
+  return c;
+}
+
+function drawLogoZone(r: { x: number; y: number; w: number; h: number }): Container {
+  const c = new Container();
+  const g = new Graphics();
+  dashedRect(g, r.x, r.y, r.w, r.h, 0x5a6377);
+  c.addChild(g);
+  const t = text("LOGO", Math.min(30, r.h * 0.35), 0x8c95a6, "600", 4);
+  t.position.set(r.x + r.w / 2, r.y + r.h / 2);
   c.addChild(t);
   return c;
 }
 
-function drawFrame(L: StageLayout): Graphics {
+function drawFrame(L: StageLayout, rowsOf: number[]): Graphics {
   const { x, y, w, h } = L.frame;
-  return new Graphics()
-    .roundRect(x, y, w, h, 22)
-    .fill(0x232833)
-    .stroke({ width: 4, color: 0x4a5263 })
-    .roundRect(L.gridX, L.gridY, L.gridW, L.gridH, 12)
-    .fill(0x1b1f27);
-}
-
-function zoneTag(text: string, x: number, y: number): Container {
-  const c = new Container();
-  const t = new Text({
-    text,
-    style: { fontFamily: FONT, fontSize: 18, fontWeight: "600", fill: 0x8c95a6, letterSpacing: 2 },
+  const g = new Graphics().roundRect(x, y, w, h, 22).fill(0x232833).stroke({ width: 4, color: 0x4a5263 });
+  rowsOf.forEach((n, r) => {
+    g.roundRect(L.reelX[r]! - 2, L.reelY[r]! - 2, L.cell + 4, n * L.pitch - L.gap + 4, 12).fill(0x1b1f27);
   });
-  const bg = new Graphics()
-    .roundRect(0, 0, t.width + 20, t.height + 10, 6)
-    .fill({ color: 0x0c0f14, alpha: 0.8 });
-  t.position.set(10, 5);
-  c.addChild(bg, t);
-  c.position.set(x, y);
-  return c;
+  return g;
 }
 
 function dashedRect(g: Graphics, x: number, y: number, w: number, h: number, color: number) {
@@ -402,10 +860,7 @@ function dashedRect(g: Graphics, x: number, y: number, w: number, h: number, col
     for (let d = 0; d < len; d += dash + gap) {
       const a = d / len;
       const b = Math.min(1, (d + dash) / len);
-      g.moveTo(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a).lineTo(
-        x1 + (x2 - x1) * b,
-        y1 + (y2 - y1) * b,
-      );
+      g.moveTo(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a).lineTo(x1 + (x2 - x1) * b, y1 + (y2 - y1) * b);
     }
   };
   seg(x, y, x + w, y);

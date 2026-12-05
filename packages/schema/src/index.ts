@@ -6,8 +6,9 @@ export * from "./config";
 export * from "./validate";
 export * from "./compile";
 export * from "./migrate";
+export * from "./project";
 
 export const packageInfo = {
   name: "@sgpt/schema",
-  implementedInPhase: 1,
+  implementedInPhase: 2,
 } as const;

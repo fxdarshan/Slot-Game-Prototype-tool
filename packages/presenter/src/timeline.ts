@@ -1,9 +1,9 @@
 import type { TimingProfile } from "@sgpt/schema";
-import type { SpinResult } from "@sgpt/engine";
+import type { RoundResult, SpinResult } from "@sgpt/engine";
 
 /**
- * The plan for presenting one spin (architecture.md §9.1). The presenter uses these numbers to
- * drive the animation, and the studio draws the same numbers as the event timeline strip.
+ * The plan for presenting a spin or a round (architecture.md §9.1). The presenter uses these
+ * numbers to drive the animation, and the studio draws the same numbers as the event timeline.
  */
 export interface TimelineSegment {
   id: string;
@@ -11,96 +11,210 @@ export interface TimelineSegment {
   detail: string;
   startMs: number;
   durationMs: number;
-  kind: "spin" | "stop" | "win" | "countup" | "cycle" | "idle";
+  kind: "spin" | "stop" | "anticipation" | "tumble" | "win" | "feature" | "tier" | "cycle" | "idle";
   /** Cycling wins repeat until the next spin. */
   loops?: boolean;
 }
 
+export interface PlanInfo {
+  rowsOf: number[];
+  timing: TimingProfile;
+  stopOrder: "ltr" | "together" | "random";
+  /** Trigger symbol and count for anticipation (off when undefined). */
+  anticipation?: { symbolId: string; needed: number };
+  tumble: boolean;
+  tiers?: { big: { x: number; ms: number }; mega: { x: number; ms: number }; epic: { x: number; ms: number } };
+}
+
 export interface SpinPlan {
-  /** When each reel begins to stop. */
+  /** Reels in the order they stop. */
+  order: number[];
+  /** Per reel (by reel index): when it begins to stop and when it has landed. */
   stopStartMs: number[];
-  /** When each reel has landed (approximate: the reel's position in its cycle varies a little). */
   landMs: number[];
+  /** Reels that spin on in anticipation of a feature. */
+  anticipating: number[];
   winsStartMs: number;
-  /** When the next spin may start. */
+  tumbleSteps: number;
+  /** When the next spin may start (or the feature begins). */
   readyMs: number;
   segments: TimelineSegment[];
 }
 
+export interface RoundPlan extends SpinPlan {
+  tier: "big" | "mega" | "epic" | null;
+}
+
 /** Time for a stopping reel to travel in its final symbols and settle. */
 export function stopTravelMs(rows: number, t: TimingProfile): number {
-  const travelCells = rows + 1;
-  return (travelCells / t.spinSpeed) * 1000 + settleMs(t);
+  return ((rows + 1) / t.spinSpeed) * 1000 + settleMs(t);
 }
 
 export function settleMs(t: TimingProfile): number {
   return 160 + t.stopBounce * 220;
 }
 
-export function planSpin(
-  result: Pick<SpinResult, "wins" | "totalWin">,
-  reels: number,
-  rows: number,
-  t: TimingProfile,
-): SpinPlan {
-  const travel = stopTravelMs(rows, t);
-  const stopStartMs = Array.from(
-    { length: reels },
-    (_, i) => t.windUpMs + t.spinDurationMs + i * t.reelStopStaggerMs,
-  );
-  const landMs = stopStartMs.map((s) => s + travel);
-  const winsStartMs = landMs[landMs.length - 1]!;
-  const n = result.wins.length;
-  const showAll = n > 0 ? Math.max(t.winShowAllMs, t.countUpMs) : 0;
-  const readyMs = winsStartMs + showAll;
+/** The grid as it first lands (before any tumbles), from the reelStop events. */
+export function landedGrid(result: Pick<SpinResult, "events" | "grid">): string[][] {
+  const stops = result.events.filter((e): e is Extract<typeof e, { t: "reelStop" }> => e.t === "reelStop");
+  return stops.length ? stops.map((e) => e.symbols) : result.grid;
+}
 
+/** Stop order for a spin. Random order is seeded by the spin, so replays match. */
+export function stopOrderFor(reels: number, order: PlanInfo["stopOrder"], seed: number): number[] {
+  const list = Array.from({ length: reels }, (_, i) => i);
+  if (order !== "random") return list;
+  let s = seed >>> 0 || 1;
+  for (let i = list.length - 1; i > 0; i--) {
+    s = (Math.imul(s ^ (s >>> 15), 0x2c1b3c6d) + 0x9e3779b9) >>> 0;
+    const j = s % (i + 1);
+    [list[i], list[j]] = [list[j]!, list[i]!];
+  }
+  return list;
+}
+
+export function tumbleStepMs(t: TimingProfile): number {
+  return t.tumbleWinMs + t.tumbleRemoveMs + t.tumbleDropMs;
+}
+
+export function planSpin(
+  result: Pick<SpinResult, "wins" | "totalWin" | "events" | "grid" | "seed">,
+  info: PlanInfo,
+  opts: { quick?: boolean } = {},
+): SpinPlan {
+  const t = info.timing;
+  const reels = info.rowsOf.length;
+  const grid = landedGrid(result);
+  const order = stopOrderFor(reels, info.stopOrder, result.seed);
+  const base = t.windUpMs + t.spinDurationMs;
+  const stopStartMs = new Array<number>(reels).fill(0);
+  const anticipating: number[] = [];
+  let seen = 0;
+  let prev = 0;
+  order.forEach((reel, k) => {
+    let start = info.stopOrder === "together" ? base : base + k * t.reelStopStaggerMs;
+    const a = info.anticipation;
+    if (a && a.needed >= 2 && seen >= a.needed - 1 && k > 0) {
+      anticipating.push(reel);
+      start = Math.max(start, prev + t.anticipationMs);
+    }
+    stopStartMs[reel] = start;
+    prev = start;
+    if (a) seen += grid[reel]?.filter((s) => s === a.symbolId).length ?? 0;
+  });
+  const landMs = stopStartMs.map((s, r) => s + stopTravelMs(info.rowsOf[r]!, t));
+  const winsStartMs = Math.max(...landMs);
+  const tumbleSteps = result.events.filter((e) => e.t === "cascadeRemove").length;
+  const tumbleMs = tumbleSteps * tumbleStepMs(t);
+  const showAll = result.wins.length > 0 ? (opts.quick ? Math.min(t.winShowAllMs, 900) : Math.max(t.winShowAllMs, t.countUpMs)) : 0;
+  const readyMs = winsStartMs + tumbleMs + showAll;
+
+  const first = Math.min(...stopStartMs);
   const segments: TimelineSegment[] = [
-    {
-      id: "spin",
-      label: "Reels spin",
-      detail: `${Math.round(t.windUpMs + t.spinDurationMs)} ms`,
-      startMs: 0,
-      durationMs: stopStartMs[0]!,
-      kind: "spin",
-    },
+    { id: "spin", label: "Reels spin", detail: `${Math.round(first)} ms`, startMs: 0, durationMs: first, kind: "spin" },
     {
       id: "stop",
       label: `Reels stop ×${reels}`,
-      detail: `${Math.round(winsStartMs - stopStartMs[0]!)} ms · ${t.reelStopStaggerMs} ms stagger`,
-      startMs: stopStartMs[0]!,
-      durationMs: winsStartMs - stopStartMs[0]!,
-      kind: "stop",
+      detail: `${Math.round(winsStartMs - first)} ms · ${info.stopOrder === "together" ? "together" : `${t.reelStopStaggerMs} ms stagger`}${
+        info.stopOrder === "random" ? " · random order" : ""
+      }`,
+      startMs: first,
+      durationMs: winsStartMs - first,
+      kind: anticipating.length ? "anticipation" : "stop",
     },
   ];
-  if (n > 0) {
-    segments.push(
-      {
-        id: "win",
-        label: n === 1 ? "Win" : `All wins ×${n}`,
-        detail: `${Math.round(showAll)} ms · count-up ${t.countUpMs} ms`,
-        startMs: winsStartMs,
-        durationMs: showAll,
-        kind: "win",
-      },
-      {
-        id: "cycle",
-        label: "Cycle wins",
-        detail: `${t.winCycleMs} ms each · loops`,
-        startMs: readyMs,
-        durationMs: n * t.winCycleMs,
-        kind: "cycle",
-        loops: true,
-      },
-    );
-  } else {
+  if (anticipating.length) {
+    segments[1]!.label = `Stops + anticipation ×${anticipating.length}`;
+  }
+  if (tumbleSteps > 0) {
     segments.push({
-      id: "idle",
-      label: "No win",
-      detail: "ready",
+      id: "tumble",
+      label: `Tumbles ×${tumbleSteps}`,
+      detail: `${Math.round(tumbleStepMs(t))} ms each`,
       startMs: winsStartMs,
-      durationMs: 300,
-      kind: "idle",
+      durationMs: tumbleMs,
+      kind: "tumble",
     });
   }
-  return { stopStartMs, landMs, winsStartMs, readyMs, segments };
+  if (result.wins.length > 0) {
+    segments.push({
+      id: "win",
+      label: "Win",
+      detail: `${Math.round(showAll)} ms · count-up ${t.countUpMs} ms`,
+      startMs: winsStartMs + tumbleMs,
+      durationMs: showAll,
+      kind: "win",
+    });
+  } else {
+    segments.push({ id: "idle", label: "No win", detail: "ready", startMs: winsStartMs, durationMs: 300, kind: "idle" });
+  }
+  return { order, stopStartMs, landMs, anticipating, winsStartMs, tumbleSteps, readyMs, segments };
+}
+
+export function tierFor(x: number, tiers: PlanInfo["tiers"]): RoundPlan["tier"] {
+  if (!tiers) return null;
+  if (x >= tiers.epic.x) return "epic";
+  if (x >= tiers.mega.x) return "mega";
+  if (x >= tiers.big.x) return "big";
+  return null;
+}
+
+/** Celebration length: the tiers reached play back to back. */
+export function tierMs(tier: RoundPlan["tier"], tiers: PlanInfo["tiers"]): number {
+  if (!tier || !tiers) return 0;
+  const order = ["big", "mega", "epic"] as const;
+  return order.slice(0, order.indexOf(tier) + 1).reduce((a, k) => a + tiers[k].ms, 0);
+}
+
+export const TRIGGER_MS = 1300;
+export const RETRIGGER_MS = 1200;
+
+export function planRound(round: RoundResult, info: PlanInfo): RoundPlan {
+  const base = planSpin(round.base, info);
+  const segments = base.segments.slice();
+  let t = base.readyMs;
+  const f = round.feature;
+  if (f) {
+    const intro = TRIGGER_MS + info.timing.featureIntroMs;
+    segments.push({ id: "fs-intro", label: `${title(f.title)} intro`, detail: `${Math.round(intro)} ms`, startMs: t, durationMs: intro, kind: "feature" });
+    t += intro;
+    let spinsMs = 0;
+    for (const s of f.spins) {
+      spinsMs += planSpin(s.result, { ...info, anticipation: undefined }, { quick: true }).readyMs;
+      if (s.retrigger) spinsMs += RETRIGGER_MS;
+    }
+    segments.push({
+      id: "fs-spins",
+      label: `${title(f.title)} ×${f.spins.length}`,
+      detail: `${(spinsMs / 1000).toFixed(1)} s`,
+      startMs: t,
+      durationMs: spinsMs,
+      kind: "feature",
+    });
+    t += spinsMs;
+    segments.push({ id: "fs-outro", label: "Feature win", detail: `${info.timing.featureOutroMs} ms`, startMs: t, durationMs: info.timing.featureOutroMs, kind: "feature" });
+    t += info.timing.featureOutroMs;
+  }
+  const tier = tierFor(round.x, info.tiers);
+  if (tier) {
+    const ms = tierMs(tier, info.tiers);
+    segments.push({ id: "tier", label: `${tier[0]!.toUpperCase()}${tier.slice(1)} win`, detail: `${ms} ms`, startMs: t, durationMs: ms, kind: "tier" });
+    t += ms;
+  }
+  if (!f && !info.tumble && round.base.wins.length > 0) {
+    segments.push({
+      id: "cycle",
+      label: "Cycle wins",
+      detail: `${info.timing.winCycleMs} ms each · loops`,
+      startMs: t,
+      durationMs: round.base.wins.length * info.timing.winCycleMs,
+      kind: "cycle",
+      loops: true,
+    });
+  }
+  return { ...base, readyMs: t, segments, tier };
+}
+
+function title(s: string): string {
+  return s.charAt(0) + s.slice(1).toLowerCase();
 }

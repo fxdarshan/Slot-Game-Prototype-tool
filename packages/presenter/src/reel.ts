@@ -1,8 +1,14 @@
-import { Container, Graphics, Sprite, type Texture } from "pixi.js";
+import { Container, Graphics, Sprite, Texture } from "pixi.js";
 import { gsap } from "gsap";
 import type { TimingProfile } from "@sgpt/schema";
 import { cellY, stopTarget, visibleCells } from "./reelMath";
 import { settleMs } from "./timeline";
+
+export interface SymbolArt {
+  texture(id: string): Texture;
+  /** Frames for a state (`land`, `win`), if a sprite sheet was dropped in. */
+  sheet(id: string, state: string): { frames: Texture[]; fps: number } | undefined;
+}
 
 /**
  * One reel: a masked, endless strip of pooled sprites (architecture.md §9.2).
@@ -10,37 +16,53 @@ import { settleMs } from "./timeline";
  */
 export class Reel {
   readonly view = new Container();
+  private readonly glow = new Graphics();
   private readonly strip = new Container();
   private readonly pool: Sprite[] = [];
   private readonly content = new Map<number, string>();
+  private readonly base = new Map<Sprite, number>();
   private p = 0;
   private motion: gsap.core.Timeline | gsap.core.Tween | null = null;
   private rowSprites: Sprite[] = [];
+  private frozen = false;
 
   constructor(
-    private readonly rows: number,
+    readonly rows: number,
     private readonly cell: number,
     private readonly pitch: number,
-    private textures: Map<string, Texture>,
+    private art: SymbolArt,
     /** Cosmetic filler while spinning (not the result). */
     private readonly randomSymbol: () => string,
   ) {
-    const mask = new Graphics().rect(0, 0, cell, rows * pitch - (pitch - cell)).fill(0xffffff);
-    this.view.addChild(this.strip, mask);
+    const h = rows * pitch - (pitch - cell);
+    const mask = new Graphics().rect(0, 0, cell, h).fill(0xffffff);
+    this.glow.visible = false;
+    this.view.addChild(this.glow, this.strip, mask);
     this.strip.mask = mask;
     for (let i = 0; i < rows + 2; i++) {
       const s = new Sprite();
       s.anchor.set(0.5);
-      s.width = s.height = cell;
       this.pool.push(s);
       this.strip.addChild(s);
     }
     this.p = rows * pitch; // rest, m = rows
   }
 
-  setTextures(textures: Map<string, Texture>): void {
-    this.textures = textures;
-    this.render();
+  setArt(art: SymbolArt): void {
+    this.art = art;
+    for (const s of this.pool) s.texture = Texture.EMPTY;
+    this.render(true);
+  }
+
+  private fit(s: Sprite): void {
+    const t = s.texture;
+    const k = this.cell / Math.max(t.width || this.cell, t.height || this.cell);
+    s.scale.set(k);
+    this.base.set(s, k);
+  }
+
+  baseScale(s: Sprite): number {
+    return this.base.get(s) ?? 1;
   }
 
   /** Show symbols immediately, top to bottom. */
@@ -49,10 +71,10 @@ export class Reel {
     const m = Math.round(this.p / this.pitch);
     symbols.forEach((id, r) => this.content.set(m - r, id));
     this.p = m * this.pitch;
-    this.render();
+    this.render(true);
   }
 
-  private symbolAt(n: number): string {
+  private idAt(n: number): string {
     let id = this.content.get(n);
     if (!id) {
       id = this.randomSymbol();
@@ -61,7 +83,13 @@ export class Reel {
     return id;
   }
 
-  render(): void {
+  /** Symbol showing on row r while at rest. */
+  symbolAt(row: number): string {
+    return this.idAt(Math.round(this.p / this.pitch) - row);
+  }
+
+  render(force = false): void {
+    if (this.frozen && !force) return;
     const cells = visibleCells(this.p, this.pitch, this.rows);
     const atRest = Math.abs(this.p / this.pitch - Math.round(this.p / this.pitch)) < 1e-6;
     this.rowSprites = [];
@@ -72,10 +100,10 @@ export class Reel {
         return;
       }
       s.visible = true;
-      const tex = this.textures.get(this.symbolAt(n));
-      if (tex && s.texture !== tex) {
+      const tex = this.art.texture(this.idAt(n));
+      if (s.texture !== tex) {
         s.texture = tex;
-        s.width = s.height = this.cell;
+        this.fit(s);
       }
       s.x = this.cell / 2;
       s.y = cellY(n, this.p, this.pitch) + this.cell / 2;
@@ -84,7 +112,6 @@ export class Reel {
         if (r >= 0 && r < this.rows) this.rowSprites[r] = s;
       }
     });
-    // Drop cells far below the window so the map stays small.
     const low = cells[cells.length - 1] ?? 0;
     for (const n of this.content.keys()) if (n < low - 4) this.content.delete(n);
   }
@@ -99,8 +126,14 @@ export class Reel {
       gsap.killTweensOf(s);
       gsap.killTweensOf(s.scale);
       s.alpha = 1;
-      s.width = s.height = this.cell;
+      if (s.texture) {
+        // Restore the symbol's own texture if a state animation was running.
+        this.fit(s);
+      }
     }
+    this.setAnticipation(false);
+    this.frozen = false;
+    this.render(true);
   }
 
   start(t: TimingProfile): void {
@@ -121,14 +154,14 @@ export class Reel {
     const target = m * this.pitch;
     const v = t.spinSpeed * this.pitch;
     const approach = target - this.pitch * 0.5;
-    const ease =
-      t.stopBounce > 0 ? `back.out(${(0.6 + t.stopBounce * 2.4).toFixed(2)})` : "power2.out";
+    const ease = t.stopBounce > 0 ? `back.out(${(0.6 + t.stopBounce * 2.4).toFixed(2)})` : "power2.out";
     return new Promise((resolve) => {
       const tl = gsap.timeline({
         onUpdate: () => this.render(),
         onComplete: () => {
           this.p = target;
-          this.render();
+          this.render(true);
+          this.setAnticipation(false);
           this.land();
           resolve();
         },
@@ -139,14 +172,119 @@ export class Reel {
     });
   }
 
-  /** Placeholder "land" state: a quick squash on each symbol. */
+  /** Placeholder "land" state: a quick squash, or the symbol's land sheet if one was dropped in. */
   private land(): void {
     for (let r = 0; r < this.rows; r++) {
       const s = this.rowSprites[r];
       if (!s) continue;
-      const base = s.scale.y;
-      gsap.fromTo(s.scale, { y: base * 0.9 }, { y: base, duration: 0.18, ease: "back.out(3)" });
+      if (this.playState(r, "land")) continue;
+      const k = this.baseScale(s);
+      gsap.fromTo(s.scale, { y: k * 0.9 }, { y: k, duration: 0.18, ease: "back.out(3)" });
     }
+  }
+
+  /** Play a state sheet on a row once (or looping). Returns false if there's no sheet. */
+  playState(row: number, state: string, loop = false): boolean {
+    const s = this.rowSprites[row];
+    if (!s) return false;
+    const id = this.symbolAt(row);
+    const sheet = this.art.sheet(id, state);
+    if (!sheet || sheet.frames.length < 2) return false;
+    const holder = { f: 0 };
+    const n = sheet.frames.length;
+    gsap.to(holder, {
+      f: n - 0.001,
+      duration: n / sheet.fps,
+      ease: "none",
+      repeat: loop ? -1 : 0,
+      onUpdate: () => {
+        s.texture = sheet.frames[Math.floor(holder.f)]!;
+      },
+      onComplete: () => {
+        s.texture = this.art.texture(id);
+      },
+    });
+    return true;
+  }
+
+  setAnticipation(on: boolean): void {
+    gsap.killTweensOf(this.glow);
+    this.glow.visible = on;
+    if (!on) return;
+    const h = this.rows * this.pitch - (this.pitch - this.cell);
+    this.glow.clear().roundRect(-8, -8, this.cell + 16, h + 16, 16).fill({ color: 0x3dd6f5, alpha: 0.22 }).stroke({ width: 4, color: 0x3dd6f5 });
+    this.glow.alpha = 0.5;
+    gsap.to(this.glow, { alpha: 1, duration: 0.35, yoyo: true, repeat: -1, ease: "sine.inOut" });
+  }
+
+  /** Tumble, part 1: winning symbols pop and vanish. */
+  pop(rows: number[], ms: number): Promise<void> {
+    this.frozen = true;
+    return new Promise((resolve) => {
+      if (rows.length === 0 || ms <= 0) {
+        rows.forEach((r) => this.rowSprites[r] && (this.rowSprites[r]!.alpha = 0));
+        resolve();
+        return;
+      }
+      const tl = gsap.timeline({ onComplete: () => resolve() });
+      for (const r of rows) {
+        const s = this.rowSprites[r];
+        if (!s) continue;
+        gsap.killTweensOf(s.scale);
+        const k = this.baseScale(s);
+        tl.to(s.scale, { x: k * 1.2, y: k * 1.2, duration: (ms * 0.35) / 1000, ease: "power1.out" }, 0);
+        tl.to(s.scale, { x: 0, y: 0, duration: (ms * 0.65) / 1000, ease: "back.in(2)" }, (ms * 0.35) / 1000);
+        tl.to(s, { alpha: 0, duration: (ms * 0.65) / 1000 }, (ms * 0.35) / 1000);
+      }
+    });
+  }
+
+  /**
+   * Tumble, part 2: survivors fall to the bottom and `added` new symbols drop in from above.
+   * `column` is the reel's new contents, top to bottom.
+   */
+  drop(removed: number[], column: string[], ms: number): Promise<void> {
+    const added = removed.length;
+    const gone = new Set(removed);
+    const survivors: Sprite[] = [];
+    const recycled: Sprite[] = [];
+    for (let r = 0; r < this.rows; r++) {
+      const s = this.rowSprites[r];
+      if (!s) continue;
+      (gone.has(r) ? recycled : survivors).push(s);
+    }
+    const y = (row: number) => row * this.pitch + this.cell / 2;
+    const dur = Math.max(0.01, ms / 1000);
+    const next: Sprite[] = [];
+    return new Promise((resolve) => {
+      const tl = gsap.timeline({
+        onComplete: () => {
+          const m = Math.round(this.p / this.pitch);
+          column.forEach((id, r) => this.content.set(m - r, id));
+          this.rowSprites = next;
+          this.frozen = false;
+          for (const s of next) {
+            const k = this.baseScale(s);
+            gsap.fromTo(s.scale, { y: k * 0.9 }, { y: k, duration: 0.16, ease: "back.out(3)" });
+          }
+          resolve();
+        },
+      });
+      recycled.forEach((s, j) => {
+        s.texture = this.art.texture(column[j]!);
+        this.fit(s);
+        s.alpha = 1;
+        s.y = y(j - added) - this.pitch * 0.3;
+        next[j] = s;
+        tl.to(s, { y: y(j), duration: dur, ease: "power2.in" }, 0);
+      });
+      survivors.forEach((s, k) => {
+        const row = added + k;
+        next[row] = s;
+        tl.to(s, { y: y(row), duration: dur, ease: "power2.in" }, 0);
+      });
+      if (recycled.length === 0 && survivors.length === 0) tl.to({}, { duration: dur });
+    });
   }
 
   private kill(): void {
@@ -156,7 +294,11 @@ export class Reel {
 
   destroy(): void {
     this.kill();
-    this.resetEffects();
+    gsap.killTweensOf(this.glow);
+    for (const s of this.pool) {
+      gsap.killTweensOf(s);
+      gsap.killTweensOf(s.scale);
+    }
     this.view.destroy({ children: true });
   }
 }

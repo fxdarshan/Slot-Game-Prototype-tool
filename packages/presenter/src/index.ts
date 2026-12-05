@@ -5,10 +5,11 @@
 export * from "./layout";
 export * from "./timeline";
 export * from "./reelMath";
-export { createPresenter, type Presenter, type PresenterOptions } from "./presenter";
+export { createPresenter, type Presenter, type PresenterOptions, type Overlays } from "./presenter";
+export * from "./assets";
 export { placeholderFill, type Look } from "./placeholders";
 
 export const packageInfo = {
   name: "@sgpt/presenter",
-  implementedInPhase: 1,
+  implementedInPhase: 2,
 } as const;
