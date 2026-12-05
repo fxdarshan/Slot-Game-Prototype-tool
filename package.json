@@ -1,0 +1,38 @@
+{
+  "name": "slot-game-prototype-tool",
+  "private": true,
+  "version": "0.0.1",
+  "description": "No-code tool that turns a slot game setup into a playable placeholder demo for artists.",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @sgpt/studio dev",
+    "dev:player": "pnpm --filter @sgpt/player dev",
+    "build": "pnpm --filter @sgpt/studio --filter @sgpt/player build",
+    "preview": "pnpm --filter @sgpt/studio preview",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^22.19.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "globals": "^16.5.0",
+    "prettier": "^3.6.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.46.0",
+    "vite": "^7.3.8",
+    "vitest": "^4.0.0"
+  }
+}

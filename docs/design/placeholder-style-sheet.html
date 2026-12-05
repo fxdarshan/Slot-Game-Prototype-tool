@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slot Prototype Studio — Placeholder Style Sheet</title>
+<style>
+  :root { --bg:#0B0F17; --surface:#121826; --surface-2:#1A2233; --border:#2A3550; --text:#E6ECF5; --muted:#8A96AD; --accent:#3DD6F5; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:"Inter","Segoe UI",system-ui,sans-serif; padding:32px 24px 60px; }
+  .wrap { max-width:1200px; margin:0 auto; }
+  h1 { font-size:28px; font-weight:600; }
+  .lead { color:var(--muted); margin:8px 0 28px; line-height:1.6; max-width:820px; font-size:15px; }
+  h2 { font-size:18px; font-weight:600; margin:36px 0 6px; }
+  .h2sub { color:var(--muted); font-size:14px; margin-bottom:16px; }
+  .looks { display:flex; gap:8px; margin-bottom:8px; }
+  .looks button { border:1px solid var(--border); background:var(--surface); color:var(--text); padding:8px 14px; border-radius:999px; cursor:pointer; font:inherit; font-size:14px; }
+  .looks button.on { background:var(--text); color:var(--bg); }
+  .board { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(122px,1fr)); gap:14px; }
+  .card { background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:12px; display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .card svg { width:88px; height:88px; overflow:visible; }
+  .card .n { font-size:13px; font-weight:600; }
+  .card .k { font-size:11.5px; color:var(--muted); text-align:center; }
+  .tier { font-size:10px; padding:2px 8px; border-radius:999px; background:#ffffff10; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+
+  .states { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:14px; }
+  .state { background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:16px 12px; text-align:center; }
+  .state .cell { width:96px; height:96px; margin:4px auto 12px; position:relative; display:grid; place-items:center; }
+  .state .cell svg { width:88px; height:88px; overflow:visible; }
+  .state b { display:block; font-size:14px; }
+  .state span { font-size:12px; color:var(--muted); line-height:1.45; display:block; margin-top:4px; }
+  .state code { font-size:11px; color:var(--accent); }
+
+  @keyframes idle { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-2px)} }
+  @keyframes land { 0%{transform:translateY(-60px)} 60%{transform:translateY(0) scale(1.08,.88)} 80%{transform:scale(.97,1.04)} 100%{transform:scale(1)} }
+  @keyframes win { 0%,100%{transform:scale(1); filter:drop-shadow(0 0 0 transparent)} 50%{transform:scale(1.1); filter:drop-shadow(0 0 10px var(--accent))} }
+  @keyframes antic { 0%{filter:brightness(1)} 50%{filter:brightness(1.6) drop-shadow(0 0 12px #fff8)} 100%{filter:brightness(1)} }
+  @keyframes expand { 0%,15%{transform:scaleY(1)} 45%,80%{transform:scaleY(2.6)} 100%{transform:scaleY(1)} }
+  @keyframes remove { 0%,20%{transform:scale(1);opacity:1} 50%{transform:scale(1.2);opacity:.8} 70%,100%{transform:scale(0);opacity:0} }
+  @keyframes lock { 0%,30%{box-shadow:0 0 0 0 transparent} 50%,100%{box-shadow:0 0 0 3px var(--accent)} }
+  .a-idle svg { animation:idle 2.4s ease-in-out infinite; }
+  .a-land svg { animation:land 1.4s cubic-bezier(.3,.7,.3,1) infinite; }
+  .a-win svg { animation:win 1s ease-in-out infinite; }
+  .a-antic svg { animation:antic .7s ease-in-out infinite; }
+  .a-expand svg { animation:expand 2.2s ease-in-out infinite; transform-origin:50% 50%; }
+  .a-remove svg { animation:remove 1.6s ease-in infinite; }
+  .a-lock .cell { border-radius:12px; animation:lock 2s ease infinite; }
+
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  td .sw { display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:-2px; margin-right:6px; border:1px solid #ffffff22; }
+  .mini-grid { display:grid; grid-template-columns:repeat(5,64px); gap:6px; padding:10px; background:#232833; border:2px solid #4a5263; border-radius:10px; width:max-content; }
+  .mini-grid svg { width:64px; height:64px; }
+  .pair { display:flex; gap:28px; flex-wrap:wrap; align-items:flex-start; }
+  .pair h3 { font-size:13px; color:var(--muted); font-weight:500; margin-bottom:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Placeholder style sheet</h1>
+  <p class="lead">Every symbol in the prototype starts as a clean, labelled placeholder until real art is dropped in. Two looks are available: <b>Greybox</b> (neutral greys, so the team judges layout and timing, not colour) and <b>Colour-coded</b> (tier colours, so symbols are easy to tell apart at a glance). The shape tells the symbol's kind; the label tells its ID. Placeholder animations are simple motion, so artists can see the exact time slot each real animation must fill.</p>
+
+  <h2>1 · Symbol set</h2>
+  <p class="h2sub">Low and high pay symbols, plus every special kind the tool supports.</p>
+  <div class="looks"><button data-look="grey" class="on">Greybox</button><button data-look="colour">Colour-coded</button></div>
+  <div class="board"><div class="tiles" id="tiles"></div></div>
+
+  <h2>2 · On the reels</h2>
+  <p class="h2sub">The same 5×3 grid in both looks.</p>
+  <div class="board pair">
+    <div><h3>Greybox</h3><div class="mini-grid" id="gridGrey"></div></div>
+    <div><h3>Colour-coded</h3><div class="mini-grid" id="gridColour"></div></div>
+  </div>
+
+  <h2>3 · Animation states (placeholder motion)</h2>
+  <p class="h2sub">Every state is a time slot in the timing profile. The asset list will give the duration each real animation needs to fill.</p>
+  <div class="board"><div class="states" id="states"></div></div>
+
+  <h2>4 · Rules</h2>
+  <div class="board">
+    <table>
+      <tr><th>Kind</th><th>Shape</th><th>Greybox</th><th>Colour-coded</th><th>Label</th></tr>
+      <tbody id="rules"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  // Symbol definitions: id, kind, tier, shape, colour-coded fill, greybox fill, extra text
+  const S = [
+    ["L1","Regular","low","box","#5B7CFA"],["L2","Regular","low","box","#3FA7E0"],["L3","Regular","low","box","#2FBFAE"],
+    ["L4","Regular","low","box","#6CC070"],["L5","Regular","low","box","#8C9EFF"],
+    ["H1","Regular","high","box","#F0544F"],["H2","Regular","high","box","#F2994A"],["H3","Regular","high","box","#E9C46A"],
+    ["H4","Regular","high","box","#C77DFF"],
+    ["WILD","Wild","special","star","#FFD43B"],["SCAT","Scatter / trigger","special","diamond","#E64980"],
+    ["CASH","Cash / money","special","circle","#2FB344","5×"],["COLL","Cash collect","special","hex","#12B886"],
+    ["MULT","Multiplier","special","hex","#FD7E14","×3"],["JP","Jackpot","special","star","#FAB005","MINI"],
+    ["MYST","Mystery","special","box","#868E96","?"],["BLOCK","Blocker / empty","special","box","#343A40"],
+  ];
+  const GREY = { low:"#4a515e", high:"#7d8697", special:"#d9dde5" };
+
+  function shapePath(k, fill, stroke, sw=2){
+    if(k==="star") return `<polygon points="32,5 39.5,23.5 59,24 43.5,36.5 49,56 32,45 15,56 20.5,36.5 5,24 24.5,23.5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+    if(k==="diamond") return `<polygon points="32,4 60,32 32,60 4,32" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+    if(k==="circle") return `<circle cx="32" cy="32" r="27" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+    if(k==="hex") return `<polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+    return `<rect x="4" y="4" width="56" height="56" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  }
+  function lum(hex){ const n=parseInt(hex.slice(1),16); const r=n>>16, g=n>>8&255, b=n&255; return (0.299*r+0.587*g+0.114*b)/255; }
+  function tile([id,kind,tier,shape,colour,extra], look){
+    const fill = look==="grey" ? (id==="BLOCK" ? "#2b313b" : GREY[tier]) : colour;
+    const stroke = look==="grey" ? "#20252e" : "#00000055";
+    const ink = lum(fill) > .6 ? "#1b1f27" : "#f6f7fa";
+    const doubleRing = tier==="high" ? `<rect x="9" y="9" width="46" height="46" rx="7" fill="none" stroke="${ink}" stroke-opacity=".35" stroke-width="1.5"/>` : "";
+    const star = shape==="star";
+    const fs = star ? 9 : id.length>3 ? 11 : 15;
+    const y = star ? (extra ? 37 : 40) : extra ? 29 : 37;
+    const sub = extra ? `<text x="32" y="${star?45:44}" text-anchor="middle" font-size="${star?6.5:10}" font-weight="600" fill="${ink}" opacity=".85" font-family="Segoe UI,system-ui">${extra}</text>` : "";
+    return `<svg viewBox="0 0 64 64">${shapePath(shape,fill,stroke)}${shape==="box"?doubleRing:""}
+      <text x="32" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${ink}" font-family="Segoe UI,system-ui">${id}</text>${sub}</svg>`;
+  }
+
+  function renderTiles(look){
+    document.getElementById("tiles").innerHTML = S.map(s =>
+      `<div class="card">${tile(s,look)}<div class="n">${s[0]}</div><div class="k">${s[1]}</div><span class="tier">${s[2]}</span></div>`).join("");
+  }
+  document.querySelectorAll(".looks button").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".looks button").forEach(x => x.classList.toggle("on", x===b));
+    renderTiles(b.dataset.look);
+  });
+  renderTiles("grey");
+
+  const byId = Object.fromEntries(S.map(s => [s[0], s]));
+  const G = ["H1","L2","WILD","L1","SCAT","L3","H2","L1","H3","L4","WILD","L2","H1","CASH","L5"];
+  document.getElementById("gridGrey").innerHTML = G.map(id => tile(byId[id],"grey")).join("");
+  document.getElementById("gridColour").innerHTML = G.map(id => tile(byId[id],"colour")).join("");
+
+  const STATES = [
+    ["a-idle","Idle","Gentle breathing loop while the reels rest.","idle", "H1"],
+    ["a-land","Land","Drop in, squash and settle. Plays on reel stop or tumble refill.","land","H2"],
+    ["a-win","Win","Pulse and glow while the win is shown.","win","WILD"],
+    ["a-antic","Anticipation","Shimmer on trigger symbols while the last reel slows.","anticipation","SCAT"],
+    ["a-expand","Expand","Wild stretches to fill its reel.","expand","WILD"],
+    ["a-remove","Remove (tumble)","Pop and vanish before new symbols fall.","remove","L3"],
+    ["a-lock","Lock (Hold & Win)","Frame locks around a landed cash symbol.","lock","CASH"],
+  ];
+  document.getElementById("states").innerHTML = STATES.map(([cls,name,desc,state,id]) =>
+    `<div class="state ${cls}"><div class="cell">${tile(byId[id],"colour")}</div><b>${name}</b><span>${desc}</span><code>sym.${id}.${state}</code></div>`).join("");
+
+  const RULES = [
+    ["Low pay (L1…)","Rounded box","#4a515e","Cool family (blue, teal, green)","ID"],
+    ["High pay (H1…)","Rounded box with inner ring","#7d8697","Warm family (red, orange, yellow, purple)","ID"],
+    ["Wild","Star","#d9dde5","Gold #FFD43B","WILD"],
+    ["Scatter / trigger","Diamond","#d9dde5","Magenta #E64980","SCAT"],
+    ["Cash / money","Circle","#d9dde5","Green #2FB344","CASH + value"],
+    ["Collect","Hexagon","#d9dde5","Teal #12B886","COLL"],
+    ["Multiplier","Hexagon","#d9dde5","Orange #FD7E14","MULT + ×value"],
+    ["Jackpot","Star","#d9dde5","Amber #FAB005","JP + tier"],
+    ["Mystery","Rounded box","#d9dde5","Grey #868E96","MYST + ?"],
+    ["Blocker / empty","Rounded box","#2b313b","Charcoal #343A40","BLOCK"],
+  ];
+  document.getElementById("rules").innerHTML = RULES.map(([k,sh,g,c,l]) =>
+    `<tr><td>${k}</td><td>${sh}</td><td><span class="sw" style="background:${g}"></span>${g}</td><td>${c}</td><td>${l}</td></tr>`).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "@sgpt/player",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Minimal standalone player (no editor). Builds to one self-contained HTML file for sharing.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@sgpt/engine": "workspace:*",
+    "@sgpt/presenter": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0",
+    "vite-plugin-singlefile": "^2.3.0"
+  }
+}

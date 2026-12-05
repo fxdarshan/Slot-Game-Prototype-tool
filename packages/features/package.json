@@ -1,0 +1,10 @@
+{
+  "name": "@sgpt/features",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Feature modules (free spins, wilds, Hold & Win…): engine hooks, settings panel, presentation, assets and cheats per module.",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

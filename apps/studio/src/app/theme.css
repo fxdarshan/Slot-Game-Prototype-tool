@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/*
+ * Studio design tokens — Direction A "Midnight Studio" (provisional, Phase 0 WP2).
+ * Source of truth: docs/design/design-tokens.md. Change them there first, then here.
+ */
+@theme {
+  /* Surfaces */
+  --color-bg: #0b0f17;
+  --color-surface: #121826;
+  --color-surface-2: #1a2233;
+  --color-surface-3: #232d42;
+  --color-border: #2a3550;
+  --color-stage: #070a10;
+
+  /* Text */
+  --color-text: #e6ecf5;
+  --color-muted: #8a96ad;
+  --color-dim: #5d6880;
+
+  /* Accents */
+  --color-accent: #3dd6f5;
+  --color-accent-strong: #1fb8da;
+  --color-accent-ink: #04222b;
+  --color-accent-2: #7c8cff;
+
+  /* Status */
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+
+  /* Feature categories */
+  --color-cat-core: #94a3b8;
+  --color-cat-modifier: #a78bfa;
+  --color-cat-freespins: #38bdf8;
+  --color-cat-bonus: #f472b6;
+  --color-cat-jackpot: #facc15;
+  --color-cat-cluster: #34d399;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Type */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+
+  --shadow-glow: 0 0 0 1px rgb(61 214 245 / 0.35), 0 6px 24px rgb(61 214 245 / 0.12);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  -webkit-font-smoothing: antialiased;
+}

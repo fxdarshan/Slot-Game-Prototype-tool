@@ -1,0 +1,10 @@
+{
+  "name": "@sgpt/templates",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Starter game configs (Classic 5×3 lines, 243 Ways, Cluster 7×7 tumble…).",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

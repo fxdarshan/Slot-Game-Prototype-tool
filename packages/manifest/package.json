@@ -1,0 +1,10 @@
+{
+  "name": "@sgpt/manifest",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Asset and animation list generator, with CSV and Markdown writers.",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

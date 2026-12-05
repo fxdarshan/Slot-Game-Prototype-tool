@@ -146,7 +146,7 @@ slot-game-prototype-tool/
     └── e2e/                    # Playwright flows
 ```
 
-> Until the monorepo is set up, `problems_statement.md` and `architecture.md` stay at the repo root.
+> Set up in Phase 0. Design references live in `docs/design/`, decisions in `docs/decisions.md`.
 
 ---
 

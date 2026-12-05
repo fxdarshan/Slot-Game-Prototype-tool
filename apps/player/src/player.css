@@ -1,0 +1,24 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #070a10;
+  color: #e6ecf5;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+.player {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 8px;
+}
+.player h1 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+.player p {
+  color: #8a96ad;
+  margin: 0;
+}

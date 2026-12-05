@@ -1,0 +1,10 @@
+{
+  "name": "@sgpt/schema",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "GameConfig Zod schemas, defaults, migrations and validation rules.",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}
