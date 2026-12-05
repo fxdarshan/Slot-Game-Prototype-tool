@@ -1,0 +1,227 @@
+import { rowsOf, type GameConfig, type Issue, type SymbolDef } from "@sgpt/schema";
+
+/**
+ * Editing helpers: each takes a draft config (already cloned) and keeps every related part
+ * consistent, so artists can change one thing without breaking another.
+ */
+
+/** Change reels/rows, resizing weights and lines to match. */
+export function resizeGrid(
+  c: GameConfig,
+  reels: number,
+  rows: number,
+  rowsPerReel?: number[],
+): void {
+  const old = c.grid.reels;
+  c.grid = {
+    reels,
+    rows,
+    ...(rowsPerReel
+      ? { rowsPerReel: rowsPerReel.slice(0, reels).map((n) => Math.min(n, rows)) }
+      : {}),
+  };
+  if (c.grid.rowsPerReel) while (c.grid.rowsPerReel.length < reels) c.grid.rowsPerReel.push(rows);
+  const resizeWeights = (w: Record<string, number>[]) => {
+    const out = w.slice(0, reels);
+    while (out.length < reels) out.push({ ...(w[Math.min(old, w.length) - 1] ?? {}) });
+    return out;
+  };
+  c.reels.weights = resizeWeights(c.reels.weights);
+  for (const f of c.features) {
+    const w = f.config.weights as Record<string, number>[] | undefined;
+    if (Array.isArray(w)) f.config.weights = resizeWeights(w);
+  }
+  if (c.paySystem.type === "lines") {
+    const counts = rowsOf(c);
+    const changed =
+      old !== reels || c.paySystem.lines.some((l) => l.some((r, i) => r >= (counts[i] ?? rows)));
+    if (changed) c.paySystem.lines = generateLines(counts, c.paySystem.lines.length);
+  }
+}
+
+/** A sensible set of paylines for any grid: straight rows, then Vs, zig-zags and steps. */
+export function generateLines(counts: number[], want: number): number[][] {
+  const reels = counts.length;
+  const rows = Math.max(...counts);
+  const clampTo = (line: number[]) => line.map((r, i) => Math.max(0, Math.min(r, counts[i]! - 1)));
+  const key = (l: number[]) => l.join(",");
+  const out: number[][] = [];
+  const seen = new Set<string>();
+  const add = (l: number[]) => {
+    const c = clampTo(l);
+    if (!seen.has(key(c)) && out.length < want) {
+      seen.add(key(c));
+      out.push(c);
+    }
+  };
+  const mid = Math.floor((rows - 1) / 2);
+  // Middle row first, then the others outwards.
+  const order = [mid, ...Array.from({ length: rows }, (_, i) => i).filter((r) => r !== mid)];
+  for (const r of order) add(Array(reels).fill(r));
+  const half = (reels - 1) / 2;
+  for (let top = 0; top < rows; top++) {
+    for (let bottom = 0; bottom < rows; bottom++) {
+      if (top === bottom) continue;
+      // V shapes and inverted Vs
+      add(
+        Array.from({ length: reels }, (_, i) =>
+          Math.round(top + ((bottom - top) * (half - Math.abs(i - half))) / Math.max(1, half)),
+        ),
+      );
+    }
+  }
+  for (let a = 0; a < rows; a++) {
+    for (let b = 0; b < rows; b++) {
+      if (a === b) continue;
+      add(Array.from({ length: reels }, (_, i) => (i % 2 === 0 ? a : b))); // zig-zag
+      add(Array.from({ length: reels }, (_, i) => (i < reels / 2 ? a : b))); // step
+      add(Array.from({ length: reels }, (_, i) => (i === 0 || i === reels - 1 ? a : b))); // U
+    }
+  }
+  // Fill any remainder with seeded pseudo-random lines.
+  let s = 12345;
+  for (let guard = 0; out.length < want && guard < 5000; guard++) {
+    add(
+      Array.from({ length: reels }, () => {
+        s = (s * 1103515245 + 12345) >>> 0;
+        return s % rows;
+      }),
+    );
+  }
+  return out;
+}
+
+/** Rename a symbol everywhere it's referenced. */
+export function renameSymbol(c: GameConfig, from: string, to: string): void {
+  if (from === to) return;
+  for (const s of c.symbols) {
+    if (s.id === from) s.id = to;
+    if (Array.isArray(s.substitutes))
+      s.substitutes = s.substitutes.map((x) => (x === from ? to : x));
+  }
+  for (const e of c.paytable) if (e.symbolId === from) e.symbolId = to;
+  const fix = (w: Record<string, number>) => {
+    if (from in w) {
+      w[to] = w[from]!;
+      delete w[from];
+    }
+  };
+  c.reels.weights.forEach(fix);
+  for (const f of c.features) {
+    if (f.config.triggerSymbol === from) f.config.triggerSymbol = to;
+    if (Array.isArray(f.config.weights))
+      (f.config.weights as Record<string, number>[]).forEach(fix);
+  }
+}
+
+const PALETTE_LOW = ["#5B7CFA", "#3FA7E0", "#2FBFAE", "#6CC070", "#8C9EFF", "#4CC9F0"];
+const PALETTE_HIGH = ["#F0544F", "#F2994A", "#E9C46A", "#C77DFF", "#FF7AB6", "#FB923C"];
+
+export function nextSymbolId(c: GameConfig, tier: "low" | "high" | "special"): string {
+  const prefix = tier === "low" ? "L" : tier === "high" ? "H" : "S";
+  for (let i = 1; i < 100; i++)
+    if (!c.symbols.some((s) => s.id === `${prefix}${i}`)) return `${prefix}${i}`;
+  return `${prefix}${Date.now() % 1000}`;
+}
+
+/** Add a symbol with a paytable row and a weight on every reel. */
+export function addSymbol(c: GameConfig, tier: "low" | "high"): SymbolDef {
+  const id = nextSymbolId(c, tier);
+  const count = c.symbols.filter((s) => s.tier === tier).length;
+  const def: SymbolDef = {
+    id,
+    name: `${tier === "low" ? "Low" : "High"} ${id.slice(1)}`,
+    tier,
+    kind: "regular",
+    placeholder: { shape: "box", color: (tier === "low" ? PALETTE_LOW : PALETTE_HIGH)[count % 6]! },
+  };
+  // Keep lows before highs before specials.
+  const order = { low: 0, high: 1, special: 2 };
+  const at = c.symbols.findIndex((s) => order[s.tier] > order[tier]);
+  if (at === -1) c.symbols.push(def);
+  else c.symbols.splice(at, 0, def);
+  const pays: Record<string, number> = {};
+  const reels = c.grid.reels;
+  for (let n = 3; n <= reels; n++) pays[String(n)] = (tier === "low" ? 5 : 20) * (n - 2) * (n - 2);
+  c.paytable.push({ symbolId: id, pays });
+  for (const w of c.reels.weights) w[id] = tier === "low" ? 18 : 8;
+  return def;
+}
+
+export function addSpecial(c: GameConfig, kind: "wild" | "scatter"): SymbolDef {
+  const id =
+    kind === "wild"
+      ? c.symbols.some((s) => s.id === "WILD")
+        ? nextSymbolId(c, "special")
+        : "WILD"
+      : c.symbols.some((s) => s.id === "SCAT")
+        ? nextSymbolId(c, "special")
+        : "SCAT";
+  const def: SymbolDef = {
+    id,
+    name: kind === "wild" ? "Wild" : "Scatter",
+    tier: "special",
+    kind,
+    ...(kind === "wild" ? { substitutes: "all" as const } : {}),
+    placeholder:
+      kind === "wild"
+        ? { shape: "star", color: "#FFD43B" }
+        : { shape: "diamond", color: "#E64980" },
+  };
+  c.symbols.push(def);
+  if (kind === "scatter") c.paytable.push({ symbolId: id, pays: { "3": 2, "4": 10, "5": 50 } });
+  c.reels.weights.forEach(
+    (w, r) => (w[id] = kind === "wild" ? (r > 0 && r < c.grid.reels - 1 ? 4 : 0) : 3),
+  );
+  return def;
+}
+
+export function removeSymbol(c: GameConfig, id: string): void {
+  c.symbols = c.symbols.filter((s) => s.id !== id);
+  for (const s of c.symbols)
+    if (Array.isArray(s.substitutes)) s.substitutes = s.substitutes.filter((x) => x !== id);
+  c.paytable = c.paytable.filter((e) => e.symbolId !== id);
+  for (const w of c.reels.weights) delete w[id];
+  for (const f of c.features)
+    if (Array.isArray(f.config.weights))
+      for (const w of f.config.weights as Record<string, number>[]) delete w[id];
+}
+
+/** Volatility starting points: shift weight between low symbols and high symbols/wilds/scatters. */
+export function applyVolatility(c: GameConfig, level: "low" | "medium" | "high"): void {
+  const k = {
+    low: { low: 1.2, high: 0.8, wild: 1.25, scat: 0.85 },
+    medium: { low: 1, high: 1, wild: 1, scat: 1 },
+    high: { low: 0.88, high: 1.15, wild: 0.8, scat: 1.3 },
+  }[level];
+  const byId = new Map(c.symbols.map((s) => [s.id, s]));
+  for (const w of c.reels.weights) {
+    for (const id of Object.keys(w)) {
+      const s = byId.get(id);
+      if (!s) continue;
+      const f =
+        s.kind === "wild"
+          ? k.wild
+          : s.kind === "scatter"
+            ? k.scat
+            : s.tier === "high"
+              ? k.high
+              : k.low;
+      w[id] = Math.round(w[id]! * f * 10) / 10;
+    }
+  }
+}
+
+/** Which panel a config path belongs to (for issue badges). */
+export function sectionOf(path: Issue["path"]): string {
+  const [a, b] = path;
+  if (a === "meta" || a === "bet") return "basics";
+  if (a === "grid" || a === "paySystem") return "grid";
+  if (a === "symbols") return "symbols";
+  if (a === "paytable") return "paytable";
+  if (a === "reels") return "maths";
+  if (a === "spin") return "spin";
+  if (a === "features" || a === "bonusHierarchy") return "features";
+  if (a === "presentation") return b === "timing" ? "spin" : "look";
+  return "basics";
+}

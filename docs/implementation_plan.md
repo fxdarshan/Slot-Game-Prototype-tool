@@ -103,7 +103,7 @@ Decisions log (`docs/decisions.md`), visual direction mock-up, a working empty r
 
 ## 4. Phase 1 — Foundations: "It spins" (1.5–2 weeks)
 
-> **Status (6 Dec 2026):** built and tested; awaiting the demo-checkpoint review. See [`progress.md`](./progress.md).
+> **Status:** complete and signed off (6 Dec 2026).
 
 ### Goal
 Prove the core architecture from start to finish: config → engine → events → presenter → screen. The result is a greybox 5×3 lines game that spins, pays and shows wins, running inside the studio shell. There is no editing yet.
@@ -163,6 +163,8 @@ Darshan plays it and confirms the **feel of the reels and wins** (speeds and eas
 ---
 
 ## 5. Phase 2 — MVP: "See it spin" (3–4 weeks)
+
+> **Status (6 Dec 2026):** built and tested; awaiting the artist hands-on session. See [`progress.md`](./progress.md).
 
 ### Goal
 A non-technical artist can **build their own game in under 10 minutes**, play it, tweak the timings, drop in art, force features, save it and share it as a single HTML file. Scope follows `problems_statement.md` §10 "MVP".

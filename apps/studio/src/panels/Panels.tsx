@@ -1,84 +1,193 @@
-import { useState, type ReactNode } from "react";
-import { waysCount } from "@sgpt/schema";
-import { runSpin, spinSeed } from "@sgpt/engine";
-import { Button, Card, Hint, SectionLabel, Segmented, Slider, Stat } from "../components/ui";
-import { SymbolIcon } from "../components/SymbolIcon";
+import { useState } from "react";
+import { DEFAULT_LAYOUT, rowsOf, waysCount } from "@sgpt/schema";
+import {
+  Button,
+  Card,
+  Field,
+  Hint,
+  IssueLines,
+  NumberInput,
+  SectionLabel,
+  Segmented,
+  Select,
+  Slider,
+  Stepper,
+  TextInput,
+  Toggle,
+  useIssues,
+} from "../components/ui";
 import { fmtMoney, useGame } from "../store/gameStore";
+import { generateLines, resizeGrid } from "../lib/edit";
+import { SymbolsPanel, PaytablePanel } from "./SymbolsPaytable";
+import { MathsPanel } from "./MathsPanel";
+import { FeaturesPanel } from "./FeaturesPanel";
+import { AssetsPanel } from "./AssetsPanel";
 
-/**
- * Setup panels. Phase 1 shows the current game read-only (editing arrives in Phase 2),
- * except timings and look, which can be tried live because they're what Phase 1 reviews.
- */
+/** Setup panels (implementation_plan.md Phase 2 WP2–WP8). Every change applies to the stage live. */
 export function PanelBody({ section }: { section: string }) {
   switch (section) {
     case "basics":
-      return <Basics />;
+      return <BasicsPanel />;
     case "grid":
       return <GridPanel />;
     case "symbols":
-      return <Symbols />;
+      return <SymbolsPanel />;
     case "paytable":
-      return <Paytable />;
+      return <PaytablePanel />;
     case "maths":
-      return <Maths />;
+      return <MathsPanel />;
     case "spin":
       return <SpinPanel />;
+    case "features":
+      return <FeaturesPanel />;
     case "look":
       return <LookPanel />;
-    case "features":
-      return (
-        <Later what="Free spins is the first feature module (Phase 2). Wilds, multipliers, Hold & Win, pick and wheel bonuses follow in Phase 3." />
-      );
     case "assets":
-      return <Assets />;
+      return <AssetsPanel />;
     default:
       return null;
   }
 }
 
-function ReadOnlyNote() {
-  return <p className="text-xs text-dim">Read-only for now: editing arrives in Phase 2.</p>;
-}
+// ---------- Basics ----------
 
-function Later({ what }: { what: string }) {
-  return <Hint>{what}</Hint>;
-}
-
-function Basics() {
-  const c = useGame((s) => s.config);
-  const basis = {
-    lineBet: "Line bet (total ÷ lines)",
-    totalBet: "Total bet",
-    virtualLineBet: `Virtual line bet (total ÷ ${c.bet.virtualLines})`,
-  }[c.bet.payBasis];
+function BasicsPanel() {
+  const d = useGame((s) => s.draft);
+  const edit = useGame((s) => s.edit);
+  const [newBet, setNewBet] = useState<number | undefined>(undefined);
   return (
     <>
-      <Card>
-        <Stat label="Game" value={c.meta.name} />
-        <Stat label="Orientation" value={c.meta.orientation} />
-        <Stat label="Pays are multiples of" value={basis} />
-        <Stat
-          label="Max win"
-          value={c.bet.maxWinX ? `${c.bet.maxWinX.toLocaleString()}× bet` : "No cap"}
+      <Field label="Game name" htmlFor="game-name" issues={useIssues(["meta", "name"])}>
+        <TextInput
+          id="game-name"
+          testId="game-name"
+          value={d.meta.name}
+          maxLength={60}
+          onChange={(v) => edit((c) => (c.meta.name = v))}
         />
-      </Card>
-      <div>
-        <SectionLabel>Bet levels</SectionLabel>
+      </Field>
+      <Field
+        label="Orientation"
+        hint="Which screens the game is designed for. Preview either in the Look panel."
+      >
+        <Segmented
+          label="Orientation"
+          value={d.meta.orientation}
+          onChange={(v) => edit((c) => (c.meta.orientation = v))}
+          options={[
+            { value: "landscape", label: "Landscape" },
+            { value: "portrait", label: "Portrait" },
+            { value: "both", label: "Both" },
+          ]}
+        />
+      </Field>
+      <Field
+        label="Bet levels"
+        issues={useIssues(["bet", "levels"])}
+        hint="Click a level to make it the default; × removes it."
+      >
         <div className="flex flex-wrap gap-1.5">
-          {c.bet.levels.map((l, i) => (
+          {d.bet.levels.map((l, i) => (
             <span
-              key={l}
-              className={`rounded-full px-2.5 py-1 text-sm ${i === c.bet.defaultLevel ? "bg-accent text-accent-ink" : "bg-surface-3 text-muted"}`}
+              key={`${l}-${i}`}
+              className={`flex items-center overflow-hidden rounded-full text-sm ${i === d.bet.defaultLevel ? "bg-accent text-accent-ink" : "bg-surface-3 text-muted"}`}
             >
-              {fmtMoney(l)}
+              <button
+                className="py-1 pl-2.5 pr-1.5"
+                title="Make default"
+                onClick={() => edit((c) => (c.bet.defaultLevel = i))}
+              >
+                {fmtMoney(l)}
+              </button>
+              <button
+                aria-label={`Remove bet ${l}`}
+                className="py-1 pl-0.5 pr-2 opacity-70 hover:opacity-100 disabled:hidden"
+                disabled={d.bet.levels.length <= 1}
+                onClick={() =>
+                  edit((c) => {
+                    c.bet.levels.splice(i, 1);
+                    c.bet.defaultLevel = Math.min(c.bet.defaultLevel, c.bet.levels.length - 1);
+                  })
+                }
+              >
+                ×
+              </button>
             </span>
           ))}
         </div>
+        <div className="mt-2 flex gap-2">
+          <NumberInput
+            value={newBet}
+            onChange={setNewBet}
+            min={0.01}
+            max={100000}
+            allowEmpty
+            placeholder="Add a bet, e.g. 20"
+            label="New bet level"
+          />
+          <Button
+            disabled={!newBet}
+            onClick={() => {
+              if (!newBet) return;
+              edit((c) => {
+                if (!c.bet.levels.includes(newBet))
+                  c.bet.levels = [...c.bet.levels, newBet].sort((a, b) => a - b);
+              });
+              setNewBet(undefined);
+            }}
+          >
+            Add
+          </Button>
+        </div>
+      </Field>
+      <Field label="Paytable values are multiples of" issues={useIssues(["bet", "payBasis"])}>
+        <Select
+          label="Pay basis"
+          value={d.bet.payBasis}
+          onChange={(v) => edit((c) => (c.bet.payBasis = v))}
+          options={[
+            { value: "lineBet", label: "Line bet (total bet ÷ lines)" },
+            { value: "totalBet", label: "Total bet" },
+            { value: "virtualLineBet", label: "Virtual line bet (total ÷ N)" },
+          ]}
+        />
+      </Field>
+      {d.bet.payBasis === "virtualLineBet" && (
+        <Field label="Virtual lines (N)" hint="Ways games often divide the bet by 20 or 25.">
+          <NumberInput
+            value={d.bet.virtualLines}
+            min={1}
+            max={100000}
+            onChange={(v) => v && edit((c) => (c.bet.virtualLines = Math.round(v)))}
+          />
+        </Field>
+      )}
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Max win (× bet)" hint="0 = no cap">
+          <NumberInput
+            value={d.bet.maxWinX}
+            min={0}
+            max={1000000}
+            onChange={(v) => edit((c) => (c.bet.maxWinX = v ?? 0))}
+          />
+        </Field>
+        <Field label="Multipliers" hint="How two multipliers combine">
+          <Segmented
+            label="Multiplier rule"
+            value={d.bet.multiplierMode}
+            onChange={(v) => edit((c) => (c.bet.multiplierMode = v))}
+            options={[
+              { value: "add", label: "Add" },
+              { value: "multiply", label: "Multiply" },
+            ]}
+          />
+        </Field>
       </div>
-      <ReadOnlyNote />
     </>
   );
 }
+
+// ---------- Grid ----------
 
 const LINE_COLOURS = [
   "#3dd6f5",
@@ -94,242 +203,381 @@ const LINE_COLOURS = [
 ];
 
 function GridPanel() {
-  const game = useGame((s) => s.game);
-  const c = game.config;
+  const d = useGame((s) => s.draft);
+  const edit = useGame((s) => s.edit);
+  const counts = rowsOf(d);
+  const irregular = !!d.grid.rowsPerReel;
+  const [sel, setSel] = useState(0);
+  const lines = d.paySystem.type === "lines" ? d.paySystem.lines : [];
+  const line = lines[Math.min(sel, lines.length - 1)];
+  const gridIssues = useIssues(["grid"]);
+  const lineIssues = useIssues(["paySystem"]);
+
   return (
     <>
       <div className="grid grid-cols-2 gap-3">
-        <Big label="Reels" value={game.reels} />
-        <Big label="Rows" value={game.rows} />
+        <Field label="Reels">
+          <Stepper
+            label="reels"
+            testId="reels-stepper"
+            value={d.grid.reels}
+            min={3}
+            max={8}
+            onChange={(v) => edit((c) => resizeGrid(c, v, c.grid.rows, c.grid.rowsPerReel))}
+          />
+        </Field>
+        <Field label={irregular ? "Tallest reel" : "Rows"}>
+          <Stepper
+            label="rows"
+            testId="rows-stepper"
+            value={d.grid.rows}
+            min={2}
+            max={8}
+            onChange={(v) => edit((c) => resizeGrid(c, c.grid.reels, v, c.grid.rowsPerReel))}
+          />
+        </Field>
       </div>
-      <Card>
-        <Stat label="Pay system" value={c.paySystem.type === "lines" ? "Lines" : "Ways"} />
-        {c.paySystem.type === "lines" ? (
-          <>
-            <Stat label="Lines" value={game.lines.length} />
-            <Stat label="Pay both ways" value={c.paySystem.bothWays ? "On" : "Off"} />
-          </>
-        ) : (
-          <Stat label="Ways" value={waysCount(game)} />
-        )}
-      </Card>
-      {game.lines.length > 0 && (
-        <div>
-          <SectionLabel>Paylines</SectionLabel>
-          <div className="grid grid-cols-4 gap-1.5">
-            {game.lines.map((line, i) => (
-              <div
-                key={i}
-                className="rounded-[4px] border border-border bg-surface-2 p-1"
-                title={`Line ${i + 1}`}
-              >
-                <svg viewBox={`0 0 ${game.reels * 10} ${game.rows * 10}`} className="block w-full">
-                  {Array.from({ length: game.reels * game.rows }, (_, k) => (
-                    <rect
-                      key={k}
-                      x={(k % game.reels) * 10 + 1}
-                      y={Math.floor(k / game.reels) * 10 + 1}
-                      width="8"
-                      height="8"
-                      rx="1.5"
-                      fill="#232d42"
-                    />
-                  ))}
-                  <polyline
-                    points={Array.from(
-                      line,
-                      (row, reel) => `${reel * 10 + 5},${row * 10 + 5}`,
-                    ).join(" ")}
-                    fill="none"
-                    stroke={LINE_COLOURS[i % LINE_COLOURS.length]}
-                    strokeWidth="2"
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <div className="text-center text-[10px] text-dim">{i + 1}</div>
-              </div>
-            ))}
-          </div>
+      <Toggle
+        label="Different rows per reel"
+        hint="For shapes like 3-4-5-4-3"
+        checked={irregular}
+        onChange={(on) =>
+          edit((c) => {
+            if (on) {
+              const r = c.grid.rows;
+              const n = c.grid.reels;
+              const mid = (n - 1) / 2;
+              resizeGrid(
+                c,
+                n,
+                r,
+                Array.from({ length: n }, (_, i) => Math.max(1, r - Math.round(Math.abs(i - mid)))),
+              );
+            } else {
+              resizeGrid(c, c.grid.reels, c.grid.rows);
+            }
+          })
+        }
+      />
+      {irregular && (
+        <div className="flex gap-1.5">
+          {counts.map((n, r) => (
+            <div key={r} className="flex-1 text-center">
+              <div className="text-[10px] text-dim">R{r + 1}</div>
+              <NumberInput
+                label={`Rows on reel ${r + 1}`}
+                className="px-1 text-center"
+                value={n}
+                min={1}
+                max={d.grid.rows}
+                onChange={(v) =>
+                  v &&
+                  edit((c) => {
+                    const per = rowsOf(c);
+                    per[r] = v;
+                    resizeGrid(c, c.grid.reels, c.grid.rows, per);
+                  })
+                }
+              />
+            </div>
+          ))}
         </div>
       )}
-      <ReadOnlyNote />
-    </>
-  );
-}
+      <IssueLines issues={gridIssues} />
 
-function Big({ label, value }: { label: string; value: ReactNode }) {
-  return (
-    <div className="rounded-md border border-border bg-surface-2 p-3 text-center">
-      <div className="text-xs uppercase tracking-[0.06em] text-muted">{label}</div>
-      <div className="text-2xl font-semibold">{value}</div>
-    </div>
-  );
-}
-
-function Symbols() {
-  const symbols = useGame((s) => s.config.symbols);
-  const look = useGame((s) => s.look);
-  return (
-    <>
-      <div className="flex flex-col gap-1.5">
-        {symbols.map((d) => (
-          <div
-            key={d.id}
-            className="flex items-center gap-3 rounded-md border border-border bg-surface-2 px-2.5 py-1.5"
-          >
-            <SymbolIcon def={d} look={look} size={36} />
-            <div className="min-w-0 flex-1">
-              <div className="text-sm font-medium">{d.name}</div>
-              <div className="text-xs text-muted">
-                {d.kind === "regular" ? `${d.tier} pay` : d.kind}
-                {d.kind === "wild" ? " · stands in for all regular symbols" : ""}
-                {d.kind === "scatter" ? " · pays anywhere" : ""}
-              </div>
-            </div>
-            <span className="text-xs text-dim">{d.id}</span>
+      <Field label="Pay system">
+        <Segmented
+          label="Pay system"
+          value={d.paySystem.type}
+          onChange={(v) =>
+            edit((c) => {
+              if (v === c.paySystem.type) return;
+              if (v === "ways") {
+                c.paySystem = { type: "ways" };
+                if (c.bet.payBasis === "lineBet") {
+                  c.bet.payBasis = "virtualLineBet";
+                  c.bet.virtualLines = 25;
+                }
+              } else {
+                const want =
+                  c.grid.reels === 5 && c.grid.rows === 3 ? 20 : Math.min(25, c.grid.rows * 5);
+                c.paySystem = {
+                  type: "lines",
+                  lines: generateLines(rowsOf(c), want),
+                  bothWays: false,
+                };
+                c.bet.payBasis = "lineBet";
+              }
+            })
+          }
+          options={[
+            { value: "lines", label: "Lines" },
+            { value: "ways", label: "Ways" },
+            { value: "cluster" as "lines", label: "Cluster", disabled: true, title: "Phase 3" },
+            { value: "megaways" as "lines", label: "Mega", disabled: true, title: "Phase 3" },
+          ]}
+        />
+      </Field>
+      {d.paySystem.type === "ways" ? (
+        <Card>
+          <div className="text-sm text-muted">
+            <b className="text-text">{waysCount({ rowsOf: counts }).toLocaleString()} ways</b> —
+            matching symbols on adjacent reels, from the left, pay in any row.
           </div>
-        ))}
-      </div>
-      <ReadOnlyNote />
-    </>
-  );
-}
-
-function Paytable() {
-  const c = useGame((s) => s.config);
-  const look = useGame((s) => s.look);
-  const bet = useGame((s) => s.config.bet.levels[s.betIndex]!);
-  const byId = new Map(c.symbols.map((d) => [d.id, d]));
-  const counts = Array.from(
-    new Set(c.paytable.flatMap((e) => Object.keys(e.pays).map(Number))),
-  ).sort((a, b) => a - b);
-  const basis =
-    c.bet.payBasis === "lineBet"
-      ? "line bet"
-      : c.bet.payBasis === "totalBet"
-        ? "total bet"
-        : "virtual line bet";
-  return (
-    <>
-      <p className="text-sm text-muted">
-        Multiples of the {basis}. Scatters multiply the total bet.
-      </p>
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="text-xs text-muted">
-            <th className="pb-1 text-left font-medium">Symbol</th>
-            {counts.map((n) => (
-              <th key={n} className="pb-1 text-right font-medium">
-                ×{n}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {[...c.paytable].reverse().map((e) => {
-            const d = byId.get(e.symbolId);
-            return (
-              <tr key={e.symbolId} className="border-t border-border">
-                <td className="py-1">{d && <SymbolIcon def={d} look={look} size={28} />}</td>
-                {counts.map((n) => (
-                  <td key={n} className="py-1 text-right tabular-nums">
-                    {e.pays[String(n)] ?? "–"}
-                  </td>
-                ))}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      <p className="text-xs text-dim">At a {fmtMoney(bet)} bet.</p>
-      <ReadOnlyNote />
-    </>
-  );
-}
-
-function Maths() {
-  const game = useGame((s) => s.game);
-  const look = useGame((s) => s.look);
-  const [est, setEst] = useState<{ rtp: number; hit: number; n: number } | null>(null);
-  const run = () => {
-    const n = 20_000;
-    let won = 0;
-    let hits = 0;
-    const seed = Date.now() >>> 0;
-    for (let i = 0; i < n; i++) {
-      const r = runSpin(game, { totalBet: 1, seed: spinSeed(seed, i) });
-      won += r.totalWin;
-      if (r.totalWin > 0) hits++;
-    }
-    setEst({ rtp: (won / n) * 100, hit: n / hits, n });
-  };
-  return (
-    <>
-      <p className="text-sm text-muted">
-        How often each symbol appears on each reel (relative weights).
-      </p>
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="text-xs text-muted">
-            <th className="pb-1 text-left font-medium">Symbol</th>
-            {game.reelTables.map((_, i) => (
-              <th key={i} className="pb-1 text-right font-medium">
-                R{i + 1}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {game.symbols.map((d) => (
-            <tr key={d.id} className="border-t border-border">
-              <td className="py-0.5">
-                <SymbolIcon def={d} look={look} size={24} />
-              </td>
-              {game.config.reels.weights.map((w, i) => (
-                <td
-                  key={i}
-                  className={`py-0.5 text-right tabular-nums ${w[d.id] ? "" : "text-dim"}`}
+        </Card>
+      ) : (
+        <>
+          <Toggle
+            label="Pay both ways"
+            checked={d.paySystem.type === "lines" && d.paySystem.bothWays}
+            onChange={(v) =>
+              edit((c) => c.paySystem.type === "lines" && (c.paySystem.bothWays = v))
+            }
+          />
+          <SectionLabel
+            right={
+              <span className="flex gap-1">
+                <Button
+                  small
+                  onClick={() =>
+                    edit(
+                      (c) =>
+                        c.paySystem.type === "lines" &&
+                        c.paySystem.lines.push(
+                          Array(c.grid.reels).fill(Math.floor((c.grid.rows - 1) / 2)),
+                        ),
+                    )
+                  }
                 >
-                  {w[d.id] ?? 0}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <Card>
-        <SectionLabel>Quick estimate</SectionLabel>
-        {est ? (
-          <>
-            <Stat label="Return to player" value={`${est.rtp.toFixed(1)}%`} accent />
-            <Stat label="A win every" value={`${est.hit.toFixed(1)} spins`} />
-            <p className="mt-1 text-xs text-dim">
-              {est.n.toLocaleString()} spins · demo maths, an estimate, not certified.
-            </p>
-          </>
-        ) : (
-          <p className="text-sm text-dim">Runs 20,000 spins in your browser.</p>
-        )}
-        <Button className="mt-2 w-full" onClick={run}>
-          {est ? "Run again" : "Run quick estimate"}
-        </Button>
-      </Card>
-      <ReadOnlyNote />
+                  + Line
+                </Button>
+                <Button
+                  small
+                  title="Replace with a standard set"
+                  onClick={() =>
+                    edit(
+                      (c) =>
+                        c.paySystem.type === "lines" &&
+                        (c.paySystem.lines = generateLines(rowsOf(c), c.paySystem.lines.length)),
+                    )
+                  }
+                >
+                  Reset
+                </Button>
+              </span>
+            }
+          >
+            Paylines · {lines.length}
+          </SectionLabel>
+          <div className="grid grid-cols-5 gap-1.5">
+            {lines.map((l, i) => (
+              <button
+                key={i}
+                title={`Line ${i + 1}`}
+                onClick={() => setSel(i)}
+                className={`rounded-[4px] border bg-surface-2 p-1 ${i === sel ? "border-accent" : "border-border"} ${lineIssues.some((x) => x.path[2] === i) ? "ring-1 ring-danger" : ""}`}
+              >
+                <LineDiagram
+                  line={l}
+                  counts={counts}
+                  rows={d.grid.rows}
+                  colour={LINE_COLOURS[i % LINE_COLOURS.length]!}
+                />
+                <div className="text-center text-[10px] text-dim">{i + 1}</div>
+              </button>
+            ))}
+          </div>
+          {line && (
+            <Card>
+              <SectionLabel
+                right={
+                  <Button
+                    small
+                    danger
+                    disabled={lines.length <= 1}
+                    onClick={() =>
+                      edit((c) => c.paySystem.type === "lines" && c.paySystem.lines.splice(sel, 1))
+                    }
+                  >
+                    Delete
+                  </Button>
+                }
+              >
+                Edit line {sel + 1} · click a cell on each reel
+              </SectionLabel>
+              <div
+                className="grid gap-1"
+                style={{ gridTemplateColumns: `repeat(${d.grid.reels}, minmax(0, 1fr))` }}
+              >
+                {counts.map((n, r) => (
+                  <div key={r} className="flex flex-col justify-center gap-1">
+                    {Array.from({ length: n }, (_, row) => (
+                      <button
+                        key={row}
+                        aria-label={`Reel ${r + 1}, row ${row + 1}`}
+                        onClick={() =>
+                          edit(
+                            (c) =>
+                              c.paySystem.type === "lines" && (c.paySystem.lines[sel]![r] = row),
+                          )
+                        }
+                        className={`aspect-square rounded-[4px] ${line[r] === row ? "bg-accent" : "bg-surface-3 hover:bg-accent/40"}`}
+                      />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </Card>
+          )}
+          <IssueLines issues={lineIssues} />
+        </>
+      )}
     </>
   );
 }
+
+function LineDiagram({
+  line,
+  counts,
+  rows,
+  colour,
+}: {
+  line: number[];
+  counts: number[];
+  rows: number;
+  colour: string;
+}) {
+  const reels = counts.length;
+  const top = (r: number) => ((rows - counts[r]!) / 2) * 10;
+  return (
+    <svg viewBox={`0 0 ${reels * 10} ${rows * 10}`} className="block w-full">
+      {counts.map((n, r) =>
+        Array.from({ length: n }, (_, row) => (
+          <rect
+            key={`${r}-${row}`}
+            x={r * 10 + 1}
+            y={top(r) + row * 10 + 1}
+            width="8"
+            height="8"
+            rx="1.5"
+            fill="#232d42"
+          />
+        )),
+      )}
+      <polyline
+        points={line.map((row, reel) => `${reel * 10 + 5},${top(reel) + row * 10 + 5}`).join(" ")}
+        fill="none"
+        stroke={colour}
+        strokeWidth="2"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+// ---------- Spin ----------
 
 function SpinPanel() {
-  const t = useGame((s) => s.timing);
-  const { setTiming, resetTiming } = useGame.getState();
+  const d = useGame((s) => s.draft);
+  const edit = useGame((s) => s.edit);
+  const t = d.presentation.timing;
+  const set = (k: keyof typeof t) => (v: number) =>
+    edit((c) => (c.presentation.timing[k] = v), `timing.${k}`);
+  const [ladder, setLadder] = useState(d.spin.tumble.multiplierLadder.join(", "));
+  const tumbleIssues = useIssues(["spin", "tumble"]);
   return (
     <>
-      <Hint>
-        Try timings live on the stage. Changes apply from the next spin; saving them arrives in
-        Phase 2.
-      </Hint>
-      <SectionLabel>Reels</SectionLabel>
+      <Field label="Spin type">
+        <Segmented
+          label="Spin type"
+          value={d.spin.mode}
+          onChange={(v) => edit((c) => (c.spin.mode = v))}
+          options={[
+            { value: "normal", label: "Normal" },
+            { value: "tumble", label: "Tumble" },
+          ]}
+        />
+      </Field>
+      {d.spin.mode === "tumble" && (
+        <Card className="flex flex-col gap-3">
+          <Field label="Most tumbles per spin">
+            <NumberInput
+              value={d.spin.tumble.maxCascades}
+              min={1}
+              max={50}
+              onChange={(v) => v && edit((c) => (c.spin.tumble.maxCascades = Math.round(v)))}
+            />
+          </Field>
+          <Field
+            label="Multiplier per tumble"
+            hint="e.g. 1, 2, 3, 5 — the last value repeats. Leave empty for none."
+            issues={tumbleIssues}
+          >
+            <input
+              className="w-full rounded-sm border border-border bg-surface-2 px-2.5 py-2 text-[15px] outline-none focus:border-accent"
+              value={ladder}
+              aria-label="Multiplier ladder"
+              onChange={(e) => setLadder(e.target.value)}
+              onBlur={() =>
+                edit((c) => {
+                  c.spin.tumble.multiplierLadder = ladder
+                    .split(/[,\s]+/)
+                    .map(Number)
+                    .filter((n) => Number.isFinite(n) && n >= 1)
+                    .slice(0, 20);
+                })
+              }
+            />
+          </Field>
+          <Slider
+            label="Show each tumble's wins"
+            value={t.tumbleWinMs}
+            min={0}
+            max={2000}
+            step={20}
+            unit=" ms"
+            onChange={set("tumbleWinMs")}
+          />
+          <Slider
+            label="Pop winners"
+            value={t.tumbleRemoveMs}
+            min={0}
+            max={1500}
+            step={20}
+            unit=" ms"
+            onChange={set("tumbleRemoveMs")}
+          />
+          <Slider
+            label="Drop new symbols"
+            value={t.tumbleDropMs}
+            min={0}
+            max={1500}
+            step={20}
+            unit=" ms"
+            onChange={set("tumbleDropMs")}
+          />
+        </Card>
+      )}
+      <Field label="Stop order">
+        <Segmented
+          label="Stop order"
+          value={d.spin.stopOrder}
+          onChange={(v) => edit((c) => (c.spin.stopOrder = v))}
+          options={[
+            { value: "ltr", label: "Left → right" },
+            { value: "together", label: "Together" },
+            { value: "random", label: "Random" },
+          ]}
+        />
+      </Field>
+      <Toggle
+        label="Anticipation"
+        hint="Slow the last reels when a feature is one symbol away"
+        checked={d.spin.anticipation}
+        onChange={(v) => edit((c) => (c.spin.anticipation = v))}
+      />
+      <SectionLabel>Reel timing</SectionLabel>
       <Slider
         label="Spin time before first stop"
         value={t.spinDurationMs}
@@ -337,7 +585,7 @@ function SpinPanel() {
         max={3000}
         step={50}
         unit=" ms"
-        onChange={(v) => setTiming({ spinDurationMs: v })}
+        onChange={set("spinDurationMs")}
       />
       <Slider
         label="Stop stagger between reels"
@@ -346,7 +594,7 @@ function SpinPanel() {
         max={800}
         step={10}
         unit=" ms"
-        onChange={(v) => setTiming({ reelStopStaggerMs: v })}
+        onChange={set("reelStopStaggerMs")}
       />
       <Slider
         label="Spin speed"
@@ -355,7 +603,7 @@ function SpinPanel() {
         max={60}
         step={1}
         unit=" sym/s"
-        onChange={(v) => setTiming({ spinSpeed: v })}
+        onChange={set("spinSpeed")}
       />
       <Slider
         label="Stop bounce"
@@ -364,7 +612,7 @@ function SpinPanel() {
         max={1}
         step={0.05}
         unit=""
-        onChange={(v) => setTiming({ stopBounce: v })}
+        onChange={set("stopBounce")}
       />
       <Slider
         label="Wind-up before spinning"
@@ -373,9 +621,20 @@ function SpinPanel() {
         max={500}
         step={10}
         unit=" ms"
-        onChange={(v) => setTiming({ windUpMs: v })}
+        onChange={set("windUpMs")}
       />
-      <SectionLabel>Wins</SectionLabel>
+      {d.spin.anticipation && (
+        <Slider
+          label="Anticipation per reel"
+          value={t.anticipationMs}
+          min={0}
+          max={4000}
+          step={50}
+          unit=" ms"
+          onChange={set("anticipationMs")}
+        />
+      )}
+      <SectionLabel>Win timing</SectionLabel>
       <Slider
         label="Show all wins"
         value={t.winShowAllMs}
@@ -383,7 +642,7 @@ function SpinPanel() {
         max={5000}
         step={50}
         unit=" ms"
-        onChange={(v) => setTiming({ winShowAllMs: v })}
+        onChange={set("winShowAllMs")}
       />
       <Slider
         label="Count-up"
@@ -392,7 +651,7 @@ function SpinPanel() {
         max={5000}
         step={50}
         unit=" ms"
-        onChange={(v) => setTiming({ countUpMs: v })}
+        onChange={set("countUpMs")}
       />
       <Slider
         label="Each win while cycling"
@@ -401,62 +660,146 @@ function SpinPanel() {
         max={4000}
         step={50}
         unit=" ms"
-        onChange={(v) => setTiming({ winCycleMs: v })}
+        onChange={set("winCycleMs")}
       />
-      <Button onClick={resetTiming}>Reset to template timings</Button>
-      <p className="text-xs text-dim">Spin type is Normal. Tumbling arrives in Phase 2.</p>
+      <SectionLabel>Feature screens</SectionLabel>
+      <Slider
+        label="Intro screen"
+        value={t.featureIntroMs}
+        min={0}
+        max={8000}
+        step={100}
+        unit=" ms"
+        onChange={set("featureIntroMs")}
+      />
+      <Slider
+        label="Outro screen"
+        value={t.featureOutroMs}
+        min={0}
+        max={8000}
+        step={100}
+        unit=" ms"
+        onChange={set("featureOutroMs")}
+      />
     </>
   );
 }
+
+// ---------- Look ----------
 
 function LookPanel() {
-  const look = useGame((s) => s.look);
+  const d = useGame((s) => s.draft);
+  const edit = useGame((s) => s.edit);
+  const orientation = useGame((s) => s.orientation);
+  const layoutEditing = useGame((s) => s.layoutEditing);
+  const { setOrientation, setLayoutEditing } = useGame.getState();
+  const h = d.presentation.highlight;
+  const tiers = d.presentation.winTiers;
   return (
     <>
-      <SectionLabel>Placeholder look</SectionLabel>
+      <Field label="Placeholder look">
+        <Segmented
+          label="Placeholder look"
+          value={d.presentation.look}
+          onChange={(v) => edit((c) => (c.presentation.look = v))}
+          options={[
+            { value: "greybox", label: "Greybox" },
+            { value: "colour", label: "Colour-coded" },
+          ]}
+        />
+      </Field>
+      <SectionLabel>Win highlight</SectionLabel>
+      <div className="flex flex-col gap-2.5">
+        <Toggle
+          label="Draw win lines"
+          checked={h.lines}
+          onChange={(v) => edit((c) => (c.presentation.highlight.lines = v))}
+        />
+        <Toggle
+          label="Frame winning symbols"
+          checked={h.frames}
+          onChange={(v) => edit((c) => (c.presentation.highlight.frames = v))}
+        />
+        <Toggle
+          label="Dim the rest"
+          checked={h.dim}
+          onChange={(v) => edit((c) => (c.presentation.highlight.dim = v))}
+        />
+        <Toggle
+          label="Cycle through wins"
+          checked={h.cycle}
+          onChange={(v) => edit((c) => (c.presentation.highlight.cycle = v))}
+        />
+      </div>
+      <SectionLabel>Win tiers</SectionLabel>
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="text-xs text-muted">
+            <th className="pb-1 text-left font-medium">Tier</th>
+            <th className="pb-1 text-left font-medium">From (× bet)</th>
+            <th className="pb-1 text-left font-medium">Length (ms)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {(["big", "mega", "epic"] as const).map((k) => (
+            <tr key={k}>
+              <td className="py-1 pr-2 capitalize">{k}</td>
+              <td className="py-1 pr-2">
+                <NumberInput
+                  label={`${k} threshold`}
+                  value={tiers[k].x}
+                  min={1}
+                  max={100000}
+                  onChange={(v) => v && edit((c) => (c.presentation.winTiers[k].x = v))}
+                />
+              </td>
+              <td className="py-1">
+                <NumberInput
+                  label={`${k} length`}
+                  value={tiers[k].ms}
+                  min={0}
+                  max={20000}
+                  step={100}
+                  onChange={(v) => edit((c) => (c.presentation.winTiers[k].ms = v ?? 0))}
+                />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <IssueLines issues={useIssues(["presentation", "winTiers"])} />
+      <SectionLabel>Layout</SectionLabel>
       <Segmented
-        label="Placeholder look"
-        value={look}
-        onChange={useGame.getState().setLook}
+        label="Preview orientation"
+        value={orientation}
+        onChange={setOrientation}
         options={[
-          { value: "greybox", label: "Greybox" },
-          { value: "colour", label: "Colour-coded" },
+          { value: "landscape", label: "Landscape 16:9" },
+          { value: "portrait", label: "Portrait 9:16" },
         ]}
       />
-      <Hint>
-        Layout zones (background, frame, logo) are shown as labelled placeholders. Dragging them and
-        win-tier celebrations arrive in Phase 2.
-      </Hint>
-    </>
-  );
-}
-
-function Assets() {
-  const symbols = useGame((s) => s.config.symbols);
-  return (
-    <>
-      <Hint>
-        Dropping in real art arrives in Phase 2. This is a preview of the asset list the tool will
-        generate.
-      </Hint>
-      <div className="flex flex-col gap-1 text-sm">
-        {symbols.map((d) => (
-          <div key={d.id} className="flex justify-between border-b border-border py-1">
-            <span>sym.{d.id}</span>
-            <span className="text-xs text-muted">
-              idle · land · win{d.kind === "scatter" ? " · anticipation" : ""}
-            </span>
-          </div>
-        ))}
-        <div className="flex justify-between border-b border-border py-1">
-          <span>bg.base</span>
-          <span className="text-xs text-muted">1920×1080</span>
-        </div>
-        <div className="flex justify-between border-b border-border py-1">
-          <span>ui.frame · ui.logo</span>
-          <span className="text-xs text-muted">static</span>
-        </div>
-      </div>
+      <Toggle
+        label="Edit layout zones on the stage"
+        hint="Drag the reel and logo zones; drag the corner to resize"
+        checked={layoutEditing}
+        onChange={setLayoutEditing}
+      />
+      {layoutEditing && (
+        <Hint>
+          Drag a zone to move it; drag its corner square to resize. Each orientation has its own
+          layout.
+        </Hint>
+      )}
+      <Button
+        onClick={() =>
+          edit(
+            (c) =>
+              (c.presentation.layout[orientation] = structuredClone(DEFAULT_LAYOUT[orientation])),
+          )
+        }
+      >
+        Reset {orientation} layout
+      </Button>
     </>
   );
 }

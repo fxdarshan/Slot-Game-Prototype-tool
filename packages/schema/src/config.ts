@@ -59,7 +59,10 @@ export const PaySystem = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("lines"),
     /** Each line lists the row index (0 = top) on every reel, left to right. */
-    lines: z.array(z.array(z.number().int().min(0))).min(1, "Add at least one line").max(100),
+    lines: z
+      .array(z.array(z.number().int().min(0)))
+      .min(1, "Add at least one line")
+      .max(100),
     bothWays: z.boolean().default(false),
   }),
   z.object({ type: z.literal("ways") }),
@@ -170,8 +173,11 @@ export const LayoutZones = z.object({
 export type LayoutZones = z.infer<typeof LayoutZones>;
 
 export const DEFAULT_LAYOUT: { landscape: LayoutZones; portrait: LayoutZones } = {
-  landscape: { reels: { x: 300, y: 190, w: 1320, h: 760 }, logo: { x: 730, y: 48, w: 460, h: 100 } },
-  portrait: { reels: { x: 40, y: 520, w: 1000, h: 900 }, logo: { x: 240, y: 220, w: 600, h: 180 } },
+  landscape: {
+    reels: { x: 300, y: 190, w: 1320, h: 760 },
+    logo: { x: 730, y: 48, w: 460, h: 100 },
+  },
+  portrait: { reels: { x: 110, y: 560, w: 860, h: 860 }, logo: { x: 240, y: 240, w: 600, h: 180 } },
 };
 
 const Tier = z.object({

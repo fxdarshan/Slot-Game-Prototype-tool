@@ -2,7 +2,13 @@ import { describe, expect, it } from "vitest";
 import { compileGame, mustParseConfig, type GameConfigInput } from "@sgpt/schema";
 import { playRound, spinSeed, nearMissGrid } from "@sgpt/engine";
 import { classic5x3Lines, PLAYABLE_TEMPLATES } from "@sgpt/templates";
-import { buildFeatures, freeSpins, validateFeatures, FEATURE_MODULES, PLANNED_FEATURES } from "./index";
+import {
+  buildFeatures,
+  freeSpins,
+  validateFeatures,
+  FEATURE_MODULES,
+  PLANNED_FEATURES,
+} from "./index";
 
 const cfg = mustParseConfig(classic5x3Lines);
 const game = compileGame(cfg);
@@ -29,7 +35,10 @@ describe("registry", () => {
 
 describe("validation", () => {
   it("reports module schema errors with full paths", () => {
-    const c = mustParseConfig({ ...classic5x3Lines, features: [{ id: "fs", type: "freeSpins", config: { triggerSymbol: "SCAT" } }] });
+    const c = mustParseConfig({
+      ...classic5x3Lines,
+      features: [{ id: "fs", type: "freeSpins", config: { triggerSymbol: "SCAT" } }],
+    });
     const issues = validateFeatures(c);
     expect(issues[0]?.path.slice(0, 4)).toEqual(["features", 0, "config", "awards"]);
     expect(issues[0]?.message).toMatch(/^Free spins:/);
@@ -37,19 +46,26 @@ describe("validation", () => {
   it("reports a missing trigger symbol and impossible counts in plain language", () => {
     const c = mustParseConfig({
       ...classic5x3Lines,
-      features: [{ id: "fs", type: "freeSpins", config: { triggerSymbol: "BONUS", awards: { "16": 10 } } }],
+      features: [
+        { id: "fs", type: "freeSpins", config: { triggerSymbol: "BONUS", awards: { "16": 10 } } },
+      ],
     });
     const msgs = validateFeatures(c).map((i) => i.message);
     expect(msgs).toContain("Free spins: Trigger symbol BONUS doesn't exist.");
     expect(msgs).toContain("Free spins: 16 trigger symbols can't fit on a 15-cell grid.");
   });
   it("flags unknown feature types", () => {
-    const c = mustParseConfig({ ...classic5x3Lines, features: [{ id: "x", type: "teleport", config: {} }] });
+    const c = mustParseConfig({
+      ...classic5x3Lines,
+      features: [{ id: "x", type: "teleport", config: {} }],
+    });
     expect(validateFeatures(c)[0]?.message).toBe("Unknown feature type: teleport.");
   });
   it("all templates are valid", () => {
     for (const t of PLAYABLE_TEMPLATES) {
-      const errors = validateFeatures(mustParseConfig(t.config)).filter((i) => i.severity === "error");
+      const errors = validateFeatures(mustParseConfig(t.config)).filter(
+        (i) => i.severity === "error",
+      );
       expect(errors).toEqual([]);
     }
   });
@@ -96,7 +112,12 @@ describe("free spins", () => {
 
   it("near miss never triggers", () => {
     for (let seed = 1; seed < 50; seed++) {
-      const r = playRound(game, { seed, totalBet: 1, forcedGrid: nearMissGrid(game, "SCAT", 3, seed), features });
+      const r = playRound(game, {
+        seed,
+        totalBet: 1,
+        forcedGrid: nearMissGrid(game, "SCAT", 3, seed),
+        features,
+      });
       expect(r.feature).toBeUndefined();
     }
   });
@@ -124,20 +145,24 @@ describe("free spins", () => {
 });
 
 describe("demo maths stays in a believable band (full rounds, 100k each)", () => {
-  it.each(PLAYABLE_TEMPLATES.map((t) => [t.name, t] as const))("%s", (_, t) => {
-    const g = compileGame(mustParseConfig(t.config));
-    const f = buildFeatures(g);
-    let won = 0;
-    let hits = 0;
-    const N = 100_000;
-    for (let i = 0; i < N; i++) {
-      const r = playRound(g, { totalBet: 1, seed: spinSeed(31337, i), features: f });
-      won += r.totalWin;
-      if (r.totalWin > 0) hits++;
-    }
-    expect(won / N).toBeGreaterThan(0.86);
-    expect(won / N).toBeLessThan(1.0);
-    expect(N / hits).toBeGreaterThan(1.5);
-    expect(N / hits).toBeLessThan(5);
-  }, 60_000);
+  it.each(PLAYABLE_TEMPLATES.map((t) => [t.name, t] as const))(
+    "%s",
+    (_, t) => {
+      const g = compileGame(mustParseConfig(t.config));
+      const f = buildFeatures(g);
+      let won = 0;
+      let hits = 0;
+      const N = 100_000;
+      for (let i = 0; i < N; i++) {
+        const r = playRound(g, { totalBet: 1, seed: spinSeed(31337, i), features: f });
+        won += r.totalWin;
+        if (r.totalWin > 0) hits++;
+      }
+      expect(won / N).toBeGreaterThan(0.86);
+      expect(won / N).toBeLessThan(1.0);
+      expect(N / hits).toBeGreaterThan(1.5);
+      expect(N / hits).toBeLessThan(5);
+    },
+    60_000,
+  );
 });

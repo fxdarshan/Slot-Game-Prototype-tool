@@ -307,9 +307,24 @@ describe("tumbling spins", () => {
     const grid = g("L1 L2 L3 L4 L5", "H1 H1 H1 L5 L4", "L4 L3 L2 L1 L2");
     const r = runSpin(tumble, { totalBet: 1, seed: 11, forcedGrid: grid });
     const types = r.events.map((e) => e.t);
-    expect(types.slice(0, 7)).toEqual(["reelsStart", "reelStop", "reelStop", "reelStop", "reelStop", "reelStop", "win"]);
+    expect(types.slice(0, 7)).toEqual([
+      "reelsStart",
+      "reelStop",
+      "reelStop",
+      "reelStop",
+      "reelStop",
+      "reelStop",
+      "win",
+    ]);
     const remove = r.events.find((e) => e.t === "cascadeRemove");
-    expect(remove).toMatchObject({ step: 1, cells: [[0, 1], [1, 1], [2, 1]] });
+    expect(remove).toMatchObject({
+      step: 1,
+      cells: [
+        [0, 1],
+        [1, 1],
+        [2, 1],
+      ],
+    });
     const drop = r.events.find((e) => e.t === "cascadeDrop");
     if (drop?.t !== "cascadeDrop") throw new Error("no drop");
     // Reel 1: the top symbol L1 falls into the middle row; one new symbol arrives on top.
@@ -356,7 +371,13 @@ describe("irregular grids (3-4-5-4-3)", () => {
     const r = runSpin(irr, { totalBet: 1, seed: 3 });
     expect(r.grid.map((c) => c.length)).toEqual([3, 4, 5, 4, 3]);
     expect(irr.cells).toBe(19);
-    const all = [["L1", "L1", "L1"], ["L1", "L1", "L1", "L1"], ["L1", "L1", "L1", "L1", "L1"], ["L1", "L1", "L1", "L1"], ["L1", "L1", "L1"]];
+    const all = [
+      ["L1", "L1", "L1"],
+      ["L1", "L1", "L1", "L1"],
+      ["L1", "L1", "L1", "L1", "L1"],
+      ["L1", "L1", "L1", "L1"],
+      ["L1", "L1", "L1"],
+    ];
     const w = evaluateGrid(irr, toIndexGrid(irr, all), 1)[0]!;
     expect(w.ways).toBe(3 * 4 * 5 * 4 * 3);
   });
@@ -374,7 +395,9 @@ describe("cheat grids", () => {
   it("forceTriggerGrid plants exactly the needed trigger symbols on different reels", () => {
     for (let seed = 1; seed < 50; seed++) {
       const grid = forceTriggerGrid(lines, "SCAT", 3, seed);
-      const cells = grid.flatMap((col, r) => col.map((s, row) => [s, r, row] as const)).filter(([s]) => s === "SCAT");
+      const cells = grid
+        .flatMap((col, r) => col.map((s, row) => [s, r, row] as const))
+        .filter(([s]) => s === "SCAT");
       expect(cells).toHaveLength(3);
       expect(new Set(cells.map(([, r]) => r)).size).toBe(3);
     }

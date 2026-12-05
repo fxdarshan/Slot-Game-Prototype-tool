@@ -44,7 +44,10 @@ describe("layout", () => {
     expect(L.reelY[1]! - L.reelY[2]!).toBeCloseTo(L.pitch / 2, 5);
   });
   it("follows a moved reel zone and portrait designs", () => {
-    const L = computeLayout([3, 3, 3], { reels: { x: 100, y: 100, w: 300, h: 300 }, logo: DEFAULT_LAYOUT.landscape.logo });
+    const L = computeLayout([3, 3, 3], {
+      reels: { x: 100, y: 100, w: 300, h: 300 },
+      logo: DEFAULT_LAYOUT.landscape.logo,
+    });
     expect(L.gridX).toBeGreaterThanOrEqual(100);
     expect(L.gridX + L.gridW).toBeLessThanOrEqual(400);
     const P = computeLayout([3, 3, 3, 3, 3], DEFAULT_LAYOUT.portrait, "portrait");
@@ -96,7 +99,9 @@ describe("spin plans", () => {
     expect(p.anticipating).toContain(4);
     const last = p.anticipating.at(-1)!;
     const prev = p.order[p.order.indexOf(last) - 1]!;
-    expect(p.stopStartMs[last]! - p.stopStartMs[prev]!).toBeGreaterThanOrEqual(timing.anticipationMs);
+    expect(p.stopStartMs[last]! - p.stopStartMs[prev]!).toBeGreaterThanOrEqual(
+      timing.anticipationMs,
+    );
     expect(p.segments[1]!.kind).toBe("anticipation");
   });
 
@@ -121,13 +126,20 @@ describe("round plans", () => {
   const features = buildFeatures(game);
 
   it("adds intro, free spins and outro segments when a feature triggers", () => {
-    const round = playRound(game, { seed: 7, totalBet: 1, features, forcedGrid: forceTriggerGrid(game, "SCAT", 3, 7) });
+    const round = playRound(game, {
+      seed: 7,
+      totalBet: 1,
+      features,
+      forcedGrid: forceTriggerGrid(game, "SCAT", 3, 7),
+    });
     const p = planRound(round, info({ anticipation: { symbolId: "SCAT", needed: 3 } }));
     const ids = p.segments.map((s) => s.id);
     expect(ids).toContain("fs-intro");
     expect(ids).toContain("fs-spins");
     expect(ids).toContain("fs-outro");
-    expect(p.readyMs).toBeGreaterThan(p.winsStartMs + timing.featureIntroMs + timing.featureOutroMs);
+    expect(p.readyMs).toBeGreaterThan(
+      p.winsStartMs + timing.featureIntroMs + timing.featureOutroMs,
+    );
   });
 
   it("picks the win tier from the round total", () => {

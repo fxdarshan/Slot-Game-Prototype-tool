@@ -17,6 +17,10 @@ Decisions that change what gets built. **Provisional** means the default from th
 | D12 | Starter template maths | Classic lines ≈ 92.5% RTP, a win 1 spin in 3.0; 243 Ways ≈ 94%, 1 in 3.1 (1M spins). Demo maths only. | Decided | Claude | 2026-12-06 | Phase 1 |
 | D13 | Product name | **MockD** (repo name unchanged; internal package scope stays `@sgpt/*`) | Confirmed | Darshan | 2026-12-06 | All |
 | D14 | Public test link | GitHub Pages from the `gh-pages` branch, rebuilt by `.github/workflows/pages.yml` on every push to main: https://fxdarshan.github.io/Slot-Game-Prototype-tool/ | Confirmed | Darshan | 2026-12-06 | All |
+| D15 | Feature settings panels | Feature modules (`packages/features`) stay UI-free; each module's settings panel lives in the studio, keyed by module type. Same contract otherwise (architecture §8.1). | Decided | Claude | 2026-12-06 | Phase 2+ |
+| D16 | Player HUD | The exported player uses a small plain-DOM HUD (no React) to stay light: 795 KB single file. | Decided | Claude | 2026-12-06 | Phase 2 |
+| D17 | Grid handles on the stage | Grid size is set with steppers in the Grid panel; dragging grid handles on the stage is deferred (plan risk fallback). Layout zones *are* draggable on the stage. | Decided | Claude | 2026-12-06 | Phase 2 |
+| D18 | Projects storage | Autosave in the browser (IndexedDB) plus `.slotproj` zip files; nothing leaves the computer unless exported. | Decided | Claude | 2026-12-06 | Phase 2 |
 | D10 | Tooling versions | Node 22+, pnpm 10, TypeScript 5.9, Vite 7, React 19, Tailwind 4, Vitest 4, Playwright | Decided | Claude | 2026-12-06 | All |
 
 ## How to change a decision

@@ -2,6 +2,20 @@
 
 All notable changes to MockD (the slot game prototype tool). Dates are in IST.
 
+## [0.2.0] — 2026-12-06 · Phase 2: MVP, "See it spin"
+
+### Added
+- **Everything is editable**: Basics, Grid (irregular reels, line editor), Symbols, Paytable, Maths (weights, volatility presets, quick estimate), Spin (normal/tumble, stop order, anticipation, all timings), Features, Look (highlight, win tiers, layout zones, portrait), Assets.
+- **Tumbling spins** with a multiplier ladder; **free spins** module with retriggers, multiplier and its own reels; **Big/Mega/Epic** celebrations; anticipation.
+- **Art swap**: drop images and sprite sheets onto symbols, backgrounds, frame and logo.
+- **Cheats**: force free spins, near miss, big/mega win, paint a grid; pause; turbo; safe-area and phone overlays.
+- **Projects**: first-run wizard, templates (Classic, 243 Ways, Tumble 6×5, Blank), autosave in the browser, recent projects, `.slotproj` files, duplicate as variation, undo/redo.
+- **Share**: export one HTML file (reviewer or clean) that plays offline.
+- Schema v2 (with automatic upgrade of v1 games), feature module contract (`packages/features`).
+
+### Changed
+- Templates re-tuned with features included: 93–95% demo RTP over 1M rounds each.
+
 ## [0.1.0] — 2026-12-06 · Phase 1: Foundations, "It spins"
 
 ### Added

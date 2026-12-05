@@ -95,7 +95,11 @@ export function playRound(game: CompiledGame, opts: RoundOptions): RoundResult {
     for (const f of features) {
       const trigger = f.checkTrigger(base);
       if (!trigger) continue;
-      const run = f.run(trigger, { seed: opts.seed, totalBet: opts.totalBet, capLeft: cap - base.totalWin });
+      const run = f.run(trigger, {
+        seed: opts.seed,
+        totalBet: opts.totalBet,
+        capLeft: cap - base.totalWin,
+      });
       feature = { ...run, id: f.id, type: f.type, trigger };
       break;
     }
@@ -106,7 +110,15 @@ export function playRound(game: CompiledGame, opts: RoundOptions): RoundResult {
     total = money(cap);
     capped = true;
   }
-  return { seed: opts.seed, totalBet: opts.totalBet, base, feature, totalWin: total, x: total / opts.totalBet, capped };
+  return {
+    seed: opts.seed,
+    totalBet: opts.totalBet,
+    base,
+    feature,
+    totalWin: total,
+    x: total / opts.totalBet,
+    capped,
+  };
 }
 
 /** Count a symbol on a result's final grid. */

@@ -15,17 +15,83 @@ export const FEATURE_MODULES: readonly FeatureModule<any>[] = [freeSpins];
 
 /** Modules still to come, shown in the gallery with their phase (implementation_plan.md §6–7). */
 export const PLANNED_FEATURES: readonly PlannedFeature[] = [
-  { type: "expandingWild", label: "Expanding wilds", category: "modifier", phase: 3, description: "Wilds grow to fill their reel." },
-  { type: "stickyWild", label: "Sticky wilds", category: "modifier", phase: 3, description: "Wilds stay for a number of spins." },
-  { type: "randomWilds", label: "Random wilds", category: "modifier", phase: 3, description: "Wilds are dropped onto the reels at random." },
-  { type: "multiplierSymbol", label: "Multiplier symbols", category: "modifier", phase: 3, description: "Symbols that multiply the wins they're part of." },
-  { type: "multiplierPositions", label: "Multiplier spots", category: "modifier", phase: 3, description: "Cells that hold multipliers and can grow." },
-  { type: "holdAndWin", label: "Hold & Win", category: "bonus", phase: 3, description: "Cash symbols lock in place; respins reset when new ones land." },
-  { type: "pickBonus", label: "Pick bonus", category: "bonus", phase: 3, description: "Pick X of Y prizes, over one or more stages." },
-  { type: "wheelBonus", label: "Wheel bonus", category: "bonus", phase: 3, description: "Spin a prize wheel, with one or more pointers." },
-  { type: "buyFeature", label: "Buy feature", category: "bonus", phase: 3, description: "Buy straight into a feature for a price." },
-  { type: "jackpots", label: "Jackpots", category: "jackpot", phase: 4, description: "One or more growing jackpots." },
-  { type: "clusterSpecials", label: "Cluster specials", category: "cluster", phase: 4, description: "Explosions, alterations and more for cluster games." },
+  {
+    type: "expandingWild",
+    label: "Expanding wilds",
+    category: "modifier",
+    phase: 3,
+    description: "Wilds grow to fill their reel.",
+  },
+  {
+    type: "stickyWild",
+    label: "Sticky wilds",
+    category: "modifier",
+    phase: 3,
+    description: "Wilds stay for a number of spins.",
+  },
+  {
+    type: "randomWilds",
+    label: "Random wilds",
+    category: "modifier",
+    phase: 3,
+    description: "Wilds are dropped onto the reels at random.",
+  },
+  {
+    type: "multiplierSymbol",
+    label: "Multiplier symbols",
+    category: "modifier",
+    phase: 3,
+    description: "Symbols that multiply the wins they're part of.",
+  },
+  {
+    type: "multiplierPositions",
+    label: "Multiplier spots",
+    category: "modifier",
+    phase: 3,
+    description: "Cells that hold multipliers and can grow.",
+  },
+  {
+    type: "holdAndWin",
+    label: "Hold & Win",
+    category: "bonus",
+    phase: 3,
+    description: "Cash symbols lock in place; respins reset when new ones land.",
+  },
+  {
+    type: "pickBonus",
+    label: "Pick bonus",
+    category: "bonus",
+    phase: 3,
+    description: "Pick X of Y prizes, over one or more stages.",
+  },
+  {
+    type: "wheelBonus",
+    label: "Wheel bonus",
+    category: "bonus",
+    phase: 3,
+    description: "Spin a prize wheel, with one or more pointers.",
+  },
+  {
+    type: "buyFeature",
+    label: "Buy feature",
+    category: "bonus",
+    phase: 3,
+    description: "Buy straight into a feature for a price.",
+  },
+  {
+    type: "jackpots",
+    label: "Jackpots",
+    category: "jackpot",
+    phase: 4,
+    description: "One or more growing jackpots.",
+  },
+  {
+    type: "clusterSpecials",
+    label: "Cluster specials",
+    category: "cluster",
+    phase: 4,
+    description: "Explosions, alterations and more for cluster games.",
+  },
 ];
 
 export function getModule(type: string): FeatureModule<unknown> | undefined {
@@ -38,7 +104,11 @@ export function validateFeatures(config: GameConfig): Issue[] {
   config.features.forEach((f, i) => {
     const m = getModule(f.type);
     if (!m) {
-      out.push({ path: ["features", i, "type"], severity: "error", message: `Unknown feature type: ${f.type}.` });
+      out.push({
+        path: ["features", i, "type"],
+        severity: "error",
+        message: `Unknown feature type: ${f.type}.`,
+      });
       return;
     }
     if (!f.enabled) return;
@@ -46,7 +116,12 @@ export function validateFeatures(config: GameConfig): Issue[] {
     if (!parsed.success) {
       for (const iss of parsed.error.issues) {
         out.push({
-          path: ["features", i, "config", ...iss.path.filter((p): p is string | number => typeof p !== "symbol")],
+          path: [
+            "features",
+            i,
+            "config",
+            ...iss.path.filter((p): p is string | number => typeof p !== "symbol"),
+          ],
           severity: "error",
           message: `${m.label}: ${iss.message}`,
         });
@@ -54,7 +129,11 @@ export function validateFeatures(config: GameConfig): Issue[] {
       return;
     }
     for (const iss of m.validate(parsed.data, config)) {
-      out.push({ ...iss, path: ["features", i, "config", ...iss.path], message: `${m.label}: ${iss.message}` });
+      out.push({
+        ...iss,
+        path: ["features", i, "config", ...iss.path],
+        message: `${m.label}: ${iss.message}`,
+      });
     }
   });
   return out;

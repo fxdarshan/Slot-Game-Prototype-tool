@@ -134,7 +134,9 @@ const CORE: Record<Stage, Hook> = {
         const kept = col.filter((_, row) => !remove.has(`${r}:${row}`));
         const added = col.length - kept.length;
         if (added === 0) return col;
-        const fresh = Array.from({ length: added }, () => pickWeighted(ctx.rng, ctx.game.reelTables[r]!));
+        const fresh = Array.from({ length: added }, () =>
+          pickWeighted(ctx.rng, ctx.game.reelTables[r]!),
+        );
         const next = fresh.concat(kept);
         columns.push({ reel: r, symbols: next.map((s) => ctx.game.symbols[s]!.id), added });
         return next;
@@ -142,7 +144,8 @@ const CORE: Record<Stage, Hook> = {
       ctx.events.push({ t: "cascadeDrop", step: ctx.step, columns });
       const before = ladderAt(ctx.game, ctx.step - 1);
       const now = ladderAt(ctx.game, ctx.step);
-      if (now !== before) ctx.events.push({ t: "multiplierChange", scope: "cascade", step: ctx.step, value: now });
+      if (now !== before)
+        ctx.events.push({ t: "multiplierChange", scope: "cascade", step: ctx.step, value: now });
       evaluateStep(ctx);
     }
     scatterWins(ctx);

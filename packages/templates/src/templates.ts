@@ -58,7 +58,11 @@ export const classic5x3Lines: GameConfigInput = {
   paytable: LINE_PAYS,
   reels: {
     mode: "weights",
-    weights: weights({ L1: 20, L2: 20, L3: 18, L4: 18, L5: 16, H4: 10, H3: 9, H2: 8, H1: 6 }, 5.6, 3),
+    weights: weights(
+      { L1: 20, L2: 20, L3: 18, L4: 18, L5: 16, H4: 10, H3: 9, H2: 8, H1: 6 },
+      5.6,
+      3,
+    ),
   },
   features: [
     {
@@ -93,7 +97,11 @@ export const ways243: GameConfigInput = {
   paytable: WAYS_PAYS,
   reels: {
     mode: "weights",
-    weights: weights({ L1: 22, L2: 22, L3: 20, L4: 20, L5: 18, H4: 12, H3: 10, H2: 9, H1: 7 }, 2.8, 3),
+    weights: weights(
+      { L1: 22, L2: 22, L3: 20, L4: 20, L5: 18, H4: 12, H3: 10, H2: 9, H1: 7 },
+      2.8,
+      3,
+    ),
   },
   features: [
     {
@@ -107,7 +115,11 @@ export const ways243: GameConfigInput = {
         maxSpins: 60,
         multiplier: 1,
         // Free spins use richer reels: more wilds and fewer low symbols.
-        weights: weights({ L1: 16, L2: 16, L3: 16, L4: 16, L5: 14, H4: 12, H3: 11, H2: 10, H1: 9 }, 7, 3),
+        weights: weights(
+          { L1: 16, L2: 16, L3: 16, L4: 16, L5: 14, H4: 12, H3: 11, H2: 10, H1: 9 },
+          7,
+          3,
+        ),
       },
     },
   ],

@@ -43,7 +43,8 @@ export const TEMPLATES: readonly TemplateInfo[] = [
   {
     id: "blank",
     name: "Blank 5×3",
-    description: "A plain starting point: 10 lines, five symbols and a wild. Build your own game from here.",
+    description:
+      "A plain starting point: 10 lines, five symbols and a wild. Build your own game from here.",
     tags: ["Lines", "Starter"],
     config: blank5x3,
   },

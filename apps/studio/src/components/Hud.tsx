@@ -4,21 +4,22 @@ import { fmtMoney, useGame } from "../store/gameStore";
 /** Player HUD under the stage: balance, bet, spin, win, auto. Space spins; press again to hurry. */
 export function Hud() {
   const balance = useGame((s) => s.balance);
-  const bet = useGame((s) => s.config.bet.levels[s.betIndex]!);
+  const bet = useGame((s) => s.game.config.bet.levels[s.betIndex] ?? s.game.config.bet.levels[0]!);
   const betIndex = useGame((s) => s.betIndex);
-  const levels = useGame((s) => s.config.bet.levels.length);
+  const levels = useGame((s) => s.game.config.bet.levels.length);
   const spinning = useGame((s) => s.spinning);
   const auto = useGame((s) => s.auto);
   const win = useGame((s) => s.winShown);
   const message = useGame((s) => s.message);
   const ready = useGame((s) => s.presenter !== null);
-  const { spin, changeBet, toggleAuto } = useGame.getState();
+  const { spin, changeBet, toggleAuto, dismissMessage } = useGame.getState();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.code !== "Space") return;
       const t = e.target as HTMLElement | null;
-      if (t && ["INPUT", "SELECT", "TEXTAREA"].includes(t.tagName)) return;
+      if (t && (["INPUT", "SELECT", "TEXTAREA"].includes(t.tagName) || t.closest("[role=dialog]")))
+        return;
       e.preventDefault();
       if (!e.repeat) void useGame.getState().spin();
     };
@@ -31,9 +32,16 @@ export function Hud() {
       {message && (
         <div
           role="status"
-          className="absolute -top-11 left-1/2 -translate-x-1/2 rounded-sm bg-warning px-3 py-1.5 text-sm font-medium text-bg"
+          className="absolute -top-12 left-1/2 z-10 flex max-w-[90%] -translate-x-1/2 items-center gap-3 rounded-sm bg-warning px-3 py-1.5 text-sm font-medium text-bg"
         >
-          {message}
+          <span>{message}</span>
+          <button
+            aria-label="Dismiss"
+            onClick={dismissMessage}
+            className="opacity-70 hover:opacity-100"
+          >
+            ✕
+          </button>
         </div>
       )}
       <div className="mx-auto flex max-w-[720px] items-center justify-between gap-4">

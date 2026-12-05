@@ -377,6 +377,8 @@ interface FeatureModule<C> {
 }
 ```
 
+> **Phase 2 note (D15):** modules stay UI-free; their settings panels live in the studio (`apps/studio/src/panels/FeaturesPanel.tsx`), keyed by `type`. The engine sees modules only through the `FeatureRuntime` interface (`packages/engine/src/round.ts`): `checkTrigger` and `run`, plus optional base-game hooks and anticipation info.
+
 All modules are registered in `packages/features/index.ts`. The editor's "Add feature" gallery, the test panel's cheat list and the asset list are all built **from the registry**, so a new module shows up everywhere automatically.
 
 ### 8.2 Feature catalogue and phasing

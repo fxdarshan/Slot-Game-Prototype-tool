@@ -11,9 +11,11 @@
   },
   "dependencies": {
     "@sgpt/engine": "workspace:*",
+    "@sgpt/features": "workspace:*",
     "@sgpt/presenter": "workspace:*",
     "@sgpt/schema": "workspace:*",
     "@sgpt/templates": "workspace:*",
+    "jszip": "^3.10.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "zustand": "^5.1.0"

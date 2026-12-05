@@ -38,7 +38,9 @@ export function plantSymbol(
   rng: Rng,
   reels?: number[],
 ): string[][] {
-  const out = grid.map((col, r) => col.map((s) => (s === symbolId ? filler(game, rng, r, symbolId) : s)));
+  const out = grid.map((col, r) =>
+    col.map((s) => (s === symbolId ? filler(game, rng, r, symbolId) : s)),
+  );
   const allowed = (reels ?? out.map((_, r) => r)).slice();
   // Shuffle the allowed reels, then use the first `count`.
   for (let i = allowed.length - 1; i > 0; i--) {
@@ -64,13 +66,23 @@ export function plantSymbol(
 }
 
 /** Exactly enough trigger symbols to start a feature. */
-export function forceTriggerGrid(game: CompiledGame, symbolId: string, needed: number, seed: number): string[][] {
+export function forceTriggerGrid(
+  game: CompiledGame,
+  symbolId: string,
+  needed: number,
+  seed: number,
+): string[][] {
   const rng = createRng(seed ^ 0x51f7);
   return plantSymbol(game, randomGrid(game, seed), symbolId, needed, rng);
 }
 
 /** One trigger symbol short, with the missing one due on the last reel — anticipation, then no feature. */
-export function nearMissGrid(game: CompiledGame, symbolId: string, needed: number, seed: number): string[][] {
+export function nearMissGrid(
+  game: CompiledGame,
+  symbolId: string,
+  needed: number,
+  seed: number,
+): string[][] {
   const rng = createRng(seed ^ 0x9e37);
   const lastReel = game.reels - 1;
   const early = Array.from({ length: lastReel }, (_, r) => r);

@@ -10,8 +10,7 @@ export interface Issue {
 }
 
 export type ParseResult =
-  | { ok: true; config: GameConfig; issues: Issue[] }
-  | { ok: false; issues: Issue[] };
+  { ok: true; config: GameConfig; issues: Issue[] } | { ok: false; issues: Issue[] };
 
 /** Upgrade old versions, fill defaults, check shapes, then check the cross-rules. Errors block play. */
 export function parseConfig(input: unknown): ParseResult {
@@ -65,9 +64,16 @@ export function crossRules(c: GameConfig): Issue[] {
   const { reels, rows } = c.grid;
   if (c.grid.rowsPerReel) {
     if (c.grid.rowsPerReel.length !== reels)
-      err(["grid", "rowsPerReel"], `Rows are set for ${c.grid.rowsPerReel.length} reels, but the grid has ${reels}.`);
+      err(
+        ["grid", "rowsPerReel"],
+        `Rows are set for ${c.grid.rowsPerReel.length} reels, but the grid has ${reels}.`,
+      );
     c.grid.rowsPerReel.forEach((n, r) => {
-      if (n > rows) err(["grid", "rowsPerReel", r], `Reel ${r + 1} has ${n} rows; the tallest reel is set to ${rows}.`);
+      if (n > rows)
+        err(
+          ["grid", "rowsPerReel", r],
+          `Reel ${r + 1} has ${n} rows; the tallest reel is set to ${rows}.`,
+        );
     });
   }
   const rowCounts = rowsOf(c);
@@ -91,14 +97,20 @@ export function crossRules(c: GameConfig): Issue[] {
       else if (target.id === s.id)
         err(["symbols", i, "substitutes"], `${s.id} can't substitute for itself.`);
       else if (target.kind === "scatter")
-        warn(["symbols", i, "substitutes"], `${s.id} substitutes for scatter ${t}; wilds usually don't.`);
+        warn(
+          ["symbols", i, "substitutes"],
+          `${s.id} substitutes for scatter ${t}; wilds usually don't.`,
+        );
     }
   });
 
   // Paytable
   c.paytable.forEach((e, i) => {
     if (!byId.has(e.symbolId))
-      err(["paytable", i, "symbolId"], `The paytable has a row for ${e.symbolId}, which isn't a symbol.`);
+      err(
+        ["paytable", i, "symbolId"],
+        `The paytable has a row for ${e.symbolId}, which isn't a symbol.`,
+      );
     for (const k of Object.keys(e.pays)) {
       const n = Number(k);
       const isScatter = byId.get(e.symbolId)?.kind === "scatter";
@@ -110,7 +122,9 @@ export function crossRules(c: GameConfig): Issue[] {
         );
     }
   });
-  const paying = new Set(c.paytable.filter((e) => Object.values(e.pays).some((v) => v > 0)).map((e) => e.symbolId));
+  const paying = new Set(
+    c.paytable.filter((e) => Object.values(e.pays).some((v) => v > 0)).map((e) => e.symbolId),
+  );
   c.symbols.forEach((s, i) => {
     if (s.kind === "regular" && !paying.has(s.id))
       warn(["symbols", i], `${s.id} has no paytable row, so it never pays.`);
@@ -151,10 +165,14 @@ export function crossRules(c: GameConfig): Issue[] {
     let total = 0;
     for (const [sid, v] of Object.entries(w)) {
       if (!byId.has(sid))
-        err(["reels", "weights", ri, sid], `Reel ${ri + 1} has a weight for ${sid}, which isn't a symbol.`);
+        err(
+          ["reels", "weights", ri, sid],
+          `Reel ${ri + 1} has a weight for ${sid}, which isn't a symbol.`,
+        );
       total += v;
     }
-    if (total <= 0) err(["reels", "weights", ri], `Reel ${ri + 1} has no symbols with a weight above 0.`);
+    if (total <= 0)
+      err(["reels", "weights", ri], `Reel ${ri + 1} has no symbols with a weight above 0.`);
   });
 
   // Features
@@ -164,7 +182,8 @@ export function crossRules(c: GameConfig): Issue[] {
     fids.add(f.id);
   });
   c.bonusHierarchy.forEach((fid, i) => {
-    if (!fids.has(fid)) warn(["bonusHierarchy", i], `The bonus order lists ${fid}, which isn't a feature.`);
+    if (!fids.has(fid))
+      warn(["bonusHierarchy", i], `The bonus order lists ${fid}, which isn't a feature.`);
   });
 
   // Tiers

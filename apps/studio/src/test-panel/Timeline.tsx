@@ -4,7 +4,10 @@ const COLOURS: Record<string, string> = {
   spin: "#94A3B8",
   stop: "#7C8CFF",
   win: "#3DD6F5",
-  countup: "#FACC15",
+  anticipation: "#A78BFA",
+  tumble: "#F472B6",
+  feature: "#38BDF8",
+  tier: "#FACC15",
   cycle: "#34D399",
   idle: "#5D6880",
 };

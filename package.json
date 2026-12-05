@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "pnpm --filter @sgpt/studio dev",
     "dev:player": "pnpm --filter @sgpt/player dev",
-    "build": "pnpm --filter @sgpt/studio --filter @sgpt/player build",
+    "build": "pnpm --filter @sgpt/player build && pnpm --filter @sgpt/studio build",
     "preview": "pnpm --filter @sgpt/studio preview",
     "build:site": "pnpm build && node scripts/build-site.mjs",
     "lint": "eslint .",

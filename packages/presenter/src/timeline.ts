@@ -23,7 +23,11 @@ export interface PlanInfo {
   /** Trigger symbol and count for anticipation (off when undefined). */
   anticipation?: { symbolId: string; needed: number };
   tumble: boolean;
-  tiers?: { big: { x: number; ms: number }; mega: { x: number; ms: number }; epic: { x: number; ms: number } };
+  tiers?: {
+    big: { x: number; ms: number };
+    mega: { x: number; ms: number };
+    epic: { x: number; ms: number };
+  };
 }
 
 export interface SpinPlan {
@@ -56,7 +60,9 @@ export function settleMs(t: TimingProfile): number {
 
 /** The grid as it first lands (before any tumbles), from the reelStop events. */
 export function landedGrid(result: Pick<SpinResult, "events" | "grid">): string[][] {
-  const stops = result.events.filter((e): e is Extract<typeof e, { t: "reelStop" }> => e.t === "reelStop");
+  const stops = result.events.filter(
+    (e): e is Extract<typeof e, { t: "reelStop" }> => e.t === "reelStop",
+  );
   return stops.length ? stops.map((e) => e.symbols) : result.grid;
 }
 
@@ -106,12 +112,24 @@ export function planSpin(
   const winsStartMs = Math.max(...landMs);
   const tumbleSteps = result.events.filter((e) => e.t === "cascadeRemove").length;
   const tumbleMs = tumbleSteps * tumbleStepMs(t);
-  const showAll = result.wins.length > 0 ? (opts.quick ? Math.min(t.winShowAllMs, 900) : Math.max(t.winShowAllMs, t.countUpMs)) : 0;
+  const showAll =
+    result.wins.length > 0
+      ? opts.quick
+        ? Math.min(t.winShowAllMs, 900)
+        : Math.max(t.winShowAllMs, t.countUpMs)
+      : 0;
   const readyMs = winsStartMs + tumbleMs + showAll;
 
   const first = Math.min(...stopStartMs);
   const segments: TimelineSegment[] = [
-    { id: "spin", label: "Reels spin", detail: `${Math.round(first)} ms`, startMs: 0, durationMs: first, kind: "spin" },
+    {
+      id: "spin",
+      label: "Reels spin",
+      detail: `${Math.round(first)} ms`,
+      startMs: 0,
+      durationMs: first,
+      kind: "spin",
+    },
     {
       id: "stop",
       label: `Reels stop ×${reels}`,
@@ -146,7 +164,14 @@ export function planSpin(
       kind: "win",
     });
   } else {
-    segments.push({ id: "idle", label: "No win", detail: "ready", startMs: winsStartMs, durationMs: 300, kind: "idle" });
+    segments.push({
+      id: "idle",
+      label: "No win",
+      detail: "ready",
+      startMs: winsStartMs,
+      durationMs: 300,
+      kind: "idle",
+    });
   }
   return { order, stopStartMs, landMs, anticipating, winsStartMs, tumbleSteps, readyMs, segments };
 }
@@ -176,7 +201,14 @@ export function planRound(round: RoundResult, info: PlanInfo): RoundPlan {
   const f = round.feature;
   if (f) {
     const intro = TRIGGER_MS + info.timing.featureIntroMs;
-    segments.push({ id: "fs-intro", label: `${title(f.title)} intro`, detail: `${Math.round(intro)} ms`, startMs: t, durationMs: intro, kind: "feature" });
+    segments.push({
+      id: "fs-intro",
+      label: `${title(f.title)} intro`,
+      detail: `${Math.round(intro)} ms`,
+      startMs: t,
+      durationMs: intro,
+      kind: "feature",
+    });
     t += intro;
     let spinsMs = 0;
     for (const s of f.spins) {
@@ -192,13 +224,27 @@ export function planRound(round: RoundResult, info: PlanInfo): RoundPlan {
       kind: "feature",
     });
     t += spinsMs;
-    segments.push({ id: "fs-outro", label: "Feature win", detail: `${info.timing.featureOutroMs} ms`, startMs: t, durationMs: info.timing.featureOutroMs, kind: "feature" });
+    segments.push({
+      id: "fs-outro",
+      label: "Feature win",
+      detail: `${info.timing.featureOutroMs} ms`,
+      startMs: t,
+      durationMs: info.timing.featureOutroMs,
+      kind: "feature",
+    });
     t += info.timing.featureOutroMs;
   }
   const tier = tierFor(round.x, info.tiers);
   if (tier) {
     const ms = tierMs(tier, info.tiers);
-    segments.push({ id: "tier", label: `${tier[0]!.toUpperCase()}${tier.slice(1)} win`, detail: `${ms} ms`, startMs: t, durationMs: ms, kind: "tier" });
+    segments.push({
+      id: "tier",
+      label: `${tier[0]!.toUpperCase()}${tier.slice(1)} win`,
+      detail: `${ms} ms`,
+      startMs: t,
+      durationMs: ms,
+      kind: "tier",
+    });
     t += ms;
   }
   if (!f && !info.tumble && round.base.wins.length > 0) {

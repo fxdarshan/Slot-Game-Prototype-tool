@@ -11,7 +11,10 @@
   },
   "dependencies": {
     "@sgpt/engine": "workspace:*",
-    "@sgpt/presenter": "workspace:*"
+    "@sgpt/features": "workspace:*",
+    "@sgpt/presenter": "workspace:*",
+    "@sgpt/schema": "workspace:*",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "vite": "^7.2.0",

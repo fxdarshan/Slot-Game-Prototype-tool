@@ -33,7 +33,11 @@ export type GameEvent =
   /** Tumble: winning symbols are removed… */
   | { t: "cascadeRemove"; step: number; cells: Cell[] }
   /** …then each changed reel settles to its new column (top to bottom); `added` new symbols fall in from above. */
-  | { t: "cascadeDrop"; step: number; columns: { reel: number; symbols: string[]; added: number }[] }
+  | {
+      t: "cascadeDrop";
+      step: number;
+      columns: { reel: number; symbols: string[]; added: number }[];
+    }
   | { t: "multiplierChange"; scope: "cascade"; step: number; value: number }
   | { t: "totalWin"; amount: number; x: number }
   | { t: "maxWinReached"; capX: number };

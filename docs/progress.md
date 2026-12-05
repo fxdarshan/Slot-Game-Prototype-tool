@@ -2,6 +2,34 @@
 
 One line per merged task. Newest first.
 
+## Phase 2 — MVP: "See it spin"
+
+| Date | Task | Notes |
+|---|---|---|
+| 2026-12-06 | P2-WP11 | 4 browser tests: shell; MVP flow (wizard → edit grid → add symbol → force free spins → export → play the export); tumble + near miss + big win + art drop; autosave + .slotproj round trip. Help dialog. |
+| 2026-12-06 | P2-WP10 | Autosave to IndexedDB (waits for commit), recent projects, `.slotproj` zip save/open, duplicate as variation, undo/redo (Ctrl+Z/Y, slider drags merged), single-file playable export (reviewer/clean) with size shown; storage-off fallback message. |
+| 2026-12-06 | P2-WP9 | Cheats: force free spins (module cheat), near miss, big win and mega win (seed search), paint a grid; replay; speed ¼×–Turbo; pause; safe-area and phone-crop overlays. |
+| 2026-12-06 | P2-WP8 | Assets panel: drop PNG/WebP/JPEG onto symbols, land/win sprite sheets (frames, columns, fps), backgrounds (base and free spins), frame and logo; live swap; revert. |
+| 2026-12-06 | P2-WP7 | Look panel: greybox/colour, highlight toggles (lines, frames, dim, cycle), Big/Mega/Epic tiers with celebrations, drag-and-resize layout zones per orientation, portrait preview. |
+| 2026-12-06 | P2-WP6 | Feature module contract + registry (`packages/features`); free spins module: awards table, retriggers, max spins, multiplier, own reel weights, paytable overrides; intro → counter → retrigger banner → outro presentation; feature gallery with Phase 3/4 cards; bonus order. |
+| 2026-12-06 | P2-WP5 | Tumble engine (remove, drop, refill, re-evaluate, cap, multiplier ladder) and presentation (step wins, pop, gravity drop, ×N badge); stop order (left→right, together, seeded random); anticipation. |
+| 2026-12-06 | P2-WP4 | Weights per reel with live frequency bars, base/free-spin reel sets, copy to all reels, volatility presets, 20k-round quick estimate with features. |
+| 2026-12-06 | P2-WP3 | Symbols: add/remove, rename everywhere, kind, wild substitutions, shape, colour, label. Paytable matrix with live in-game preview. |
+| 2026-12-06 | P2-WP2 | Basics (name, orientation, bet levels, pay basis, max win, multiplier rule) and Grid (reels/rows steppers, irregular reels, lines/ways, line library, click-to-draw line editor, both ways); plain-language problems shown per field, per panel and in the top bar. |
+| 2026-12-06 | P2-WP1 | Templates: Classic 5×3, 243 Ways, Tumble 6×5, Blank, Cluster 7×7 (Phase 3 preview); 3-step wizard on first run and from New game. |
+| 2026-12-06 | — | Schema v2 with v1 → v2 migration; engine rounds (base + feature), cheat helpers; all templates re-tuned to 93–95% demo RTP over 1M rounds (D12). |
+
+### Phase 2 acceptance
+
+| Criterion | Result |
+|---|---|
+| A new artist builds a playable custom 5×3 lines game with free spins in under 10 minutes, without help | ⏳ needs your artists — the wizard gets to a playable game in 3 clicks |
+| Switching normal ↔ tumble or changing grid size updates the demo in under 2 s | ✅ measured 1.0–1.2 s in a software-rendered test browser |
+| Free spins, near miss and big win can each be forced and replayed at 0.25× | ✅ |
+| Exported HTML opens and plays offline (Chrome, Edge, Safari desktop and mobile) | ✅ Chromium (browser test opens the downloaded file); ⏳ Safari and mobile need a manual check |
+| No JSON or code visible in the normal UI | ✅ |
+| Performance: 60 fps at 6×5 tumble with 10+ cascades | ⏳ needs a real machine |
+
 ## Phase 1 — Foundations: "It spins"
 
 | Date | Task | Notes |

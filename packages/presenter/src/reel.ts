@@ -154,7 +154,8 @@ export class Reel {
     const target = m * this.pitch;
     const v = t.spinSpeed * this.pitch;
     const approach = target - this.pitch * 0.5;
-    const ease = t.stopBounce > 0 ? `back.out(${(0.6 + t.stopBounce * 2.4).toFixed(2)})` : "power2.out";
+    const ease =
+      t.stopBounce > 0 ? `back.out(${(0.6 + t.stopBounce * 2.4).toFixed(2)})` : "power2.out";
     return new Promise((resolve) => {
       const tl = gsap.timeline({
         onUpdate: () => this.render(),
@@ -212,7 +213,11 @@ export class Reel {
     this.glow.visible = on;
     if (!on) return;
     const h = this.rows * this.pitch - (this.pitch - this.cell);
-    this.glow.clear().roundRect(-8, -8, this.cell + 16, h + 16, 16).fill({ color: 0x3dd6f5, alpha: 0.22 }).stroke({ width: 4, color: 0x3dd6f5 });
+    this.glow
+      .clear()
+      .roundRect(-8, -8, this.cell + 16, h + 16, 16)
+      .fill({ color: 0x3dd6f5, alpha: 0.22 })
+      .stroke({ width: 4, color: 0x3dd6f5 });
     this.glow.alpha = 0.5;
     gsap.to(this.glow, { alpha: 1, duration: 0.35, yoyo: true, repeat: -1, ease: "sine.inOut" });
   }
@@ -232,8 +237,16 @@ export class Reel {
         if (!s) continue;
         gsap.killTweensOf(s.scale);
         const k = this.baseScale(s);
-        tl.to(s.scale, { x: k * 1.2, y: k * 1.2, duration: (ms * 0.35) / 1000, ease: "power1.out" }, 0);
-        tl.to(s.scale, { x: 0, y: 0, duration: (ms * 0.65) / 1000, ease: "back.in(2)" }, (ms * 0.35) / 1000);
+        tl.to(
+          s.scale,
+          { x: k * 1.2, y: k * 1.2, duration: (ms * 0.35) / 1000, ease: "power1.out" },
+          0,
+        );
+        tl.to(
+          s.scale,
+          { x: 0, y: 0, duration: (ms * 0.65) / 1000, ease: "back.in(2)" },
+          (ms * 0.35) / 1000,
+        );
         tl.to(s, { alpha: 0, duration: (ms * 0.65) / 1000 }, (ms * 0.35) / 1000);
       }
     });

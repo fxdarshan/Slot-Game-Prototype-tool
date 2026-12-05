@@ -2,18 +2,20 @@
 
 **MockD** (short for *mock demo*) is a no-code slot prototype studio that turns a slot game setup (grid, symbols, pay table, spin type, features and a little maths) into a **playable demo with placeholder art**. The team can see the game working, and tweak it, before production begins. It is built for artists and animators, not as a coding tool.
 
-> **Status:** Phase 1 complete, awaiting the feel review. The studio plays a greybox 5×3 lines game and a 243 Ways game. Editing the game setup arrives in Phase 2.
+> **Status:** Phase 2 (MVP) complete, awaiting the artist hands-on session. Build a game from a template, edit everything, add free spins and tumbles, drop in art, force outcomes, and export a playable HTML file.
 
 ## Try it
 
 **Live demo: [https://fxdarshan.github.io/Slot-Game-Prototype-tool/](https://fxdarshan.github.io/Slot-Game-Prototype-tool/)** (studio at [/studio/](https://fxdarshan.github.io/Slot-Game-Prototype-tool/studio/)). It rebuilds automatically on every push to `main`.
 
 
-- Press **Spin** or the **space bar**. Press again mid-spin to hurry.
-- **Test & review** (right): replay the last spin, change speed (¼× to 2×), switch Greybox / Colour-coded.
-- **Spin** panel (left): try reel and win timings live.
-- Switch template at the top: Classic 5×3 · 20 lines or 243 Ways.
-- Add `?speed=4` to the address to start at a faster speed.
+- First visit: the wizard picks a template, grid and spin type, and lands on a playable game.
+- **Left panels** edit the game live: Basics, Grid, Symbols, Paytable, Maths, Spin, Features, Look, Assets.
+- **Spin** or press the **space bar**; press again to hurry. **Auto** keeps spinning.
+- **Test & review** (right): force free spins, a near miss or a big win; paint a grid; replay; ¼× to Turbo; pause; safe-area and phone overlays.
+- **Project menu** (game name, top left): save or open `.slotproj` files, duplicate as a variation, recent projects. Work also saves itself in the browser.
+- **Share / Export**: one HTML file that plays offline (reviewer version with cheats, or clean).
+- Undo and redo with Ctrl+Z / Ctrl+Y. Add `?speed=4` to the address to start faster.
 
 ## Documents
 
@@ -64,7 +66,7 @@ packages/
   engine/        Pure TS slot engine: RNG, evaluators, spin pipeline       ✅ Phase 1
   presenter/     Timeline player, PixiJS stage, placeholders, asset swap   ✅ Phase 1
   templates/     Starter games                                             ✅ Phase 1
-  features/      Feature modules: free spins, wilds, Hold & Win…           (Phase 2+)
+  features/      Feature modules: free spins ✅, wilds, Hold & Win…        ✅ Phase 2 (contract + free spins)
   simulator/     Web Worker stats runner (demo maths)                      (Phase 2+)
   manifest/      Asset & animation list generator                          (Phase 3)
 docs/            Problem statement, architecture, plan, decisions, design, ADRs
