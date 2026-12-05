@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MockD · Slot prototype studio</title>
+<meta name="description" content="MockD turns a slot game setup into a playable greybox demo, so artists can see the game working before production starts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233DD6F5'/%3E%3Cstop offset='1' stop-color='%237C8CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Segoe UI,sans-serif' font-size='17' font-weight='800' fill='%2304222B'%3EM%3C/text%3E%3C/svg%3E">
+<style>
+/* VOICE: calm studio launcher. IDEA: MockD's own start screen.
+   PICTURE: a greybox reel grid landing with one win. COLOUR/TYPE: Midnight Studio tokens.
+   LAYOUT: hero with grid, three launch cards, what to check, footer. */
+:root{color-scheme:dark;--bg:#0B0F17;--s1:#121826;--s2:#1A2233;--s3:#232D42;--bd:#2A3550;--ink:#E6ECF5;--mu:#8A96AD;--dim:#5D6880;--ac:#3DD6F5;--ac2:#7C8CFF;--aci:#04222B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-weight:700;font-size:22px}
+.mark{display:grid;place-items:center;width:40px;height:40px;border-radius:9px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--aci);font-weight:800;font-size:20px}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 14px;font-weight:650;text-wrap:balance}
+.lead{color:var(--mu);font-size:17px;max-width:58ch;margin:0}
+.cta{display:inline-block;margin-top:24px;padding:13px 22px;border-radius:10px;background:var(--ac);color:var(--aci);font-weight:700;text-decoration:none;box-shadow:0 0 0 1px #3dd6f559,0 6px 24px #3dd6f51f}
+.cta:hover,.cta:focus-visible{background:#1FB8DA;outline:none}
+.pill{display:inline-block;margin-left:14px;font-size:13px;padding:5px 12px;border-radius:999px;background:var(--s3);color:var(--mu);vertical-align:middle}
+.reel{background:#232833;border:2px solid #4a5263;border-radius:14px;padding:12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;box-shadow:0 20px 60px #0008}
+.reel i{aspect-ratio:1;border-radius:10px;background:#4a515e;border:2px solid #2b313b;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:clamp(11px,1.4vw,15px);color:#f1f3f7;animation:land .9s cubic-bezier(.3,.7,.3,1) both}
+.reel i.h{background:#7d8697}.reel i.d{opacity:.35}
+.reel i.w{background:#d9dde5;color:#1b1f27;border-color:var(--ac);box-shadow:0 0 18px #3dd6f566;opacity:1}
+@keyframes land{from{transform:translateY(-30px);opacity:0}60%{transform:translateY(0) scale(1.06,.9)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.pill{margin:12px 0 0;display:table}}
+</style>
+<section class="band hero">
+  <div>
+    <div class="brand"><span class="mark">M</span>MockD</div>
+    <h1>See a slot game working before production starts</h1>
+    <p class="lead">MockD turns a game setup (grid, symbols, paytable, spin timings) into a playable greybox demo, so artists and animators can judge layout, motion and pacing early.</p>
+    <a class="cta" href="studio/">Open the studio</a><span class="pill">Phase 1 · greybox demo</span>
+  </div>
+  <div class="reel" aria-hidden="true" id="reel"></div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:22px;text-decoration:none;transition:border-color .2s,transform .2s}
+.card:hover,.card:focus-visible{border-color:var(--ac);transform:translateY(-2px);outline:none}
+.card h2{margin:0;font-size:20px;font-weight:600}
+.card p{margin:0;color:var(--mu);font-size:15px;flex:1}
+.go{align-self:flex-start;margin-top:6px;padding:10px 16px;border-radius:8px;background:var(--s3);font-weight:600;font-size:15px}
+.card.main .go{background:var(--ac);color:var(--aci)}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="cards">
+    <a class="card main" href="studio/">
+      <h2>Studio</h2>
+      <p>Play the greybox demo. Switch between Classic 5×3 · 20 lines and 243 Ways, change speed, replay spins and try reel and win timings live.</p>
+      <span class="go">Play</span>
+    </a>
+    <a class="card" href="design/visual-directions.html">
+      <h2>Visual directions</h2>
+      <p>The three studio looks considered in Phase 0. A · Midnight Studio was chosen.</p>
+      <span class="go">Compare</span>
+    </a>
+    <a class="card" href="design/placeholder-style-sheet.html">
+      <h2>Placeholder symbols</h2>
+      <p>Every stand-in symbol in greybox and colour-coded looks, with each animation state and its asset name.</p>
+      <span class="go">View</span>
+    </a>
+  </div>
+</section>
+
+<style>
+.check{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:22px 24px}
+.check h2{margin:0 0 10px;font-size:20px;font-weight:600}
+.check ol,.check ul{margin:0;padding-left:20px;color:var(--mu)}
+.check li{margin:6px 0}.check b{color:var(--ink);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.foot{color:var(--dim);font-size:13px;margin-top:22px}
+.foot a{color:var(--mu)}
+kbd{font:600 13px "Inter","Segoe UI",sans-serif;background:var(--s3);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;color:var(--ink)}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="two">
+    <div class="check">
+      <h2>How to play</h2>
+      <ul>
+        <li>Press <b>Spin</b> or <kbd>Space</kbd>. Press again mid-spin to hurry.</li>
+        <li><b>Test &amp; review</b> (right): replay the last spin, play at ¼× to 2× speed, switch Greybox / Colour-coded.</li>
+        <li><b>Spin</b> panel (left): drag the timing sliders, then spin again.</li>
+        <li>The strip under the game shows each phase of the spin and how long it takes.</li>
+      </ul>
+    </div>
+    <div class="check">
+      <h2>What to check</h2>
+      <ol>
+        <li><b>Reel feel:</b> spin speed, stop stagger and bounce.</li>
+        <li><b>Win feel:</b> how long wins show, the count-up, and win cycling.</li>
+        <li><b>Smoothness:</b> does it stay smooth on your laptop and phone?</li>
+      </ol>
+    </div>
+  </div>
+  <p class="foot">MockD 0.1.0 · demo maths only, not certified · source on <a href="https://github.com/fxdarshan/Slot-Game-Prototype-tool">GitHub</a></p>
+</section>
+
+<script>
+{
+  const G=["L5","H4","L4","L2","L1","L4","L1","L2","H2","L2","H2","WILD","L4","L5","H3"];
+  const win=new Set([5,11,12]);
+  document.getElementById("reel").innerHTML=G.map((s,i)=>
+    `<i class="${win.has(i)?"w":s[0]==="H"?"h d":"d"}" style="animation-delay:${(i%5)*90}ms">${s}</i>`).join("");
+}
+</script>
+</body>
+</html>

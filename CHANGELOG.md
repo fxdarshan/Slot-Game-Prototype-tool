@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the Slot Game Prototype Tool. Dates are in IST.
+All notable changes to MockD (the slot game prototype tool). Dates are in IST.
 
 ## [0.1.0] — 2026-12-06 · Phase 1: Foundations, "It spins"
 
@@ -12,7 +12,9 @@ All notable changes to the Slot Game Prototype Tool. Dates are in IST.
 - Tests: 92 unit, engine and golden tests; 3 browser tests including 200 auto-spins.
 
 ### Changed
+- The tool is now called **MockD** (D13).
 - Direction A · Midnight Studio confirmed as the studio look (D8).
+- Public site on GitHub Pages (https://fxdarshan.github.io/Slot-Game-Prototype-tool/), republished on every push to main (D14).
 
 ## [0.0.1] — 2026-12-06 · Phase 0: Setup and decisions
 

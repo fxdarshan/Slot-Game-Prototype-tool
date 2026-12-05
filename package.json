@@ -1,8 +1,8 @@
 {
-  "name": "slot-game-prototype-tool",
+  "name": "mockd",
   "private": true,
   "version": "0.0.1",
-  "description": "No-code tool that turns a slot game setup into a playable placeholder demo for artists.",
+  "description": "MockD: no-code tool that turns a slot game setup into a playable placeholder demo for artists.",
   "type": "module",
   "packageManager": "pnpm@10.28.0",
   "engines": {
@@ -13,6 +13,7 @@
     "dev:player": "pnpm --filter @sgpt/player dev",
     "build": "pnpm --filter @sgpt/studio --filter @sgpt/player build",
     "preview": "pnpm --filter @sgpt/studio preview",
+    "build:site": "pnpm build && node scripts/build-site.mjs",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",

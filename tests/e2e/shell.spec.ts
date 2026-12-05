@@ -10,7 +10,7 @@ const errorsOf = (page: Page) => {
 test("studio opens with every setup section, the stage and the HUD", async ({ page }) => {
   const errors = errorsOf(page);
   await page.goto("/");
-  await expect(page.getByText("Slot Prototype Studio")).toBeVisible();
+  await expect(page.getByText("MockD", { exact: true })).toBeVisible();
   for (const label of [
     "Basics",
     "Grid",

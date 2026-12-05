@@ -1,4 +1,4 @@
-# Slot Game Prototype Tool — Implementation Plan
+# MockD — Implementation Plan
 
 | | |
 |---|---|

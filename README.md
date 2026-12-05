@@ -1,10 +1,13 @@
-# Slot Game Prototype Tool
+# MockD
 
-A no-code studio that turns a slot game setup (grid, symbols, pay table, spin type, features and a little maths) into a **playable demo with placeholder art**. The team can see the game working, and tweak it, before production begins. It is built for artists and animators, not as a coding tool.
+**MockD** (short for *mock demo*) is a no-code slot prototype studio that turns a slot game setup (grid, symbols, pay table, spin type, features and a little maths) into a **playable demo with placeholder art**. The team can see the game working, and tweak it, before production begins. It is built for artists and animators, not as a coding tool.
 
 > **Status:** Phase 1 complete, awaiting the feel review. The studio plays a greybox 5×3 lines game and a 243 Ways game. Editing the game setup arrives in Phase 2.
 
 ## Try it
+
+**Live demo: [https://fxdarshan.github.io/Slot-Game-Prototype-tool/](https://fxdarshan.github.io/Slot-Game-Prototype-tool/)** (studio at [/studio/](https://fxdarshan.github.io/Slot-Game-Prototype-tool/studio/)). It rebuilds automatically on every push to `main`.
+
 
 - Press **Spin** or the **space bar**. Press again mid-spin to hurry.
 - **Test & review** (right): replay the last spin, change speed (¼× to 2×), switch Greybox / Colour-coded.
@@ -44,6 +47,7 @@ pnpm typecheck      # TypeScript (strict)
 pnpm test           # Vitest unit tests
 pnpm build          # studio + single-file player
 pnpm e2e            # Playwright end-to-end (run `pnpm build` first)
+pnpm build:site     # public site (landing page + studio + design pages) in site-dist/
 pnpm check          # lint + typecheck + test + build
 ```
 

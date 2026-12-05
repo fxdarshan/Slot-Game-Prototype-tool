@@ -15,6 +15,8 @@ Decisions that change what gets built. **Provisional** means the default from th
 | D9 | Repo layout | pnpm monorepo: `apps/` (studio, player) + `packages/` (schema, engine, features, presenter, simulator, manifest, templates) | Decided | Claude | 2026-12-06 | All |
 | D11 | Phase 1 HUD | The player HUD (balance, bet, spin, win, auto) is React under the stage, not drawn in Pixi. The standalone player gets its own HUD in Phase 2. | Decided | Claude | 2026-12-06 | Phase 1–2 |
 | D12 | Starter template maths | Classic lines ≈ 92.5% RTP, a win 1 spin in 3.0; 243 Ways ≈ 94%, 1 in 3.1 (1M spins). Demo maths only. | Decided | Claude | 2026-12-06 | Phase 1 |
+| D13 | Product name | **MockD** (repo name unchanged; internal package scope stays ) | Confirmed | Darshan | 2026-12-06 | All |
+| D14 | Public test link | GitHub Pages from the  branch, rebuilt by  on every push to main: https://fxdarshan.github.io/Slot-Game-Prototype-tool/ | Confirmed | Darshan | 2026-12-06 | All |
 | D10 | Tooling versions | Node 22+, pnpm 10, TypeScript 5.9, Vite 7, React 19, Tailwind 4, Vitest 4, Playwright | Decided | Claude | 2026-12-06 | All |
 
 ## How to change a decision

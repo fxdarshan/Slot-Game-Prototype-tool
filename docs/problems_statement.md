@@ -1,8 +1,8 @@
-# Slot Game Prototype Tool — Problem Statement
+# MockD — Problem Statement
 
 | | |
 |---|---|
-| **Project** | Slot Game Prototype Tool |
+| **Project** | MockD (slot game prototype tool) |
 | **Owner** | Darshan (Senior Animation Manager, Marketing Art) |
 | **Document** | Problem statement and scope, v0.1 |
 | **Date** | 5 December 2026 |

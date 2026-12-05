@@ -20,9 +20,9 @@ export function App() {
       <header className="col-span-full flex items-center gap-3 border-b border-border bg-surface px-4">
         <div className="flex items-center gap-2.5 font-semibold">
           <span className="grid size-7 place-items-center rounded-sm bg-gradient-to-br from-accent to-accent-2 text-xs font-extrabold text-accent-ink">
-            SP
+            M
           </span>
-          <span className="hidden lg:inline">Slot Prototype Studio</span>
+          <span className="hidden lg:inline">MockD</span>
         </div>
         <label className="sr-only" htmlFor="template">
           Template

@@ -6,6 +6,7 @@ One line per merged task. Newest first.
 
 | Date | Task | Notes |
 |---|---|---|
+| 2026-12-06 | — | Renamed to MockD. Public site on GitHub Pages with a landing page, studio and design pages; auto-published on push to main. |
 | 2026-12-06 | P1-WP4-T1–T5 | Studio plays the game: HUD (balance, bet ±, spin/hurry, win, auto; space bar), test panel (last spin + replay, speed ¼–2×, look, session stats, new session), event timeline strip with playhead, template switcher. Setup panels show the game read-only; timings and look can be tried live. |
 | 2026-12-06 | P1-WP3-T1–T7 | Presenter: Pixi v8 stage at 1920×1080 with letterbox, greybox/colour placeholder textures, pooled masked reels with wind-up, constant-speed spin, staggered stops with bounce and land squash, GSAP timeline (global time scale = slow motion), wins: lines, frames, dimming, pulsing, total count-up, cycling labels. |
 | 2026-12-06 | P1-WP2-T1–T9 | Engine: xoshiro128** RNG, weighted grids, lines (incl. both ways, wild-vs-symbol best pay), ways, scatters, 9-stage pipeline with hooks, forced-grid cheat stage, max-win cap, sessions with replay. 10 hand-checked grids, 5,000-grid cross-check against an independent reference, 40 golden spins. |

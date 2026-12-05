@@ -1,4 +1,4 @@
-# Slot Game Prototype Tool — Architecture
+# MockD — Architecture
 
 | | |
 |---|---|
@@ -11,7 +11,7 @@
 
 ## 1. Purpose
 
-This document describes how the Slot Game Prototype Tool is built. It explains:
+This document describes how the MockD is built. It explains:
 
 - how a user's visual setup becomes a **game config**
 - how one **engine** turns that config into spin results
