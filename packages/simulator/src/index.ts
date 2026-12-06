@@ -139,8 +139,11 @@ export function runChunk(
 ): SimStats {
   const s = emptyStats(features);
   const t0 = performance.now();
+  let carry = {};
   for (let i = opts.start; i < opts.start + opts.count; i++) {
-    addRound(s, playRound(game, { totalBet: 1, seed: spinSeed(opts.seed, i), features }));
+    const r = playRound(game, { totalBet: 1, seed: spinSeed(opts.seed, i), features, carry });
+    carry = r.carryOut;
+    addRound(s, r);
   }
   s.ms = performance.now() - t0;
   return s;

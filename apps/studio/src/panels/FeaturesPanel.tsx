@@ -13,6 +13,8 @@ import {
   useIssues,
 } from "../components/ui";
 import { useGame } from "../store/gameStore";
+import { addSpecial } from "../lib/edit";
+import { MODIFIER_EDITORS } from "./ModifierEditors";
 
 const CAT_COLOUR: Record<string, string> = {
   core: "#94A3B8",
@@ -60,10 +62,17 @@ export function FeaturesPanel() {
               />
             </div>
             {open === f.id && f.type === "freeSpins" && <FreeSpinsEditor index={i} />}
+            {open === f.id && MODIFIER_EDITORS[f.type] && (
+              <ModuleEditor index={i} label={m?.label ?? f.type}>
+                {MODIFIER_EDITORS[f.type]!({ index: i })}
+              </ModuleEditor>
+            )}
           </div>
         );
       })}
-      {d.features.length > 1 && <BonusOrder />}
+      {d.features.filter((f) => getModule(f.type)?.category !== "modifier").length > 1 && (
+        <BonusOrder />
+      )}
 
       <SectionLabel>Add a feature</SectionLabel>
       <div className="grid grid-cols-2 gap-2">
@@ -77,6 +86,15 @@ export function FeaturesPanel() {
               onClick={() =>
                 edit((c) => {
                   const id = m.type;
+                  // Modules that need a special symbol get one if the game has none.
+                  const needs: Record<string, "wild" | "multiplier"> = {
+                    expandingWild: "wild",
+                    stickyWild: "wild",
+                    randomWilds: "wild",
+                    multiplierSymbol: "multiplier",
+                  };
+                  const kind = needs[m.type];
+                  if (kind && !c.symbols.some((s) => s.kind === kind)) addSpecial(c, kind);
                   c.features.push({
                     id,
                     type: m.type,
@@ -251,9 +269,11 @@ function FreeSpinsEditor({ index }: { index: number }) {
 function BonusOrder() {
   const d = useGame((s) => s.draft);
   const edit = useGame((s) => s.edit);
+  // Modifiers never trigger, so they aren't in the order.
+  const triggers = d.features.filter((f) => getModule(f.type)?.category !== "modifier");
   const order = [
-    ...d.bonusHierarchy.filter((id) => d.features.some((f) => f.id === id)),
-    ...d.features.map((f) => f.id).filter((id) => !d.bonusHierarchy.includes(id)),
+    ...d.bonusHierarchy.filter((id) => triggers.some((f) => f.id === id)),
+    ...triggers.map((f) => f.id).filter((id) => !d.bonusHierarchy.includes(id)),
   ];
   return (
     <Card>
@@ -278,5 +298,30 @@ function BonusOrder() {
         </div>
       ))}
     </Card>
+  );
+}
+
+/** Shared frame for a module's settings: the editor, its problems and a remove button. */
+function ModuleEditor({
+  index,
+  label,
+  children,
+}: {
+  index: number;
+  label: string;
+  children: React.ReactNode;
+}) {
+  const edit = useGame((s) => s.edit);
+  const issues = useIssues(["features", index]);
+  return (
+    <div className="flex flex-col gap-3 border-t border-border p-3">
+      {children}
+      <IssueLines issues={issues} />
+      <div className="flex justify-end">
+        <Button small danger onClick={() => edit((c) => c.features.splice(index, 1))}>
+          Remove {label.toLowerCase()}
+        </Button>
+      </div>
+    </div>
   );
 }

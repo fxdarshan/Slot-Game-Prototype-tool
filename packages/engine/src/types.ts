@@ -36,9 +36,34 @@ export type GameEvent =
   | {
       t: "cascadeDrop";
       step: number;
-      columns: { reel: number; symbols: string[]; added: number }[];
+      columns: {
+        reel: number;
+        symbols: string[];
+        added: number;
+        /** Rows that keep their symbol in place (sticky cells); omitted when none. */
+        held?: number[];
+      }[];
     }
   | { t: "multiplierChange"; scope: "cascade"; step: number; value: number }
+  /** Modifiers (after the reels land, before wins). */
+  | { t: "expand"; reel: number; row: number; symbol: string; feature: string }
+  | {
+      t: "addSymbols";
+      reason: "randomWilds" | "sticky";
+      cells: { reel: number; row: number; symbol: string }[];
+      feature: string;
+    }
+  /** Sticky cells and how many more spins each stays. */
+  | { t: "sticky"; cells: { reel: number; row: number; left: number }[]; feature: string }
+  /** Multiplier values shown on cells (multiplier symbols or multiplier spots). */
+  | {
+      t: "cellValues";
+      kind: "symbol" | "spot";
+      cells: { reel: number; row: number; value: number }[];
+      feature: string;
+    }
+  /** A multiplier applied to the whole spin win (e.g. multiplier symbols at the end of tumbles). */
+  | { t: "totalMultiplier"; value: number; from: Cell[]; feature: string }
   | { t: "totalWin"; amount: number; x: number }
   | { t: "maxWinReached"; capX: number };
 
@@ -54,4 +79,9 @@ export interface SpinResult {
   x: number;
   capped: boolean;
   events: GameEvent[];
+  /** State carried to the next spin (sticky wilds…). Empty when nothing carries. */
+  carry: Carry;
 }
+
+/** State that modules carry from one spin to the next, keyed by feature id. */
+export type Carry = Record<string, unknown>;

@@ -60,6 +60,9 @@ export function SymbolsPanel() {
         >
           + Scatter
         </Button>
+        <Button small onClick={() => edit((c) => setOpen(addSpecial(c, "multiplier").id))}>
+          + Multiplier
+        </Button>
       </div>
       <div className="flex flex-col gap-1.5" data-testid="symbol-list">
         {symbols.map((d, i) => {

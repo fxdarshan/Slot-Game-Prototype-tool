@@ -17,7 +17,7 @@ const fsCfg = freeSpins.schema.parse(cfg.features[0]!.config);
 
 describe("registry", () => {
   it("has free spins as the first built module and lists planned ones", () => {
-    expect(FEATURE_MODULES.map((m) => m.type)).toEqual(["freeSpins"]);
+    expect(FEATURE_MODULES[0]!.type).toBe("freeSpins");
     expect(PLANNED_FEATURES.find((p) => p.type === "holdAndWin")?.phase).toBe(3);
   });
   it("builds runtimes in bonus-hierarchy order and skips disabled ones", () => {

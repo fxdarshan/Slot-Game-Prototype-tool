@@ -117,11 +117,19 @@ export function renameSymbol(c: GameConfig, from: string, to: string): void {
   };
   c.reels.weights.forEach(fix);
   for (const f of c.features) {
-    if (f.config.triggerSymbol === from) f.config.triggerSymbol = to;
+    for (const k of SYMBOL_FIELDS) if (f.config[k] === from) f.config[k] = to;
+    for (const k of SYMBOL_LIST_FIELDS) {
+      const v = f.config[k];
+      if (Array.isArray(v)) f.config[k] = v.map((x) => (x === from ? to : x));
+    }
     if (Array.isArray(f.config.weights))
       (f.config.weights as Record<string, number>[]).forEach(fix);
   }
 }
+
+/** Feature config fields that hold a symbol id (renamed with the symbol). */
+const SYMBOL_FIELDS = ["symbol", "triggerSymbol", "cashSymbol", "collectSymbol"];
+const SYMBOL_LIST_FIELDS = ["symbols"];
 
 const PALETTE_LOW = ["#5B7CFA", "#3FA7E0", "#2FBFAE", "#6CC070", "#8C9EFF", "#4CC9F0"];
 const PALETTE_HIGH = ["#F0544F", "#F2994A", "#E9C46A", "#C77DFF", "#FF7AB6", "#FB923C"];
@@ -157,30 +165,42 @@ export function addSymbol(c: GameConfig, tier: "low" | "high"): SymbolDef {
   return def;
 }
 
-export function addSpecial(c: GameConfig, kind: "wild" | "scatter"): SymbolDef {
-  const id =
-    kind === "wild"
-      ? c.symbols.some((s) => s.id === "WILD")
-        ? nextSymbolId(c, "special")
-        : "WILD"
-      : c.symbols.some((s) => s.id === "SCAT")
-        ? nextSymbolId(c, "special")
-        : "SCAT";
+export type SpecialKind = "wild" | "scatter" | "multiplier" | "cash" | "jackpot" | "collect";
+
+const SPECIALS: Record<
+  SpecialKind,
+  {
+    id: string;
+    name: string;
+    shape: SymbolDef["placeholder"]["shape"];
+    color: string;
+    weight: number;
+  }
+> = {
+  wild: { id: "WILD", name: "Wild", shape: "star", color: "#FFD43B", weight: 4 },
+  scatter: { id: "SCAT", name: "Scatter", shape: "diamond", color: "#E64980", weight: 3 },
+  multiplier: { id: "MULT", name: "Multiplier", shape: "circle", color: "#22D3EE", weight: 1.5 },
+  cash: { id: "CASH", name: "Cash", shape: "hex", color: "#F59E0B", weight: 3 },
+  jackpot: { id: "JP", name: "Jackpot", shape: "hex", color: "#EF4444", weight: 0.3 },
+  collect: { id: "COLL", name: "Collect", shape: "circle", color: "#10B981", weight: 1 },
+};
+
+/** Add a special symbol with sensible weights (and pays, for scatters). */
+export function addSpecial(c: GameConfig, kind: SpecialKind): SymbolDef {
+  const d = SPECIALS[kind];
+  const id = c.symbols.some((s) => s.id === d.id) ? nextSymbolId(c, "special") : d.id;
   const def: SymbolDef = {
     id,
-    name: kind === "wild" ? "Wild" : "Scatter",
+    name: d.name,
     tier: "special",
     kind,
     ...(kind === "wild" ? { substitutes: "all" as const } : {}),
-    placeholder:
-      kind === "wild"
-        ? { shape: "star", color: "#FFD43B" }
-        : { shape: "diamond", color: "#E64980" },
+    placeholder: { shape: d.shape, color: d.color },
   };
   c.symbols.push(def);
   if (kind === "scatter") c.paytable.push({ symbolId: id, pays: { "3": 2, "4": 10, "5": 50 } });
   c.reels.weights.forEach(
-    (w, r) => (w[id] = kind === "wild" ? (r > 0 && r < c.grid.reels - 1 ? 4 : 0) : 3),
+    (w, r) => (w[id] = kind === "wild" ? (r > 0 && r < c.grid.reels - 1 ? d.weight : 0) : d.weight),
   );
   return def;
 }

@@ -131,12 +131,17 @@ export const freeSpins: FeatureModule<FreeSpinsConfig> = {
         let win = 0;
         let capped = false;
         const spins: FeatureSpin[] = [];
+        let carry = {};
         for (let i = 0; i < total; i++) {
           const result = runSpin(fsGame, {
             seed: spinSeed(ctx.seed ^ 0x0f5e, i),
             totalBet: ctx.totalBet,
             winMultiplier: cfg.multiplier,
+            hooks: ctx.hooks,
+            mode: "feature",
+            carry,
           });
+          carry = result.carry;
           win = money(win + result.totalWin);
           let retrigger: FeatureSpin["retrigger"];
           if (cfg.retrigger) {

@@ -15,7 +15,8 @@ import {
   type PresentationConfig,
   type TimingProfile,
 } from "@sgpt/schema";
-import type { Cell, RoundResult, SpinResult, Win } from "@sgpt/engine";
+import type { Cell, GameEvent, RoundResult, SpinResult, Win } from "@sgpt/engine";
+import { tumbleMap } from "./reelMath";
 import { emptyAssets, type LoadedAssets } from "./assets";
 import {
   computeLayout,
@@ -137,6 +138,8 @@ export async function createPresenter(
   const frameLayer = new Container();
   const reelLayer = new Container();
   const winGfx = new Graphics();
+  /** Modifier markers on cells: sticky counters, multiplier values, multiplier spots. */
+  const markLayer = new Container();
   /** Text tags drawn with win highlights (cluster sizes). */
   const tagLayer = new Container();
   let clusterTags: { x: number; y: number; text: string }[] = [];
@@ -148,6 +151,7 @@ export async function createPresenter(
     bgLayer,
     frameLayer,
     reelLayer,
+    markLayer,
     winGfx,
     tagLayer,
     hudLayer,
@@ -397,6 +401,210 @@ export async function createPresenter(
       .stroke({ width: 4, color: 0xffffff, alpha: 0.5 });
   }
 
+  // ---------- Modifier markers (P3-WP2/WP3) ----------
+  const STICKY = 0xa78bfa;
+  const SPOT = 0x34d399;
+  const MULT = 0x22d3ee;
+  /** Value tags ride on symbols (they fall with them); sticky and spot markers stay on cells. */
+  const valueMarks = new Map<string, Container>();
+  const stickyMarks = new Map<string, Container>();
+  const spotMarks = new Map<string, Container>();
+  const ck = (r: number, row: number) => `${r}:${row}`;
+
+  function clearMarks() {
+    for (const m of [valueMarks, stickyMarks, spotMarks]) m.clear();
+    markLayer.removeChildren().forEach((c) => c.destroy({ children: true }));
+  }
+
+  function pill(label: string, colour: number, size: number, ink = 0x0b0f17) {
+    const c = new Container();
+    const t = text(label, size, ink, "800");
+    const w = Math.max(size * 1.4, t.width + size * 0.7);
+    const h = size * 1.35;
+    const g = new Graphics()
+      .roundRect(-w / 2, -h / 2, w, h, h / 2)
+      .fill(colour)
+      .stroke({ width: 3, color: 0xffffff, alpha: 0.7 });
+    c.addChild(g, t);
+    return c;
+  }
+
+  function setValueMark(r: number, row: number, value: number) {
+    valueMarks.get(ck(r, row))?.destroy({ children: true });
+    const b = cellBox(r, row);
+    const m = pill(`×${value}`, MULT, Math.max(20, b.size * 0.24));
+    m.position.set(b.x + b.size / 2, b.y + b.size * 0.84);
+    markLayer.addChild(m);
+    valueMarks.set(ck(r, row), m);
+    gsap.fromTo(m.scale, { x: 0, y: 0 }, { x: 1, y: 1, duration: 0.35, ease: "back.out(3)" });
+  }
+
+  function setSticky(cells: { reel: number; row: number; left: number }[]) {
+    for (const m of stickyMarks.values()) m.destroy({ children: true });
+    stickyMarks.clear();
+    for (const c of cells) {
+      const b = cellBox(c.reel, c.row);
+      const box = new Container();
+      const frame = new Graphics()
+        .roundRect(b.x - 4, b.y - 4, b.size + 8, b.size + 8, b.size * 0.16)
+        .stroke({ width: 5, color: STICKY });
+      const tag = pill(c.left > 0 ? String(c.left) : "✓", STICKY, Math.max(18, b.size * 0.2));
+      tag.position.set(b.x + b.size - 4, b.y + 4);
+      box.addChild(frame, tag);
+      markLayer.addChild(box);
+      stickyMarks.set(ck(c.reel, c.row), box);
+    }
+  }
+
+  function setSpots(cells: { reel: number; row: number; value: number }[]) {
+    for (const c of cells) {
+      const k = ck(c.reel, c.row);
+      const old = spotMarks.get(k);
+      const changed = !old || old.label !== String(c.value);
+      if (!changed) continue;
+      old?.destroy({ children: true });
+      const b = cellBox(c.reel, c.row);
+      const box = new Container();
+      box.label = String(c.value);
+      const g = new Graphics()
+        .roundRect(b.x - 2, b.y - 2, b.size + 4, b.size + 4, b.size * 0.16)
+        .stroke({ width: c.value > 1 ? 5 : 3, color: SPOT, alpha: c.value > 1 ? 1 : 0.6 });
+      box.addChild(g);
+      if (c.value > 1) {
+        const tag = pill(`×${c.value}`, SPOT, Math.max(18, b.size * 0.22));
+        tag.position.set(b.x + b.size / 2, b.y + 2);
+        box.addChild(tag);
+        gsap.fromTo(
+          tag.scale,
+          { x: 1.6, y: 1.6 },
+          { x: 1, y: 1, duration: 0.35, ease: "back.out(3)" },
+        );
+      }
+      markLayer.addChildAt(box, 0);
+      spotMarks.set(k, box);
+    }
+  }
+
+  /** Apply one modifier event to the stage. `cur` is the grid on screen, kept in step. */
+  async function showModifier(e: GameEvent, cur: string[][], gen: number) {
+    if (e.t === "expand") {
+      const reel = reels[e.reel]!;
+      const top = cellBox(e.reel, 0);
+      const from = cellBox(e.reel, e.row);
+      const bottom = cellBox(e.reel, reel.rows - 1);
+      const g = new Graphics();
+      markLayer.addChild(g);
+      const k = { t: 0 };
+      const draw = () => {
+        const y0 = from.y + (top.y - from.y) * k.t;
+        const y1 = from.y + from.size + (bottom.y + bottom.size - from.y - from.size) * k.t;
+        g.clear()
+          .roundRect(from.x - 4, y0 - 4, from.size + 8, y1 - y0 + 8, from.size * 0.18)
+          .fill({ color: 0xffd43b, alpha: 0.28 })
+          .stroke({ width: 5, color: 0xffd43b });
+      };
+      draw();
+      await new Promise<void>((res) =>
+        gsap.to(k, { t: 1, duration: 0.45, ease: "power2.inOut", onUpdate: draw, onComplete: res }),
+      );
+      if (!alive(gen)) return;
+      cur[e.reel] = cur[e.reel]!.map(() => e.symbol);
+      reel.show(cur[e.reel]!);
+      gsap.to(g, { alpha: 0, duration: 0.3, onComplete: () => g.destroy() });
+      await wait(250);
+    } else if (e.t === "addSymbols") {
+      const flash = e.reason === "randomWilds";
+      for (const c of e.cells) {
+        if (!alive(gen)) return;
+        cur[c.reel]![c.row] = c.symbol;
+        reels[c.reel]!.show(cur[c.reel]!);
+        const sp = reels[c.reel]!.spriteAt(c.row);
+        if (sp) {
+          const k = reels[c.reel]!.baseScale(sp);
+          gsap.fromTo(
+            sp.scale,
+            { x: k * 1.8, y: k * 1.8 },
+            { x: k, y: k, duration: 0.32, ease: "back.out(2)" },
+          );
+          gsap.fromTo(sp, { alpha: 0 }, { alpha: 1, duration: 0.2 });
+        }
+        if (flash) {
+          const b = cellBox(c.reel, c.row);
+          const ring = new Graphics()
+            .circle(b.x + b.size / 2, b.y + b.size / 2, b.size * 0.7)
+            .stroke({ width: 6, color: 0xffd43b });
+          markLayer.addChild(ring);
+          gsap.to(ring, { alpha: 0, duration: 0.45, onComplete: () => ring.destroy() });
+        }
+        await wait(flash ? 160 : 90);
+      }
+    } else if (e.t === "sticky") {
+      setSticky(e.cells);
+    } else if (e.t === "cellValues") {
+      if (e.kind === "symbol") for (const c of e.cells) setValueMark(c.reel, c.row, c.value);
+      else setSpots(e.cells);
+    }
+  }
+
+  /** Move value tags with their symbols after a tumble drop. */
+  function moveValueMarks(reel: number, removed: number[], held: number[], rows: number) {
+    for (const r of removed) {
+      valueMarks.get(ck(reel, r))?.destroy({ children: true });
+      valueMarks.delete(ck(reel, r));
+    }
+    const { moves } = tumbleMap(rows, removed, held);
+    const moved: [number, Container][] = [];
+    for (const [from, to] of moves) {
+      const m = valueMarks.get(ck(reel, from));
+      if (!m || from === to) continue;
+      valueMarks.delete(ck(reel, from));
+      moved.push([to, m]);
+    }
+    for (const [to, m] of moved) {
+      valueMarks.set(ck(reel, to), m);
+      const b = cellBox(reel, to);
+      gsap.to(m, {
+        y: b.y + b.size * 0.84,
+        duration: timing.tumbleDropMs / 1000,
+        ease: "power2.in",
+      });
+    }
+  }
+
+  /** Multipliers fly to the middle, then the total multiplier is shown. */
+  async function showTotalMultiplier(e: Extract<GameEvent, { t: "totalMultiplier" }>, gen: number) {
+    const target = { x: L.gridX + L.gridW / 2, y: L.gridY + L.gridH / 2 };
+    await Promise.all(
+      e.from.map(([r, row], i) => {
+        const m = valueMarks.get(ck(r, row));
+        if (!m) return Promise.resolve();
+        return new Promise<void>((res) =>
+          gsap.to(m, {
+            x: target.x,
+            y: target.y,
+            duration: 0.5,
+            delay: i * 0.12,
+            ease: "power2.in",
+            onComplete: res,
+          }),
+        );
+      }),
+    );
+    if (!alive(gen)) return;
+    for (const m of valueMarks.values()) m.visible = false;
+    const big = pill(`×${e.value}`, MULT, 96);
+    big.position.set(target.x, target.y);
+    hudLayer.addChild(big);
+    gsap.fromTo(
+      big.scale,
+      { x: 0.3, y: 0.3 },
+      { x: 1, y: 1, duration: 0.45, ease: "back.out(2.5)" },
+    );
+    setLabel(`Multipliers ×${e.value}`, MULT);
+    await wait(900);
+    gsap.to(big, { alpha: 0, duration: 0.25, onComplete: () => big.destroy({ children: true }) });
+  }
+
   function clearTags() {
     clusterTags = [];
     tagLayer.removeChildren().forEach((c) => c.destroy());
@@ -566,6 +774,7 @@ export async function createPresenter(
     opts: { quick?: boolean; baseWin?: number; anticipation?: boolean },
   ) {
     clearWins();
+    clearMarks();
     setBadge(1);
     const plan = planSpin(
       result,
@@ -621,6 +830,26 @@ export async function createPresenter(
     if (!alive(gen)) return plan;
     setWays(first);
 
+    // Modifiers that act after the reels land (expanding/random/sticky wilds, multiplier values).
+    const cur = first.map((c) => c.slice());
+    {
+      const ev = result.events;
+      let start = 0;
+      ev.forEach((e, i) => e.t === "reelStop" && (start = i + 1));
+      for (let i = start; i < ev.length && alive(gen); i++) {
+        const e = ev[i]!;
+        if (
+          e.t === "win" ||
+          e.t === "cascadeRemove" ||
+          e.t === "totalWin" ||
+          e.t === "totalMultiplier"
+        )
+          break;
+        await showModifier(e, cur, gen);
+      }
+      if (!alive(gen)) return plan;
+    }
+
     const baseWin = opts.baseWin ?? 0;
     const tumble = game.spinMode === "tumble";
     let running = 0;
@@ -660,17 +889,18 @@ export async function createPresenter(
           if (drop?.t === "cascadeDrop") {
             i++;
             await Promise.all(
-              drop.columns.map((c) =>
-                reels[c.reel]!.drop(
-                  (byReel.get(c.reel) ?? []).sort((x, y) => x - y),
-                  c.symbols,
-                  timing.tumbleDropMs,
-                ),
-              ),
+              drop.columns.map((c) => {
+                const removed = (byReel.get(c.reel) ?? []).sort((x, y) => x - y);
+                moveValueMarks(c.reel, removed, c.held ?? [], reels[c.reel]!.rows);
+                cur[c.reel] = c.symbols.slice();
+                return reels[c.reel]!.drop(removed, c.symbols, timing.tumbleDropMs, c.held);
+              }),
             );
           }
         } else if (e.t === "multiplierChange") {
           setBadge(e.value);
+        } else if (e.t === "sticky" || e.t === "cellValues") {
+          await showModifier(e, cur, gen);
         }
       }
       if (!alive(gen)) return plan;
@@ -684,6 +914,19 @@ export async function createPresenter(
         (w) => !result.events.some((e) => e.t === "cascadeRemove" && e.step === (w.step ?? -1) + 1),
       );
       if (last.length) highlight(last, { lines: false });
+    }
+
+    const tm = result.events.find(
+      (e): e is Extract<GameEvent, { t: "totalMultiplier" }> => e.t === "totalMultiplier",
+    );
+    if (tm) {
+      if (!tumble) {
+        highlight(result.wins);
+        await wait(timing.tumbleWinMs);
+      }
+      await showTotalMultiplier(tm, gen);
+      if (!alive(gen)) return plan;
+      running = 0;
     }
 
     if (result.wins.length > 0) {

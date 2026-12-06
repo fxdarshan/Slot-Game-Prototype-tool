@@ -509,7 +509,7 @@ export const useGame = create<GameState>((set, get) => {
     async replay() {
       const s = get();
       if (!s.presenter || !s.last || s.spinning) return;
-      const r = s.session.replay(s.last.seed, s.last.totalBet, { forcedGrid: undefined });
+      const r = s.session.replay(s.last.seed, s.last.totalBet, { carry: s.last.carryIn });
       // A forced round's grid isn't seed-derived: replay the exact round instead.
       const same = JSON.stringify(r.base.grid) === JSON.stringify(s.last.base.grid);
       await play(same ? r : s.last, s.presenter, { replay: true });
@@ -633,3 +633,8 @@ export const useGame = create<GameState>((set, get) => {
 
 export const fmtMoney = (v: number) =>
   new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+
+// Test hook: `?test` in the URL exposes the store so scripts and e2e tests can load configs.
+if (new URLSearchParams(globalThis.location?.search ?? "").has("test")) {
+  (globalThis as unknown as { __mockd: unknown }).__mockd = { store: useGame };
+}

@@ -1,7 +1,7 @@
 import { Container, Graphics, Sprite, Texture } from "pixi.js";
 import { gsap } from "gsap";
 import type { TimingProfile } from "@sgpt/schema";
-import { cellY, stopTarget, visibleCells } from "./reelMath";
+import { cellY, stopTarget, tumbleMap, visibleCells } from "./reelMath";
 import { settleMs } from "./timeline";
 
 /** Gravity that starts already moving, so a falling symbol is visible from its first frame. */
@@ -394,18 +394,16 @@ export class Reel {
   }
 
   /**
-   * Tumble, part 2: survivors fall to the bottom and `added` new symbols drop in from above.
-   * `column` is the reel's new contents, top to bottom.
+   * Tumble, part 2: survivors fall into the free slots below them (held rows stay put) and new
+   * symbols drop in from above. `column` is the reel's new contents, top to bottom.
    */
-  drop(removed: number[], column: string[], ms: number): Promise<void> {
-    const added = removed.length;
+  drop(removed: number[], column: string[], ms: number, held: number[] = []): Promise<void> {
+    const { moves, fresh } = tumbleMap(this.rows, removed, held);
     const gone = new Set(removed);
-    const survivors: Sprite[] = [];
     const recycled: Sprite[] = [];
     for (let r = 0; r < this.rows; r++) {
       const s = this.rowSprites[r];
-      if (!s) continue;
-      (gone.has(r) ? recycled : survivors).push(s);
+      if (s && gone.has(r)) recycled.push(s);
     }
     const y = (row: number) => row * this.pitch + this.slot / 2;
     const dur = Math.max(0.01, ms / 1000);
@@ -418,26 +416,31 @@ export class Reel {
           this.rowSprites = next;
           this.frozen = false;
           for (const s of next) {
+            if (!s) continue;
             const k = this.baseScale(s);
             gsap.fromTo(s.scale, { y: k * 0.9 }, { y: k, duration: 0.16, ease: "back.out(3)" });
           }
           resolve();
         },
       });
-      recycled.forEach((s, j) => {
-        s.texture = this.art.texture(column[j]!);
+      // New symbols start stacked above the window, keeping their order.
+      fresh.forEach((row, j) => {
+        const s = recycled[j];
+        if (!s) return;
+        s.texture = this.art.texture(column[row]!);
         this.fit(s);
         s.alpha = 1;
-        s.y = y(j - added) - this.pitch * 0.3;
-        next[j] = s;
-        tl.to(s, { y: y(j), duration: dur, ease: "power2.in" }, 0);
-      });
-      survivors.forEach((s, k) => {
-        const row = added + k;
+        s.y = y(j - fresh.length) - this.pitch * 0.3;
         next[row] = s;
         tl.to(s, { y: y(row), duration: dur, ease: "power2.in" }, 0);
       });
-      if (recycled.length === 0 && survivors.length === 0) tl.to({}, { duration: dur });
+      for (const [from, to] of moves) {
+        const s = this.rowSprites[from];
+        if (!s) continue;
+        next[to] = s;
+        if (from !== to) tl.to(s, { y: y(to), duration: dur, ease: "power2.in" }, 0);
+      }
+      if (tl.getChildren().length === 0) tl.to({}, { duration: dur });
     });
   }
 

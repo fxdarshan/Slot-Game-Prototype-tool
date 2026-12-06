@@ -1,7 +1,7 @@
 import type { CompiledGame } from "@sgpt/schema";
 import { money } from "./evaluate";
 import { runSpin, type HookMap } from "./pipeline";
-import type { Cell, SpinResult } from "./types";
+import type { Carry, Cell, SpinResult } from "./types";
 
 /**
  * A round = one paid spin plus any feature it triggers (architecture.md §7.5).
@@ -39,6 +39,8 @@ export interface FeatureRunContext {
   totalBet: number;
   /** Most the feature may still pay before the max win is reached (currency). Infinity = no cap. */
   capLeft: number;
+  /** Modifier hooks (wilds, multipliers) that also apply to spins inside the feature. */
+  hooks: HookMap;
 }
 
 export interface FeatureRuntime {
@@ -49,13 +51,32 @@ export interface FeatureRuntime {
   anticipation?: { symbolId: string; needed: number };
   /** Extra hooks this feature adds to every base-game spin. */
   baseHooks?: HookMap;
+  /** Hooks for every spin, base and feature (modifiers check ctx.mode themselves). */
+  spinHooks?: HookMap;
+  /** Modifiers never trigger a feature of their own. */
+  modifier?: boolean;
   checkTrigger(base: SpinResult): Trigger | null;
   run(trigger: Trigger, ctx: FeatureRunContext): FeatureRun;
+}
+
+/** Concatenate hook maps, stage by stage, in order. */
+export function mergeHooks(...maps: (HookMap | undefined)[]): HookMap {
+  const out: HookMap = {};
+  for (const m of maps) {
+    for (const [stage, list] of Object.entries(m ?? {})) {
+      const k = stage as keyof HookMap;
+      out[k] = [...(out[k] ?? []), ...(list ?? [])];
+    }
+  }
+  return out;
 }
 
 export interface RoundResult {
   seed: number;
   totalBet: number;
+  /** State this round started from (replays need it) and the state it leaves for the next. */
+  carryIn: Carry;
+  carryOut: Carry;
   base: SpinResult;
   feature?: FeatureRun & { id: string; type: string; trigger: Trigger };
   totalWin: number;
@@ -70,22 +91,20 @@ export interface RoundOptions {
   /** Active features in bonus-hierarchy order: the first one that triggers wins. */
   features?: FeatureRuntime[];
   hooks?: HookMap;
+  carry?: Carry;
 }
 
 export function playRound(game: CompiledGame, opts: RoundOptions): RoundResult {
   const features = opts.features ?? [];
-  const hooks: HookMap = { ...(opts.hooks ?? {}) };
-  for (const f of features) {
-    for (const [stage, list] of Object.entries(f.baseHooks ?? {})) {
-      const k = stage as keyof HookMap;
-      hooks[k] = [...(hooks[k] ?? []), ...(list ?? [])];
-    }
-  }
+  const spinHooks = mergeHooks(...features.map((f) => f.spinHooks));
+  const hooks = mergeHooks(opts.hooks, ...features.map((f) => f.baseHooks), spinHooks);
+  const carryIn = opts.carry ?? {};
   const base = runSpin(game, {
     seed: opts.seed,
     totalBet: opts.totalBet,
     forcedGrid: opts.forcedGrid,
     hooks,
+    carry: carryIn,
   });
   const capX = game.config.bet.maxWinX;
   const cap = capX > 0 ? capX * opts.totalBet : Infinity;
@@ -93,12 +112,14 @@ export function playRound(game: CompiledGame, opts: RoundOptions): RoundResult {
   let feature: RoundResult["feature"];
   if (!base.capped) {
     for (const f of features) {
+      if (f.modifier) continue;
       const trigger = f.checkTrigger(base);
       if (!trigger) continue;
       const run = f.run(trigger, {
         seed: opts.seed,
         totalBet: opts.totalBet,
         capLeft: cap - base.totalWin,
+        hooks: spinHooks,
       });
       feature = { ...run, id: f.id, type: f.type, trigger };
       break;
@@ -113,6 +134,8 @@ export function playRound(game: CompiledGame, opts: RoundOptions): RoundResult {
   return {
     seed: opts.seed,
     totalBet: opts.totalBet,
+    carryIn,
+    carryOut: base.carry,
     base,
     feature,
     totalWin: total,

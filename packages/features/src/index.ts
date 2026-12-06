@@ -6,50 +6,17 @@ import type { CompiledGame, GameConfig, Issue } from "@sgpt/schema";
 import type { FeatureRuntime } from "@sgpt/engine";
 import type { FeatureModule, PlannedFeature } from "./contract";
 import { freeSpins } from "./freeSpins";
+import { MODIFIER_MODULES } from "./modifiers";
 
 export * from "./contract";
 export { freeSpins, FreeSpinsConfig } from "./freeSpins";
+export * from "./modifiers";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const FEATURE_MODULES: readonly FeatureModule<any>[] = [freeSpins];
+export const FEATURE_MODULES: readonly FeatureModule<any>[] = [freeSpins, ...MODIFIER_MODULES];
 
 /** Modules still to come, shown in the gallery with their phase (implementation_plan.md §6–7). */
 export const PLANNED_FEATURES: readonly PlannedFeature[] = [
-  {
-    type: "expandingWild",
-    label: "Expanding wilds",
-    category: "modifier",
-    phase: 3,
-    description: "Wilds grow to fill their reel.",
-  },
-  {
-    type: "stickyWild",
-    label: "Sticky wilds",
-    category: "modifier",
-    phase: 3,
-    description: "Wilds stay for a number of spins.",
-  },
-  {
-    type: "randomWilds",
-    label: "Random wilds",
-    category: "modifier",
-    phase: 3,
-    description: "Wilds are dropped onto the reels at random.",
-  },
-  {
-    type: "multiplierSymbol",
-    label: "Multiplier symbols",
-    category: "modifier",
-    phase: 3,
-    description: "Symbols that multiply the wins they're part of.",
-  },
-  {
-    type: "multiplierPositions",
-    label: "Multiplier spots",
-    category: "modifier",
-    phase: 3,
-    description: "Cells that hold multipliers and can grow.",
-  },
   {
     type: "holdAndWin",
     label: "Hold & Win",

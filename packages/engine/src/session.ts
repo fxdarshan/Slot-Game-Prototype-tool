@@ -3,6 +3,7 @@ import { money } from "./evaluate";
 import type { HookMap } from "./pipeline";
 import { spinSeed } from "./rng";
 import { playRound, type FeatureRuntime, type RoundResult } from "./round";
+import type { Carry } from "./types";
 
 /**
  * A play session: balance and round history. Round N uses spinSeed(sessionSeed, N), so a whole
@@ -22,7 +23,11 @@ export interface Session {
   /** Pay the bet, play a round, add the win. Throws if the balance is too low. */
   play(totalBet: number, opts?: PlayOptions): RoundResult;
   /** Re-run a round from its seed without touching the balance (for review). */
-  replay(seed: number, totalBet: number, opts?: { forcedGrid?: string[][] }): RoundResult;
+  replay(
+    seed: number,
+    totalBet: number,
+    opts?: { forcedGrid?: string[][]; carry?: Carry },
+  ): RoundResult;
   setBalance(value: number): void;
 }
 
@@ -33,8 +38,17 @@ export function createSession(
   let balance = init.balance;
   let index = 0;
   let last: RoundResult | null = null;
-  const round = (seed: number, totalBet: number, forcedGrid?: string[][]) =>
-    playRound(game, { seed, totalBet, forcedGrid, features: init.features, hooks: init.hooks });
+  // Sticky wilds and other carried state follow the session from round to round.
+  let carry: Carry = {};
+  const round = (seed: number, totalBet: number, forcedGrid?: string[][], from: Carry = carry) =>
+    playRound(game, {
+      seed,
+      totalBet,
+      forcedGrid,
+      features: init.features,
+      hooks: init.hooks,
+      carry: from,
+    });
   return {
     sessionSeed: init.seed,
     get balance() {
@@ -54,11 +68,12 @@ export function createSession(
       balance = money(balance - totalBet);
       const r = round(seed, totalBet, opts?.forcedGrid);
       balance = money(balance + r.totalWin);
+      carry = r.carryOut;
       last = r;
       return r;
     },
     replay(seed, totalBet, opts) {
-      return round(seed, totalBet, opts?.forcedGrid);
+      return round(seed, totalBet, opts?.forcedGrid, opts?.carry ?? {});
     },
     setBalance(value) {
       balance = money(value);
