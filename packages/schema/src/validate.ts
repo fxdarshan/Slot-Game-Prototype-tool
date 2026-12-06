@@ -114,7 +114,7 @@ export function crossRules(c: GameConfig): Issue[] {
     for (const k of Object.keys(e.pays)) {
       const n = Number(k);
       const isScatter = byId.get(e.symbolId)?.kind === "scatter";
-      const max = isScatter ? cells : reels;
+      const max = isScatter || c.paySystem.type === "cluster" ? cells : reels;
       if (n < 1 || n > max)
         err(
           ["paytable", i, "pays", k],
@@ -129,6 +129,47 @@ export function crossRules(c: GameConfig): Issue[] {
     if (s.kind === "regular" && !paying.has(s.id))
       warn(["symbols", i], `${s.id} has no paytable row, so it never pays.`);
   });
+
+  // Cluster pays
+  if (c.paySystem.type === "cluster") {
+    c.paytable.forEach((e, i) => {
+      const keys = Object.keys(e.pays).map(Number);
+      if (byId.get(e.symbolId)?.kind !== "scatter" && keys.length && Math.min(...keys) < 4)
+        warn(
+          ["paytable", i, "pays"],
+          `${e.symbolId} pays for clusters of ${Math.min(...keys)}. Cluster games usually start at 4 or 5, or small groups win very often.`,
+        );
+    });
+    if (cells < 16)
+      warn(["grid"], "Cluster pays need room for groups to form; use at least 5×4 or 6×5.");
+  }
+
+  // MegaWays
+  if (c.paySystem.type === "megaways") {
+    const ps = c.paySystem;
+    if (c.grid.rowsPerReel)
+      err(
+        ["grid", "rowsPerReel"],
+        "MegaWays reels change height every spin; turn off different rows per reel.",
+      );
+    if (ps.minHeight > rows)
+      err(
+        ["paySystem", "minHeight"],
+        `The smallest reel height (${ps.minHeight}) is taller than the grid (${rows} rows).`,
+      );
+    if (ps.heightWeights && ps.heightWeights.length !== reels)
+      err(
+        ["paySystem", "heightWeights"],
+        `Height odds are set for ${ps.heightWeights.length} reels, but the grid has ${reels}.`,
+      );
+    ps.heightWeights?.forEach((w, r) => {
+      const any = Object.entries(w).some(
+        ([h, v]) => v > 0 && Number(h) >= ps.minHeight && Number(h) <= rows,
+      );
+      if (!any)
+        err(["paySystem", "heightWeights", r], `Reel ${r + 1} has no height that can land.`);
+    });
+  }
 
   // Lines
   if (c.paySystem.type === "lines") {

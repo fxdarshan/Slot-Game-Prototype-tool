@@ -2,7 +2,7 @@
  * @sgpt/templates — starter game configs (architecture.md §10.3).
  */
 import type { GameConfigInput } from "@sgpt/schema";
-import { blank5x3, classic5x3Lines, cluster7x7Preview, tumble6x5, ways243 } from "./templates";
+import { blank5x3, classic5x3Lines, cluster7x7, megaways6, tumble6x5, ways243 } from "./templates";
 
 export interface TemplateInfo {
   id: string;
@@ -50,11 +50,19 @@ export const TEMPLATES: readonly TemplateInfo[] = [
   },
   {
     id: "cluster-7x7",
-    name: "Cluster 7×7 tumble",
-    description: "Groups of touching symbols pay. Arrives with cluster pays in Phase 3.",
-    tags: ["Cluster", "Tumble"],
-    config: cluster7x7Preview,
-    comingInPhase: 3,
+    name: "Cluster 7×7 · Tumble",
+    description:
+      "Groups of 5 or more touching symbols pay, then tumble away. Wilds join any group; the multiplier climbs to ×5.",
+    tags: ["Cluster pays", "Tumble", "Multiplier ladder"],
+    config: cluster7x7,
+  },
+  {
+    id: "megaways-6",
+    name: "MegaWays 6 reels",
+    description:
+      "Every reel lands with 2–7 symbols, for up to 117,649 ways. Tumbles, and free spins at ×2.",
+    tags: ["Up to 117,649 ways", "Tumble", "Free spins ×2"],
+    config: megaways6,
   },
 ];
 
@@ -66,7 +74,7 @@ export function getTemplate(id: string): TemplateInfo {
   return t;
 }
 
-export { classic5x3Lines, ways243, tumble6x5, blank5x3 } from "./templates";
+export { classic5x3Lines, ways243, tumble6x5, blank5x3, cluster7x7, megaways6 } from "./templates";
 export { STANDARD_SYMBOLS, LINES_5X3_20, STANDARD_BET_LEVELS } from "./shared";
 
 export const packageInfo = {

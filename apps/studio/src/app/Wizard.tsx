@@ -134,7 +134,11 @@ export function Wizard() {
               hint={
                 c.pay === "lines"
                   ? "Fixed paylines across the reels."
-                  : `${(c.rows ** c.reels).toLocaleString()} ways: matching symbols on adjacent reels pay in any row.`
+                  : c.pay === "cluster"
+                    ? "Groups of 5 or more touching symbols pay, by group size."
+                    : c.pay === "megaways"
+                      ? `Reels land with 2–${c.rows} symbols each spin: up to ${(c.rows ** c.reels).toLocaleString()} ways.`
+                      : `${(c.rows ** c.reels).toLocaleString()} ways: matching symbols on adjacent reels pay in any row.`
               }
             >
               <Segmented
@@ -144,6 +148,8 @@ export function Wizard() {
                 options={[
                   { value: "lines", label: "Lines" },
                   { value: "ways", label: "Ways" },
+                  { value: "cluster", label: "Cluster" },
+                  { value: "megaways", label: "Mega" },
                 ]}
               />
             </Field>

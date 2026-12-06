@@ -12,9 +12,14 @@ export function evaluateGrid(game: CompiledGame, grid: Grid, totalBet: number): 
 /** Line or ways wins only (no scatters). */
 export function evaluatePays(game: CompiledGame, grid: Grid, totalBet: number): Win[] {
   const unit = betUnit(game, totalBet);
-  return game.paySystem === "lines"
-    ? evaluateLines(game, grid, unit)
-    : evaluateWays(game, grid, unit);
+  switch (game.paySystem) {
+    case "lines":
+      return evaluateLines(game, grid, unit);
+    case "cluster":
+      return evaluateClusters(game, grid, unit);
+    default:
+      return evaluateWays(game, grid, unit);
+  }
 }
 
 // ---------- Lines ----------
@@ -139,6 +144,72 @@ export function evaluateWays(game: CompiledGame, grid: Grid, unit: number): Win[
         payX,
         amount: money(payX * ways * unit),
       });
+    }
+  });
+  return wins;
+}
+
+// ---------- Clusters ----------
+
+/**
+ * Cluster pays: for each paying symbol, cells holding it (or a wild that stands in for it) are
+ * grouped by 4-way flood fill (up, down, left, right). A group pays when it holds at least one
+ * real symbol and its size is in the paytable. Wilds can join groups of different symbols.
+ * Neighbouring reels touch by row index, so irregular grids work too.
+ */
+export function evaluateClusters(game: CompiledGame, grid: Grid, unit: number): Win[] {
+  const wins: Win[] = [];
+  const R = grid.length;
+  game.symbols.forEach((def, s) => {
+    if (def.kind !== "regular" || game.minPayCount[s] === Infinity) return;
+    const match = (c: number) => c === s || (game.isWild[c]! && game.subs[c]![s]!);
+    const seen = grid.map((col) => new Uint8Array(col.length));
+    for (let r0 = 0; r0 < R; r0++) {
+      for (let y0 = 0; y0 < grid[r0]!.length; y0++) {
+        if (seen[r0]![y0] || grid[r0]![y0] !== s) continue;
+        // Flood fill from a real symbol, so every group holds at least one.
+        const positions: Cell[] = [];
+        const wildSeen = new Set<string>();
+        const stack: [number, number][] = [[r0, y0]];
+        seen[r0]![y0] = 1;
+        while (stack.length) {
+          const [r, y] = stack.pop()!;
+          positions.push([r, y]);
+          for (const [nr, ny] of [
+            [r - 1, y],
+            [r + 1, y],
+            [r, y - 1],
+            [r, y + 1],
+          ] as const) {
+            if (nr < 0 || nr >= R || ny < 0 || ny >= grid[nr]!.length) continue;
+            const c = grid[nr]![ny]!;
+            if (!match(c)) continue;
+            if (c === s) {
+              if (seen[nr]![ny]) continue;
+              seen[nr]![ny] = 1;
+            } else {
+              // Wilds can belong to several groups, but only once to this one.
+              const k = `${nr}:${ny}`;
+              if (wildSeen.has(k)) continue;
+              wildSeen.add(k);
+            }
+            stack.push([nr, ny]);
+          }
+        }
+        const size = positions.length;
+        const payX = game.pays[s]![Math.min(size, game.pays[s]!.length - 1)] ?? 0;
+        if (payX > 0) {
+          positions.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+          wins.push({
+            kind: "cluster",
+            symbolId: def.id,
+            count: size,
+            positions,
+            payX,
+            amount: money(payX * unit),
+          });
+        }
+      }
     }
   });
   return wins;

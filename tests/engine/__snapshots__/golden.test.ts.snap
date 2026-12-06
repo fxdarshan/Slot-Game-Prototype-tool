@@ -4436,6 +4436,9798 @@ exports[`golden rounds: classic-5x3-lines > seed 20 1`] = `
 }
 `;
 
+exports[`golden rounds: cluster-7x7 > seed 1 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L4",
+        "H4",
+        "H2",
+        "L3",
+        "L3",
+        "H1",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L4",
+        "L2",
+        "H3",
+        "L3",
+        "H4",
+        "L4",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L2",
+        "H4",
+        "L4",
+        "L4",
+        "H3",
+        "L1",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H2",
+        "H1",
+        "L4",
+        "L3",
+        "L3",
+        "H1",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L3",
+        "H3",
+        "L4",
+        "H1",
+        "L2",
+        "H1",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L2",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "H1",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "H1",
+        "L4",
+        "L1",
+        "L4",
+        "L2",
+        "L3",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L4",
+      "H4",
+      "H2",
+      "L3",
+      "L3",
+      "H1",
+      "L2",
+    ],
+    [
+      "L4",
+      "L2",
+      "H3",
+      "L3",
+      "H4",
+      "L4",
+      "L3",
+    ],
+    [
+      "L2",
+      "H4",
+      "L4",
+      "L4",
+      "H3",
+      "L1",
+      "L3",
+    ],
+    [
+      "H2",
+      "H1",
+      "L4",
+      "L3",
+      "L3",
+      "H1",
+      "L4",
+    ],
+    [
+      "L3",
+      "H3",
+      "L4",
+      "H1",
+      "L2",
+      "H1",
+      "L2",
+    ],
+    [
+      "L2",
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "H1",
+      "H2",
+    ],
+    [
+      "H1",
+      "L4",
+      "L1",
+      "L4",
+      "L2",
+      "L3",
+      "L4",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 2 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L3",
+        "H1",
+        "H4",
+        "L4",
+        "L3",
+        "H4",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L4",
+        "H3",
+        "H4",
+        "L4",
+        "L3",
+        "L1",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L1",
+        "L4",
+        "H3",
+        "H2",
+        "L2",
+        "L1",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L1",
+        "L4",
+        "L1",
+        "L1",
+        "H1",
+        "L2",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L2",
+        "L3",
+        "L1",
+        "H3",
+        "L4",
+        "L1",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "H1",
+        "L4",
+        "L3",
+        "L4",
+        "L2",
+        "L4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "L1",
+        "L4",
+        "L2",
+        "L1",
+        "H3",
+        "H4",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L3",
+      "H1",
+      "H4",
+      "L4",
+      "L3",
+      "H4",
+      "L2",
+    ],
+    [
+      "L4",
+      "H3",
+      "H4",
+      "L4",
+      "L3",
+      "L1",
+      "L4",
+    ],
+    [
+      "L1",
+      "L4",
+      "H3",
+      "H2",
+      "L2",
+      "L1",
+      "H4",
+    ],
+    [
+      "L1",
+      "L4",
+      "L1",
+      "L1",
+      "H1",
+      "L2",
+      "L4",
+    ],
+    [
+      "L2",
+      "L3",
+      "L1",
+      "H3",
+      "L4",
+      "L1",
+      "L1",
+    ],
+    [
+      "H1",
+      "L4",
+      "L3",
+      "L4",
+      "L2",
+      "L4",
+      "L4",
+    ],
+    [
+      "L1",
+      "L4",
+      "L2",
+      "L1",
+      "H3",
+      "H4",
+      "L3",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 3 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "H4",
+        "L4",
+        "L3",
+        "SCAT",
+        "L4",
+        "L3",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "H1",
+        "L4",
+        "L2",
+        "H2",
+        "H2",
+        "L4",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L1",
+        "L3",
+        "H3",
+        "L4",
+        "L3",
+        "H3",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H4",
+        "L2",
+        "L2",
+        "L1",
+        "L3",
+        "L1",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "H3",
+        "H3",
+        "L4",
+        "L1",
+        "L2",
+        "L2",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L1",
+        "L1",
+        "L3",
+        "L2",
+        "L3",
+        "L1",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "L3",
+        "H1",
+        "L3",
+        "L1",
+        "H2",
+        "H4",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "H4",
+      "L4",
+      "L3",
+      "SCAT",
+      "L4",
+      "L3",
+      "L1",
+    ],
+    [
+      "H1",
+      "L4",
+      "L2",
+      "H2",
+      "H2",
+      "L4",
+      "H2",
+    ],
+    [
+      "L1",
+      "L3",
+      "H3",
+      "L4",
+      "L3",
+      "H3",
+      "H3",
+    ],
+    [
+      "H4",
+      "L2",
+      "L2",
+      "L1",
+      "L3",
+      "L1",
+      "L3",
+    ],
+    [
+      "H3",
+      "H3",
+      "L4",
+      "L1",
+      "L2",
+      "L2",
+      "H1",
+    ],
+    [
+      "L1",
+      "L1",
+      "L3",
+      "L2",
+      "L3",
+      "L1",
+      "L4",
+    ],
+    [
+      "L3",
+      "H1",
+      "L3",
+      "L1",
+      "H2",
+      "H4",
+      "L1",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 4 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L1",
+        "L1",
+        "H2",
+        "L4",
+        "L2",
+        "H3",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L3",
+        "L2",
+        "L1",
+        "L3",
+        "L4",
+        "WILD",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "H3",
+        "L1",
+        "H2",
+        "L2",
+        "L1",
+        "H3",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L2",
+        "H3",
+        "L3",
+        "L4",
+        "H4",
+        "L3",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L1",
+        "H3",
+        "L4",
+        "L4",
+        "L3",
+        "H2",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L3",
+        "L4",
+        "L2",
+        "H4",
+        "L3",
+        "L3",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "L4",
+        "L1",
+        "L2",
+        "L1",
+        "L2",
+        "L4",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L1",
+      "L1",
+      "H2",
+      "L4",
+      "L2",
+      "H3",
+      "L2",
+    ],
+    [
+      "L3",
+      "L2",
+      "L1",
+      "L3",
+      "L4",
+      "WILD",
+      "H4",
+    ],
+    [
+      "H3",
+      "L1",
+      "H2",
+      "L2",
+      "L1",
+      "H3",
+      "L2",
+    ],
+    [
+      "L2",
+      "H3",
+      "L3",
+      "L4",
+      "H4",
+      "L3",
+      "L1",
+    ],
+    [
+      "L1",
+      "H3",
+      "L4",
+      "L4",
+      "L3",
+      "H2",
+      "L3",
+    ],
+    [
+      "L3",
+      "L4",
+      "L2",
+      "H4",
+      "L3",
+      "L3",
+      "L2",
+    ],
+    [
+      "L4",
+      "L1",
+      "L2",
+      "L1",
+      "L2",
+      "L4",
+      "H4",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 5 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "H3",
+        "H3",
+        "L4",
+        "L2",
+        "L3",
+        "H4",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L2",
+        "H3",
+        "L1",
+        "L3",
+        "L3",
+        "L2",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L4",
+        "L2",
+        "H1",
+        "L2",
+        "L4",
+        "L2",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H4",
+        "L3",
+        "L2",
+        "L2",
+        "H3",
+        "H1",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L3",
+        "L2",
+        "L3",
+        "L4",
+        "L1",
+        "H4",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L4",
+        "L2",
+        "L1",
+        "L1",
+        "L1",
+        "L4",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "H2",
+        "L3",
+        "H4",
+        "L4",
+        "L3",
+        "L2",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "H3",
+      "H3",
+      "L4",
+      "L2",
+      "L3",
+      "H4",
+      "H3",
+    ],
+    [
+      "L2",
+      "H3",
+      "L1",
+      "L3",
+      "L3",
+      "L2",
+      "L4",
+    ],
+    [
+      "L4",
+      "L2",
+      "H1",
+      "L2",
+      "L4",
+      "L2",
+      "L3",
+    ],
+    [
+      "H4",
+      "L3",
+      "L2",
+      "L2",
+      "H3",
+      "H1",
+      "H3",
+    ],
+    [
+      "L3",
+      "L2",
+      "L3",
+      "L4",
+      "L1",
+      "H4",
+      "L3",
+    ],
+    [
+      "L4",
+      "L2",
+      "L1",
+      "L1",
+      "L1",
+      "L4",
+      "L3",
+    ],
+    [
+      "H2",
+      "L3",
+      "H4",
+      "L4",
+      "L3",
+      "L2",
+      "L3",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 6 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "H4",
+        "L2",
+        "L1",
+        "L1",
+        "L4",
+        "L1",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L4",
+        "L1",
+        "L4",
+        "H1",
+        "L3",
+        "L2",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "H4",
+        "L4",
+        "H3",
+        "L3",
+        "L3",
+        "L4",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L3",
+        "L3",
+        "L3",
+        "L2",
+        "L1",
+        "L1",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L3",
+        "L1",
+        "L1",
+        "H3",
+        "L3",
+        "L2",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L2",
+        "L2",
+        "H4",
+        "H2",
+        "L3",
+        "L3",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "L4",
+        "L2",
+        "L4",
+        "L2",
+        "H4",
+        "H4",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "H4",
+      "L2",
+      "L1",
+      "L1",
+      "L4",
+      "L1",
+      "H2",
+    ],
+    [
+      "L4",
+      "L1",
+      "L4",
+      "H1",
+      "L3",
+      "L2",
+      "H1",
+    ],
+    [
+      "H4",
+      "L4",
+      "H3",
+      "L3",
+      "L3",
+      "L4",
+      "H3",
+    ],
+    [
+      "L3",
+      "L3",
+      "L3",
+      "L2",
+      "L1",
+      "L1",
+      "L1",
+    ],
+    [
+      "L3",
+      "L1",
+      "L1",
+      "H3",
+      "L3",
+      "L2",
+      "H3",
+    ],
+    [
+      "L2",
+      "L2",
+      "H4",
+      "H2",
+      "L3",
+      "L3",
+      "H4",
+    ],
+    [
+      "L4",
+      "L2",
+      "L4",
+      "L2",
+      "H4",
+      "H4",
+      "L3",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 7 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L2",
+        "L3",
+        "L3",
+        "L1",
+        "L4",
+        "L3",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L3",
+        "H3",
+        "L2",
+        "L4",
+        "L2",
+        "L2",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L2",
+        "L2",
+        "L4",
+        "L4",
+        "L2",
+        "L4",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H3",
+        "WILD",
+        "L4",
+        "L2",
+        "L1",
+        "H4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "H3",
+        "L1",
+        "L2",
+        "L2",
+        "L3",
+        "L3",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L3",
+        "L3",
+        "L3",
+        "L1",
+        "L2",
+        "L4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "L1",
+        "H4",
+        "H4",
+        "L1",
+        "H4",
+        "L3",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 1.14,
+        "count": 5,
+        "kind": "cluster",
+        "payX": 1.14,
+        "positions": [
+          [
+            1,
+            3,
+          ],
+          [
+            2,
+            2,
+          ],
+          [
+            2,
+            3,
+          ],
+          [
+            3,
+            1,
+          ],
+          [
+            3,
+            2,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "L4",
+      },
+    },
+    {
+      "cells": [
+        [
+          1,
+          3,
+        ],
+        [
+          2,
+          2,
+        ],
+        [
+          2,
+          3,
+        ],
+        [
+          3,
+          1,
+        ],
+        [
+          3,
+          2,
+        ],
+      ],
+      "step": 1,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 1,
+          "reel": 1,
+          "symbols": [
+            "L2",
+            "L3",
+            "H3",
+            "L2",
+            "L2",
+            "L2",
+            "L3",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 2,
+          "symbols": [
+            "L1",
+            "L4",
+            "L2",
+            "L2",
+            "L2",
+            "L4",
+            "L1",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 3,
+          "symbols": [
+            "H4",
+            "L2",
+            "H3",
+            "L2",
+            "L1",
+            "H4",
+            "L4",
+          ],
+        },
+      ],
+      "step": 1,
+      "t": "cascadeDrop",
+    },
+    {
+      "scope": "cascade",
+      "step": 1,
+      "t": "multiplierChange",
+      "value": 2,
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 7.62,
+        "count": 9,
+        "kind": "cluster",
+        "multiplier": 2,
+        "payX": 3.81,
+        "positions": [
+          [
+            1,
+            3,
+          ],
+          [
+            1,
+            4,
+          ],
+          [
+            1,
+            5,
+          ],
+          [
+            2,
+            2,
+          ],
+          [
+            2,
+            3,
+          ],
+          [
+            2,
+            4,
+          ],
+          [
+            3,
+            3,
+          ],
+          [
+            4,
+            2,
+          ],
+          [
+            4,
+            3,
+          ],
+        ],
+        "step": 1,
+        "symbolId": "L2",
+      },
+    },
+    {
+      "cells": [
+        [
+          1,
+          3,
+        ],
+        [
+          1,
+          4,
+        ],
+        [
+          1,
+          5,
+        ],
+        [
+          2,
+          2,
+        ],
+        [
+          2,
+          3,
+        ],
+        [
+          2,
+          4,
+        ],
+        [
+          3,
+          3,
+        ],
+        [
+          4,
+          2,
+        ],
+        [
+          4,
+          3,
+        ],
+      ],
+      "step": 2,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 3,
+          "reel": 1,
+          "symbols": [
+            "L4",
+            "L4",
+            "L2",
+            "L2",
+            "L3",
+            "H3",
+            "L3",
+          ],
+        },
+        {
+          "added": 3,
+          "reel": 2,
+          "symbols": [
+            "L2",
+            "L2",
+            "L2",
+            "L1",
+            "L4",
+            "L4",
+            "L1",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 3,
+          "symbols": [
+            "H3",
+            "H4",
+            "L2",
+            "H3",
+            "L1",
+            "H4",
+            "L4",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 4,
+          "symbols": [
+            "L2",
+            "L2",
+            "H3",
+            "L1",
+            "L3",
+            "L3",
+            "L3",
+          ],
+        },
+      ],
+      "step": 2,
+      "t": "cascadeDrop",
+    },
+    {
+      "scope": "cascade",
+      "step": 2,
+      "t": "multiplierChange",
+      "value": 3,
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 2.28,
+        "count": 6,
+        "kind": "cluster",
+        "multiplier": 3,
+        "payX": 0.76,
+        "positions": [
+          [
+            1,
+            2,
+          ],
+          [
+            1,
+            3,
+          ],
+          [
+            2,
+            0,
+          ],
+          [
+            2,
+            1,
+          ],
+          [
+            2,
+            2,
+          ],
+          [
+            3,
+            2,
+          ],
+        ],
+        "step": 2,
+        "symbolId": "L2",
+      },
+    },
+    {
+      "cells": [
+        [
+          1,
+          2,
+        ],
+        [
+          1,
+          3,
+        ],
+        [
+          2,
+          0,
+        ],
+        [
+          2,
+          1,
+        ],
+        [
+          2,
+          2,
+        ],
+        [
+          3,
+          2,
+        ],
+      ],
+      "step": 3,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 2,
+          "reel": 1,
+          "symbols": [
+            "L2",
+            "L1",
+            "L4",
+            "L4",
+            "L3",
+            "H3",
+            "L3",
+          ],
+        },
+        {
+          "added": 3,
+          "reel": 2,
+          "symbols": [
+            "H4",
+            "L2",
+            "H4",
+            "L1",
+            "L4",
+            "L4",
+            "L1",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 3,
+          "symbols": [
+            "L4",
+            "H3",
+            "H4",
+            "H3",
+            "L1",
+            "H4",
+            "L4",
+          ],
+        },
+      ],
+      "step": 3,
+      "t": "cascadeDrop",
+    },
+    {
+      "scope": "cascade",
+      "step": 3,
+      "t": "multiplierChange",
+      "value": 4,
+    },
+    {
+      "amount": 11.04,
+      "t": "totalWin",
+      "x": 11.04,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L2",
+      "L3",
+      "L3",
+      "L1",
+      "L4",
+      "L3",
+      "L3",
+    ],
+    [
+      "L2",
+      "L1",
+      "L4",
+      "L4",
+      "L3",
+      "H3",
+      "L3",
+    ],
+    [
+      "H4",
+      "L2",
+      "H4",
+      "L1",
+      "L4",
+      "L4",
+      "L1",
+    ],
+    [
+      "L4",
+      "H3",
+      "H4",
+      "H3",
+      "L1",
+      "H4",
+      "L4",
+    ],
+    [
+      "L2",
+      "L2",
+      "H3",
+      "L1",
+      "L3",
+      "L3",
+      "L3",
+    ],
+    [
+      "L3",
+      "L3",
+      "L3",
+      "L1",
+      "L2",
+      "L4",
+      "L4",
+    ],
+    [
+      "L1",
+      "H4",
+      "H4",
+      "L1",
+      "H4",
+      "L3",
+      "L4",
+    ],
+  ],
+  "totalWin": 11.04,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 8 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L1",
+        "L2",
+        "H1",
+        "L3",
+        "H4",
+        "L3",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L2",
+        "L1",
+        "L2",
+        "L1",
+        "WILD",
+        "L3",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L3",
+        "L3",
+        "L1",
+        "L1",
+        "L3",
+        "L2",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L4",
+        "L1",
+        "L2",
+        "H1",
+        "WILD",
+        "L2",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L2",
+        "H2",
+        "L2",
+        "H3",
+        "L2",
+        "L4",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L3",
+        "L2",
+        "H2",
+        "L2",
+        "H3",
+        "L4",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "H4",
+        "L3",
+        "H2",
+        "H4",
+        "L3",
+        "H4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 1.14,
+        "count": 6,
+        "kind": "cluster",
+        "payX": 1.14,
+        "positions": [
+          [
+            0,
+            5,
+          ],
+          [
+            0,
+            6,
+          ],
+          [
+            1,
+            4,
+          ],
+          [
+            1,
+            5,
+          ],
+          [
+            2,
+            4,
+          ],
+          [
+            3,
+            4,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "L3",
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          5,
+        ],
+        [
+          0,
+          6,
+        ],
+        [
+          1,
+          4,
+        ],
+        [
+          1,
+          5,
+        ],
+        [
+          2,
+          4,
+        ],
+        [
+          3,
+          4,
+        ],
+      ],
+      "step": 1,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 2,
+          "reel": 0,
+          "symbols": [
+            "L3",
+            "H3",
+            "L1",
+            "L2",
+            "H1",
+            "L3",
+            "H4",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 1,
+          "symbols": [
+            "L1",
+            "H3",
+            "L2",
+            "L1",
+            "L2",
+            "L1",
+            "L2",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 2,
+          "symbols": [
+            "L3",
+            "L3",
+            "L3",
+            "L1",
+            "L1",
+            "L2",
+            "H3",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 3,
+          "symbols": [
+            "H4",
+            "L4",
+            "L1",
+            "L2",
+            "H1",
+            "L2",
+            "L4",
+          ],
+        },
+      ],
+      "step": 1,
+      "t": "cascadeDrop",
+    },
+    {
+      "scope": "cascade",
+      "step": 1,
+      "t": "multiplierChange",
+      "value": 2,
+    },
+    {
+      "amount": 1.14,
+      "t": "totalWin",
+      "x": 1.14,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L3",
+      "H3",
+      "L1",
+      "L2",
+      "H1",
+      "L3",
+      "H4",
+    ],
+    [
+      "L1",
+      "H3",
+      "L2",
+      "L1",
+      "L2",
+      "L1",
+      "L2",
+    ],
+    [
+      "L3",
+      "L3",
+      "L3",
+      "L1",
+      "L1",
+      "L2",
+      "H3",
+    ],
+    [
+      "H4",
+      "L4",
+      "L1",
+      "L2",
+      "H1",
+      "L2",
+      "L4",
+    ],
+    [
+      "L2",
+      "H2",
+      "L2",
+      "H3",
+      "L2",
+      "L4",
+      "L1",
+    ],
+    [
+      "L3",
+      "L2",
+      "H2",
+      "L2",
+      "H3",
+      "L4",
+      "H2",
+    ],
+    [
+      "H4",
+      "L3",
+      "H2",
+      "H4",
+      "L3",
+      "H4",
+      "L4",
+    ],
+  ],
+  "totalWin": 1.14,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 9 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L2",
+        "H2",
+        "H3",
+        "L3",
+        "H2",
+        "L4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L1",
+        "H3",
+        "L4",
+        "H1",
+        "L4",
+        "H1",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "H4",
+        "H3",
+        "L3",
+        "L2",
+        "H1",
+        "L4",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L4",
+        "L2",
+        "WILD",
+        "L1",
+        "L3",
+        "H3",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "H4",
+        "L4",
+        "L3",
+        "L1",
+        "L4",
+        "H3",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "H2",
+        "L4",
+        "L1",
+        "H3",
+        "L1",
+        "H4",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "L4",
+        "L1",
+        "H4",
+        "H4",
+        "H2",
+        "L3",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L2",
+      "H2",
+      "H3",
+      "L3",
+      "H2",
+      "L4",
+      "L4",
+    ],
+    [
+      "L1",
+      "H3",
+      "L4",
+      "H1",
+      "L4",
+      "H1",
+      "H3",
+    ],
+    [
+      "H4",
+      "H3",
+      "L3",
+      "L2",
+      "H1",
+      "L4",
+      "L1",
+    ],
+    [
+      "L4",
+      "L2",
+      "WILD",
+      "L1",
+      "L3",
+      "H3",
+      "L3",
+    ],
+    [
+      "H4",
+      "L4",
+      "L3",
+      "L1",
+      "L4",
+      "H3",
+      "H1",
+    ],
+    [
+      "H2",
+      "L4",
+      "L1",
+      "H3",
+      "L1",
+      "H4",
+      "L2",
+    ],
+    [
+      "L4",
+      "L1",
+      "H4",
+      "H4",
+      "H2",
+      "L3",
+      "L1",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 10 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L2",
+        "L3",
+        "H1",
+        "H2",
+        "L2",
+        "L4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "H3",
+        "L1",
+        "L2",
+        "L1",
+        "H4",
+        "L1",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L1",
+        "L1",
+        "L2",
+        "L2",
+        "H1",
+        "L2",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L2",
+        "L1",
+        "L4",
+        "L4",
+        "H1",
+        "H2",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L2",
+        "L2",
+        "L2",
+        "H3",
+        "WILD",
+        "L1",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "H4",
+        "L1",
+        "L4",
+        "L4",
+        "L3",
+        "L3",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "L4",
+        "H2",
+        "L2",
+        "H3",
+        "L2",
+        "H2",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L2",
+      "L3",
+      "H1",
+      "H2",
+      "L2",
+      "L4",
+      "L4",
+    ],
+    [
+      "H3",
+      "L1",
+      "L2",
+      "L1",
+      "H4",
+      "L1",
+      "L2",
+    ],
+    [
+      "L1",
+      "L1",
+      "L2",
+      "L2",
+      "H1",
+      "L2",
+      "H4",
+    ],
+    [
+      "L2",
+      "L1",
+      "L4",
+      "L4",
+      "H1",
+      "H2",
+      "H4",
+    ],
+    [
+      "L2",
+      "L2",
+      "L2",
+      "H3",
+      "WILD",
+      "L1",
+      "H3",
+    ],
+    [
+      "H4",
+      "L1",
+      "L4",
+      "L4",
+      "L3",
+      "L3",
+      "L3",
+    ],
+    [
+      "L4",
+      "H2",
+      "L2",
+      "H3",
+      "L2",
+      "H2",
+      "H4",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 11 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L1",
+        "H1",
+        "L3",
+        "L3",
+        "L2",
+        "L1",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L1",
+        "L2",
+        "L3",
+        "L3",
+        "L3",
+        "H2",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L4",
+        "H4",
+        "H1",
+        "H3",
+        "L1",
+        "L4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L1",
+        "H2",
+        "L1",
+        "L1",
+        "L3",
+        "WILD",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L2",
+        "L4",
+        "H2",
+        "L3",
+        "L4",
+        "L2",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L2",
+        "H2",
+        "L1",
+        "L2",
+        "L1",
+        "H3",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "L1",
+        "L4",
+        "L2",
+        "L2",
+        "L4",
+        "L4",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 1.14,
+        "count": 5,
+        "kind": "cluster",
+        "payX": 1.14,
+        "positions": [
+          [
+            0,
+            2,
+          ],
+          [
+            0,
+            3,
+          ],
+          [
+            1,
+            2,
+          ],
+          [
+            1,
+            3,
+          ],
+          [
+            1,
+            4,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "L3",
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          2,
+        ],
+        [
+          0,
+          3,
+        ],
+        [
+          1,
+          2,
+        ],
+        [
+          1,
+          3,
+        ],
+        [
+          1,
+          4,
+        ],
+      ],
+      "step": 1,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 2,
+          "reel": 0,
+          "symbols": [
+            "L4",
+            "L4",
+            "L1",
+            "H1",
+            "L2",
+            "L1",
+            "H1",
+          ],
+        },
+        {
+          "added": 3,
+          "reel": 1,
+          "symbols": [
+            "H3",
+            "L3",
+            "L2",
+            "L1",
+            "L2",
+            "H2",
+            "H3",
+          ],
+        },
+      ],
+      "step": 1,
+      "t": "cascadeDrop",
+    },
+    {
+      "scope": "cascade",
+      "step": 1,
+      "t": "multiplierChange",
+      "value": 2,
+    },
+    {
+      "amount": 1.14,
+      "t": "totalWin",
+      "x": 1.14,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L4",
+      "L4",
+      "L1",
+      "H1",
+      "L2",
+      "L1",
+      "H1",
+    ],
+    [
+      "H3",
+      "L3",
+      "L2",
+      "L1",
+      "L2",
+      "H2",
+      "H3",
+    ],
+    [
+      "L4",
+      "H4",
+      "H1",
+      "H3",
+      "L1",
+      "L4",
+      "L4",
+    ],
+    [
+      "L1",
+      "H2",
+      "L1",
+      "L1",
+      "L3",
+      "WILD",
+      "H2",
+    ],
+    [
+      "L2",
+      "L4",
+      "H2",
+      "L3",
+      "L4",
+      "L2",
+      "L3",
+    ],
+    [
+      "L2",
+      "H2",
+      "L1",
+      "L2",
+      "L1",
+      "H3",
+      "H2",
+    ],
+    [
+      "L1",
+      "L4",
+      "L2",
+      "L2",
+      "L4",
+      "L4",
+      "L1",
+    ],
+  ],
+  "totalWin": 1.14,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 12 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L3",
+        "L4",
+        "L2",
+        "H3",
+        "H3",
+        "WILD",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L4",
+        "L1",
+        "H4",
+        "L3",
+        "WILD",
+        "L2",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L1",
+        "L1",
+        "L2",
+        "L2",
+        "L2",
+        "L3",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L4",
+        "L4",
+        "L3",
+        "L1",
+        "L4",
+        "L4",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L2",
+        "L3",
+        "L2",
+        "H4",
+        "L3",
+        "L2",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L4",
+        "L3",
+        "L4",
+        "L3",
+        "H3",
+        "L3",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "H3",
+        "L1",
+        "H2",
+        "L2",
+        "H2",
+        "H3",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 1.9,
+        "count": 7,
+        "kind": "cluster",
+        "payX": 1.9,
+        "positions": [
+          [
+            0,
+            5,
+          ],
+          [
+            0,
+            6,
+          ],
+          [
+            1,
+            4,
+          ],
+          [
+            1,
+            5,
+          ],
+          [
+            2,
+            2,
+          ],
+          [
+            2,
+            3,
+          ],
+          [
+            2,
+            4,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "L2",
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          5,
+        ],
+        [
+          0,
+          6,
+        ],
+        [
+          1,
+          4,
+        ],
+        [
+          1,
+          5,
+        ],
+        [
+          2,
+          2,
+        ],
+        [
+          2,
+          3,
+        ],
+        [
+          2,
+          4,
+        ],
+      ],
+      "step": 1,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 2,
+          "reel": 0,
+          "symbols": [
+            "L3",
+            "H1",
+            "L3",
+            "L4",
+            "L2",
+            "H3",
+            "H3",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 1,
+          "symbols": [
+            "L3",
+            "L2",
+            "L4",
+            "L1",
+            "H4",
+            "L3",
+            "L4",
+          ],
+        },
+        {
+          "added": 3,
+          "reel": 2,
+          "symbols": [
+            "H3",
+            "L1",
+            "H2",
+            "L1",
+            "L1",
+            "L3",
+            "L3",
+          ],
+        },
+      ],
+      "step": 1,
+      "t": "cascadeDrop",
+    },
+    {
+      "scope": "cascade",
+      "step": 1,
+      "t": "multiplierChange",
+      "value": 2,
+    },
+    {
+      "amount": 1.9,
+      "t": "totalWin",
+      "x": 1.9,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L3",
+      "H1",
+      "L3",
+      "L4",
+      "L2",
+      "H3",
+      "H3",
+    ],
+    [
+      "L3",
+      "L2",
+      "L4",
+      "L1",
+      "H4",
+      "L3",
+      "L4",
+    ],
+    [
+      "H3",
+      "L1",
+      "H2",
+      "L1",
+      "L1",
+      "L3",
+      "L3",
+    ],
+    [
+      "L4",
+      "L4",
+      "L3",
+      "L1",
+      "L4",
+      "L4",
+      "H4",
+    ],
+    [
+      "L2",
+      "L3",
+      "L2",
+      "H4",
+      "L3",
+      "L2",
+      "L3",
+    ],
+    [
+      "L4",
+      "L3",
+      "L4",
+      "L3",
+      "H3",
+      "L3",
+      "L3",
+    ],
+    [
+      "H3",
+      "L1",
+      "H2",
+      "L2",
+      "H2",
+      "H3",
+      "H3",
+    ],
+  ],
+  "totalWin": 1.9,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 13 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "WILD",
+        "L3",
+        "H2",
+        "L3",
+        "L3",
+        "L2",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "WILD",
+        "L2",
+        "H4",
+        "L2",
+        "L1",
+        "L2",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L1",
+        "L1",
+        "L4",
+        "L4",
+        "L3",
+        "H4",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L2",
+        "L3",
+        "L3",
+        "L1",
+        "H3",
+        "L3",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "H2",
+        "L3",
+        "L1",
+        "WILD",
+        "L3",
+        "L1",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L3",
+        "L3",
+        "L2",
+        "H1",
+        "H4",
+        "H3",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "L1",
+        "H4",
+        "L4",
+        "H3",
+        "L1",
+        "L4",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 1.14,
+        "count": 5,
+        "kind": "cluster",
+        "payX": 1.14,
+        "positions": [
+          [
+            3,
+            1,
+          ],
+          [
+            3,
+            2,
+          ],
+          [
+            4,
+            1,
+          ],
+          [
+            5,
+            0,
+          ],
+          [
+            5,
+            1,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "L3",
+      },
+    },
+    {
+      "cells": [
+        [
+          3,
+          1,
+        ],
+        [
+          3,
+          2,
+        ],
+        [
+          4,
+          1,
+        ],
+        [
+          5,
+          0,
+        ],
+        [
+          5,
+          1,
+        ],
+      ],
+      "step": 1,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 2,
+          "reel": 3,
+          "symbols": [
+            "H3",
+            "H1",
+            "L2",
+            "L1",
+            "H3",
+            "L3",
+            "L3",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 4,
+          "symbols": [
+            "L1",
+            "H2",
+            "L1",
+            "WILD",
+            "L3",
+            "L1",
+            "H2",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 5,
+          "symbols": [
+            "H3",
+            "L2",
+            "L2",
+            "H1",
+            "H4",
+            "H3",
+            "H3",
+          ],
+        },
+      ],
+      "step": 1,
+      "t": "cascadeDrop",
+    },
+    {
+      "scope": "cascade",
+      "step": 1,
+      "t": "multiplierChange",
+      "value": 2,
+    },
+    {
+      "amount": 1.14,
+      "t": "totalWin",
+      "x": 1.14,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "WILD",
+      "L3",
+      "H2",
+      "L3",
+      "L3",
+      "L2",
+      "L2",
+    ],
+    [
+      "WILD",
+      "L2",
+      "H4",
+      "L2",
+      "L1",
+      "L2",
+      "H3",
+    ],
+    [
+      "L1",
+      "L1",
+      "L4",
+      "L4",
+      "L3",
+      "H4",
+      "H1",
+    ],
+    [
+      "H3",
+      "H1",
+      "L2",
+      "L1",
+      "H3",
+      "L3",
+      "L3",
+    ],
+    [
+      "L1",
+      "H2",
+      "L1",
+      "WILD",
+      "L3",
+      "L1",
+      "H2",
+    ],
+    [
+      "H3",
+      "L2",
+      "L2",
+      "H1",
+      "H4",
+      "H3",
+      "H3",
+    ],
+    [
+      "L1",
+      "H4",
+      "L4",
+      "H3",
+      "L1",
+      "L4",
+      "H1",
+    ],
+  ],
+  "totalWin": 1.14,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 14 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L1",
+        "L2",
+        "H3",
+        "H2",
+        "L2",
+        "H3",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "H4",
+        "L1",
+        "L4",
+        "L4",
+        "L4",
+        "L2",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L2",
+        "L2",
+        "L2",
+        "L2",
+        "L2",
+        "H2",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H1",
+        "H4",
+        "H1",
+        "L3",
+        "L3",
+        "H4",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L1",
+        "L3",
+        "H3",
+        "H4",
+        "H3",
+        "H2",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L4",
+        "H2",
+        "L4",
+        "H1",
+        "L1",
+        "L3",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "L3",
+        "H2",
+        "H4",
+        "H4",
+        "L1",
+        "L2",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.76,
+        "count": 5,
+        "kind": "cluster",
+        "payX": 0.76,
+        "positions": [
+          [
+            2,
+            0,
+          ],
+          [
+            2,
+            1,
+          ],
+          [
+            2,
+            2,
+          ],
+          [
+            2,
+            3,
+          ],
+          [
+            2,
+            4,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "L2",
+      },
+    },
+    {
+      "cells": [
+        [
+          2,
+          0,
+        ],
+        [
+          2,
+          1,
+        ],
+        [
+          2,
+          2,
+        ],
+        [
+          2,
+          3,
+        ],
+        [
+          2,
+          4,
+        ],
+      ],
+      "step": 1,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 5,
+          "reel": 2,
+          "symbols": [
+            "H3",
+            "L2",
+            "H1",
+            "L1",
+            "L4",
+            "H2",
+            "L3",
+          ],
+        },
+      ],
+      "step": 1,
+      "t": "cascadeDrop",
+    },
+    {
+      "scope": "cascade",
+      "step": 1,
+      "t": "multiplierChange",
+      "value": 2,
+    },
+    {
+      "amount": 0.76,
+      "t": "totalWin",
+      "x": 0.76,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L1",
+      "L2",
+      "H3",
+      "H2",
+      "L2",
+      "H3",
+      "L2",
+    ],
+    [
+      "H4",
+      "L1",
+      "L4",
+      "L4",
+      "L4",
+      "L2",
+      "H2",
+    ],
+    [
+      "H3",
+      "L2",
+      "H1",
+      "L1",
+      "L4",
+      "H2",
+      "L3",
+    ],
+    [
+      "H1",
+      "H4",
+      "H1",
+      "L3",
+      "L3",
+      "H4",
+      "L2",
+    ],
+    [
+      "L1",
+      "L3",
+      "H3",
+      "H4",
+      "H3",
+      "H2",
+      "H3",
+    ],
+    [
+      "L4",
+      "H2",
+      "L4",
+      "H1",
+      "L1",
+      "L3",
+      "L1",
+    ],
+    [
+      "L3",
+      "H2",
+      "H4",
+      "H4",
+      "L1",
+      "L2",
+      "H2",
+    ],
+  ],
+  "totalWin": 0.76,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 15 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L1",
+        "L4",
+        "H2",
+        "SCAT",
+        "L2",
+        "H3",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L1",
+        "H3",
+        "L2",
+        "L2",
+        "L4",
+        "L1",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L3",
+        "L1",
+        "H2",
+        "L1",
+        "L3",
+        "H4",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L4",
+        "H1",
+        "L1",
+        "L3",
+        "H4",
+        "L1",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L1",
+        "H2",
+        "L3",
+        "L4",
+        "L1",
+        "H1",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "H4",
+        "L2",
+        "L3",
+        "L1",
+        "L1",
+        "H4",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "L4",
+        "L4",
+        "L1",
+        "L2",
+        "H2",
+        "H4",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L1",
+      "L4",
+      "H2",
+      "SCAT",
+      "L2",
+      "H3",
+      "H3",
+    ],
+    [
+      "L1",
+      "H3",
+      "L2",
+      "L2",
+      "L4",
+      "L1",
+      "L2",
+    ],
+    [
+      "L3",
+      "L1",
+      "H2",
+      "L1",
+      "L3",
+      "H4",
+      "H3",
+    ],
+    [
+      "L4",
+      "H1",
+      "L1",
+      "L3",
+      "H4",
+      "L1",
+      "L4",
+    ],
+    [
+      "L1",
+      "H2",
+      "L3",
+      "L4",
+      "L1",
+      "H1",
+      "L2",
+    ],
+    [
+      "H4",
+      "L2",
+      "L3",
+      "L1",
+      "L1",
+      "H4",
+      "L1",
+    ],
+    [
+      "L4",
+      "L4",
+      "L1",
+      "L2",
+      "H2",
+      "H4",
+      "L1",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 16 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "H4",
+        "L4",
+        "L1",
+        "L2",
+        "L1",
+        "L1",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L2",
+        "L2",
+        "H4",
+        "L1",
+        "L4",
+        "L3",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "H4",
+        "L3",
+        "L4",
+        "L2",
+        "L4",
+        "L1",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H3",
+        "L3",
+        "L1",
+        "L4",
+        "L4",
+        "L4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "H4",
+        "L2",
+        "L4",
+        "H2",
+        "L3",
+        "H2",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L3",
+        "L2",
+        "L1",
+        "L1",
+        "L1",
+        "H2",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "L2",
+        "H3",
+        "H1",
+        "H3",
+        "H4",
+        "H2",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 1.14,
+        "count": 6,
+        "kind": "cluster",
+        "payX": 1.14,
+        "positions": [
+          [
+            1,
+            4,
+          ],
+          [
+            2,
+            4,
+          ],
+          [
+            3,
+            3,
+          ],
+          [
+            3,
+            4,
+          ],
+          [
+            3,
+            5,
+          ],
+          [
+            3,
+            6,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "L4",
+      },
+    },
+    {
+      "cells": [
+        [
+          1,
+          4,
+        ],
+        [
+          2,
+          4,
+        ],
+        [
+          3,
+          3,
+        ],
+        [
+          3,
+          4,
+        ],
+        [
+          3,
+          5,
+        ],
+        [
+          3,
+          6,
+        ],
+      ],
+      "step": 1,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 1,
+          "reel": 1,
+          "symbols": [
+            "L2",
+            "L2",
+            "L2",
+            "H4",
+            "L1",
+            "L3",
+            "L2",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 2,
+          "symbols": [
+            "H3",
+            "H4",
+            "L3",
+            "L4",
+            "L2",
+            "L1",
+            "L3",
+          ],
+        },
+        {
+          "added": 4,
+          "reel": 3,
+          "symbols": [
+            "L2",
+            "L2",
+            "L2",
+            "H2",
+            "H3",
+            "L3",
+            "L1",
+          ],
+        },
+      ],
+      "step": 1,
+      "t": "cascadeDrop",
+    },
+    {
+      "scope": "cascade",
+      "step": 1,
+      "t": "multiplierChange",
+      "value": 2,
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 1.52,
+        "count": 5,
+        "kind": "cluster",
+        "multiplier": 2,
+        "payX": 0.76,
+        "positions": [
+          [
+            3,
+            0,
+          ],
+          [
+            3,
+            1,
+          ],
+          [
+            3,
+            2,
+          ],
+          [
+            4,
+            1,
+          ],
+          [
+            5,
+            1,
+          ],
+        ],
+        "step": 1,
+        "symbolId": "L2",
+      },
+    },
+    {
+      "cells": [
+        [
+          3,
+          0,
+        ],
+        [
+          3,
+          1,
+        ],
+        [
+          3,
+          2,
+        ],
+        [
+          4,
+          1,
+        ],
+        [
+          5,
+          1,
+        ],
+      ],
+      "step": 2,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 3,
+          "reel": 3,
+          "symbols": [
+            "L2",
+            "L3",
+            "L4",
+            "H2",
+            "H3",
+            "L3",
+            "L1",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 4,
+          "symbols": [
+            "H3",
+            "H4",
+            "L4",
+            "H2",
+            "L3",
+            "H2",
+            "L2",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 5,
+          "symbols": [
+            "H2",
+            "L3",
+            "L1",
+            "L1",
+            "L1",
+            "H2",
+            "H2",
+          ],
+        },
+      ],
+      "step": 2,
+      "t": "cascadeDrop",
+    },
+    {
+      "scope": "cascade",
+      "step": 2,
+      "t": "multiplierChange",
+      "value": 3,
+    },
+    {
+      "amount": 2.66,
+      "t": "totalWin",
+      "x": 2.66,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "H4",
+      "L4",
+      "L1",
+      "L2",
+      "L1",
+      "L1",
+      "L4",
+    ],
+    [
+      "L2",
+      "L2",
+      "L2",
+      "H4",
+      "L1",
+      "L3",
+      "L2",
+    ],
+    [
+      "H3",
+      "H4",
+      "L3",
+      "L4",
+      "L2",
+      "L1",
+      "L3",
+    ],
+    [
+      "L2",
+      "L3",
+      "L4",
+      "H2",
+      "H3",
+      "L3",
+      "L1",
+    ],
+    [
+      "H3",
+      "H4",
+      "L4",
+      "H2",
+      "L3",
+      "H2",
+      "L2",
+    ],
+    [
+      "H2",
+      "L3",
+      "L1",
+      "L1",
+      "L1",
+      "H2",
+      "H2",
+    ],
+    [
+      "L2",
+      "H3",
+      "H1",
+      "H3",
+      "H4",
+      "H2",
+      "L4",
+    ],
+  ],
+  "totalWin": 2.66,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 17 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "H1",
+        "L2",
+        "L1",
+        "L2",
+        "H2",
+        "H4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L2",
+        "L4",
+        "L3",
+        "H1",
+        "L3",
+        "L4",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L1",
+        "H1",
+        "L3",
+        "L4",
+        "H4",
+        "L1",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H2",
+        "H4",
+        "H3",
+        "L1",
+        "H1",
+        "H2",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L2",
+        "H3",
+        "L1",
+        "L1",
+        "H3",
+        "H4",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L4",
+        "L1",
+        "H2",
+        "WILD",
+        "L4",
+        "L2",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "L1",
+        "H2",
+        "L3",
+        "L2",
+        "L3",
+        "L2",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "H1",
+      "L2",
+      "L1",
+      "L2",
+      "H2",
+      "H4",
+      "L4",
+    ],
+    [
+      "L2",
+      "L4",
+      "L3",
+      "H1",
+      "L3",
+      "L4",
+      "L3",
+    ],
+    [
+      "L1",
+      "H1",
+      "L3",
+      "L4",
+      "H4",
+      "L1",
+      "L2",
+    ],
+    [
+      "H2",
+      "H4",
+      "H3",
+      "L1",
+      "H1",
+      "H2",
+      "H3",
+    ],
+    [
+      "L2",
+      "H3",
+      "L1",
+      "L1",
+      "H3",
+      "H4",
+      "L1",
+    ],
+    [
+      "L4",
+      "L1",
+      "H2",
+      "WILD",
+      "L4",
+      "L2",
+      "L1",
+    ],
+    [
+      "L1",
+      "H2",
+      "L3",
+      "L2",
+      "L3",
+      "L2",
+      "L1",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 18 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L3",
+        "H4",
+        "H1",
+        "H3",
+        "L4",
+        "H3",
+        "SCAT",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "H3",
+        "H3",
+        "L4",
+        "H2",
+        "H2",
+        "H3",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L3",
+        "H2",
+        "L3",
+        "L1",
+        "L2",
+        "L2",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H2",
+        "L1",
+        "L2",
+        "H2",
+        "H2",
+        "L2",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L2",
+        "H1",
+        "L2",
+        "WILD",
+        "L3",
+        "L2",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "H2",
+        "L2",
+        "L1",
+        "L1",
+        "L4",
+        "L4",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "H4",
+        "H1",
+        "H3",
+        "L4",
+        "H3",
+        "H2",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.76,
+        "count": 5,
+        "kind": "cluster",
+        "payX": 0.76,
+        "positions": [
+          [
+            2,
+            4,
+          ],
+          [
+            2,
+            5,
+          ],
+          [
+            2,
+            6,
+          ],
+          [
+            3,
+            5,
+          ],
+          [
+            4,
+            5,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "L2",
+      },
+    },
+    {
+      "cells": [
+        [
+          2,
+          4,
+        ],
+        [
+          2,
+          5,
+        ],
+        [
+          2,
+          6,
+        ],
+        [
+          3,
+          5,
+        ],
+        [
+          4,
+          5,
+        ],
+      ],
+      "step": 1,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 3,
+          "reel": 2,
+          "symbols": [
+            "H1",
+            "L1",
+            "H4",
+            "L3",
+            "H2",
+            "L3",
+            "L1",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 3,
+          "symbols": [
+            "L2",
+            "H2",
+            "L1",
+            "L2",
+            "H2",
+            "H2",
+            "H3",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 4,
+          "symbols": [
+            "L3",
+            "L2",
+            "H1",
+            "L2",
+            "WILD",
+            "L3",
+            "H1",
+          ],
+        },
+      ],
+      "step": 1,
+      "t": "cascadeDrop",
+    },
+    {
+      "scope": "cascade",
+      "step": 1,
+      "t": "multiplierChange",
+      "value": 2,
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 7.62,
+        "count": 6,
+        "kind": "cluster",
+        "multiplier": 2,
+        "payX": 3.81,
+        "positions": [
+          [
+            1,
+            3,
+          ],
+          [
+            1,
+            4,
+          ],
+          [
+            2,
+            4,
+          ],
+          [
+            3,
+            4,
+          ],
+          [
+            3,
+            5,
+          ],
+          [
+            4,
+            4,
+          ],
+        ],
+        "step": 1,
+        "symbolId": "H2",
+      },
+    },
+    {
+      "cells": [
+        [
+          1,
+          3,
+        ],
+        [
+          1,
+          4,
+        ],
+        [
+          2,
+          4,
+        ],
+        [
+          3,
+          4,
+        ],
+        [
+          3,
+          5,
+        ],
+        [
+          4,
+          4,
+        ],
+      ],
+      "step": 2,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 2,
+          "reel": 1,
+          "symbols": [
+            "L3",
+            "H4",
+            "H3",
+            "H3",
+            "L4",
+            "H3",
+            "L4",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 2,
+          "symbols": [
+            "H4",
+            "H1",
+            "L1",
+            "H4",
+            "L3",
+            "L3",
+            "L1",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 3,
+          "symbols": [
+            "L1",
+            "L3",
+            "L2",
+            "H2",
+            "L1",
+            "L2",
+            "H3",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 4,
+          "symbols": [
+            "H1",
+            "L3",
+            "L2",
+            "H1",
+            "L2",
+            "L3",
+            "H1",
+          ],
+        },
+      ],
+      "step": 2,
+      "t": "cascadeDrop",
+    },
+    {
+      "scope": "cascade",
+      "step": 2,
+      "t": "multiplierChange",
+      "value": 3,
+    },
+    {
+      "amount": 8.38,
+      "t": "totalWin",
+      "x": 8.38,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L3",
+      "H4",
+      "H1",
+      "H3",
+      "L4",
+      "H3",
+      "SCAT",
+    ],
+    [
+      "L3",
+      "H4",
+      "H3",
+      "H3",
+      "L4",
+      "H3",
+      "L4",
+    ],
+    [
+      "H4",
+      "H1",
+      "L1",
+      "H4",
+      "L3",
+      "L3",
+      "L1",
+    ],
+    [
+      "L1",
+      "L3",
+      "L2",
+      "H2",
+      "L1",
+      "L2",
+      "H3",
+    ],
+    [
+      "H1",
+      "L3",
+      "L2",
+      "H1",
+      "L2",
+      "L3",
+      "H1",
+    ],
+    [
+      "H2",
+      "L2",
+      "L1",
+      "L1",
+      "L4",
+      "L4",
+      "H3",
+    ],
+    [
+      "H4",
+      "H1",
+      "H3",
+      "L4",
+      "H3",
+      "H2",
+      "H4",
+    ],
+  ],
+  "totalWin": 8.38,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 19 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L1",
+        "H2",
+        "H2",
+        "H3",
+        "L4",
+        "L3",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L3",
+        "H1",
+        "L3",
+        "H3",
+        "L1",
+        "L2",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "H4",
+        "H2",
+        "H2",
+        "H4",
+        "H1",
+        "L2",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L2",
+        "L4",
+        "L1",
+        "L2",
+        "L1",
+        "L4",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "H1",
+        "L4",
+        "L2",
+        "H4",
+        "L3",
+        "L4",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "H1",
+        "L3",
+        "H4",
+        "L2",
+        "L3",
+        "L4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "L3",
+        "L1",
+        "L4",
+        "H2",
+        "L3",
+        "L3",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L1",
+      "H2",
+      "H2",
+      "H3",
+      "L4",
+      "L3",
+      "H4",
+    ],
+    [
+      "L3",
+      "H1",
+      "L3",
+      "H3",
+      "L1",
+      "L2",
+      "H3",
+    ],
+    [
+      "H4",
+      "H2",
+      "H2",
+      "H4",
+      "H1",
+      "L2",
+      "H4",
+    ],
+    [
+      "L2",
+      "L4",
+      "L1",
+      "L2",
+      "L1",
+      "L4",
+      "H4",
+    ],
+    [
+      "H1",
+      "L4",
+      "L2",
+      "H4",
+      "L3",
+      "L4",
+      "H1",
+    ],
+    [
+      "H1",
+      "L3",
+      "H4",
+      "L2",
+      "L3",
+      "L4",
+      "L4",
+    ],
+    [
+      "L3",
+      "L1",
+      "L4",
+      "H2",
+      "L3",
+      "L3",
+      "H2",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: cluster-7x7 > seed 20 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L3",
+        "L3",
+        "L3",
+        "H4",
+        "H3",
+        "L3",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "H1",
+        "H4",
+        "L4",
+        "L3",
+        "L3",
+        "L3",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "H1",
+        "L4",
+        "L1",
+        "L1",
+        "L4",
+        "L3",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L4",
+        "L2",
+        "L1",
+        "H4",
+        "L2",
+        "H3",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L2",
+        "H4",
+        "H2",
+        "L3",
+        "H3",
+        "L1",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L1",
+        "L1",
+        "L4",
+        "L3",
+        "L1",
+        "H3",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 6,
+      "symbols": [
+        "L1",
+        "L3",
+        "L1",
+        "L2",
+        "L1",
+        "WILD",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 2.28,
+        "count": 7,
+        "kind": "cluster",
+        "payX": 2.28,
+        "positions": [
+          [
+            0,
+            5,
+          ],
+          [
+            0,
+            6,
+          ],
+          [
+            1,
+            3,
+          ],
+          [
+            1,
+            4,
+          ],
+          [
+            1,
+            5,
+          ],
+          [
+            1,
+            6,
+          ],
+          [
+            2,
+            5,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "L3",
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          5,
+        ],
+        [
+          0,
+          6,
+        ],
+        [
+          1,
+          3,
+        ],
+        [
+          1,
+          4,
+        ],
+        [
+          1,
+          5,
+        ],
+        [
+          1,
+          6,
+        ],
+        [
+          2,
+          5,
+        ],
+      ],
+      "step": 1,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 2,
+          "reel": 0,
+          "symbols": [
+            "H2",
+            "H4",
+            "L3",
+            "L3",
+            "L3",
+            "H4",
+            "H3",
+          ],
+        },
+        {
+          "added": 4,
+          "reel": 1,
+          "symbols": [
+            "H3",
+            "H2",
+            "L1",
+            "L4",
+            "H1",
+            "H4",
+            "L4",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 2,
+          "symbols": [
+            "H4",
+            "H1",
+            "L4",
+            "L1",
+            "L1",
+            "L4",
+            "L4",
+          ],
+        },
+      ],
+      "step": 1,
+      "t": "cascadeDrop",
+    },
+    {
+      "scope": "cascade",
+      "step": 1,
+      "t": "multiplierChange",
+      "value": 2,
+    },
+    {
+      "amount": 2.28,
+      "t": "totalWin",
+      "x": 2.28,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "H2",
+      "H4",
+      "L3",
+      "L3",
+      "L3",
+      "H4",
+      "H3",
+    ],
+    [
+      "H3",
+      "H2",
+      "L1",
+      "L4",
+      "H1",
+      "H4",
+      "L4",
+    ],
+    [
+      "H4",
+      "H1",
+      "L4",
+      "L1",
+      "L1",
+      "L4",
+      "L4",
+    ],
+    [
+      "L4",
+      "L2",
+      "L1",
+      "H4",
+      "L2",
+      "H3",
+      "L3",
+    ],
+    [
+      "L2",
+      "H4",
+      "H2",
+      "L3",
+      "H3",
+      "L1",
+      "H3",
+    ],
+    [
+      "L1",
+      "L1",
+      "L4",
+      "L3",
+      "L1",
+      "H3",
+      "H2",
+    ],
+    [
+      "L1",
+      "L3",
+      "L1",
+      "L2",
+      "L1",
+      "WILD",
+      "H1",
+    ],
+  ],
+  "totalWin": 2.28,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 1 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "H4",
+        "H2",
+        "L4",
+        "L4",
+        "SCAT",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L4",
+        "L3",
+        "H3",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L5",
+        "L3",
+        "L2",
+        "H4",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H4",
+        "L1",
+        "L3",
+        "H2",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L3",
+        "L4",
+        "H1",
+        "L5",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L5",
+        "H1",
+        "L2",
+        "H1",
+        "L2",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "H4",
+      "H2",
+      "L4",
+      "L4",
+      "SCAT",
+    ],
+    [
+      "L4",
+      "L3",
+      "H3",
+      "L4",
+    ],
+    [
+      "L5",
+      "L3",
+      "L2",
+      "H4",
+      "L5",
+    ],
+    [
+      "H4",
+      "L1",
+      "L3",
+      "H2",
+      "H1",
+    ],
+    [
+      "L3",
+      "L4",
+      "H1",
+      "L5",
+      "L4",
+    ],
+    [
+      "L5",
+      "H1",
+      "L2",
+      "H1",
+      "L2",
+      "L2",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 2 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "H1",
+        "H4",
+        "L4",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L2",
+        "L5",
+        "H3",
+        "L5",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L1",
+        "L5",
+        "L1",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H2",
+        "L2",
+        "L1",
+        "H4",
+        "L1",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L1",
+        "WILD",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L5",
+        "L3",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.05,
+        "count": 3,
+        "kind": "ways",
+        "payX": 1.08,
+        "positions": [
+          [
+            0,
+            2,
+          ],
+          [
+            1,
+            4,
+          ],
+          [
+            2,
+            3,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "L4",
+        "ways": 1,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          2,
+        ],
+        [
+          1,
+          4,
+        ],
+        [
+          2,
+          3,
+        ],
+      ],
+      "step": 1,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 1,
+          "reel": 0,
+          "symbols": [
+            "L1",
+            "H1",
+            "H4",
+            "L3",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 1,
+          "symbols": [
+            "H3",
+            "L2",
+            "L5",
+            "H3",
+            "L5",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 2,
+          "symbols": [
+            "L5",
+            "L1",
+            "L5",
+            "L1",
+          ],
+        },
+      ],
+      "step": 1,
+      "t": "cascadeDrop",
+    },
+    {
+      "amount": 0.05,
+      "t": "totalWin",
+      "x": 0.05,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L1",
+      "H1",
+      "H4",
+      "L3",
+    ],
+    [
+      "H3",
+      "L2",
+      "L5",
+      "H3",
+      "L5",
+    ],
+    [
+      "L5",
+      "L1",
+      "L5",
+      "L1",
+    ],
+    [
+      "H2",
+      "L2",
+      "L1",
+      "H4",
+      "L1",
+      "L5",
+    ],
+    [
+      "L1",
+      "WILD",
+    ],
+    [
+      "L5",
+      "L3",
+      "L3",
+    ],
+  ],
+  "totalWin": 0.05,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 3 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L5",
+        "L3",
+        "SCAT",
+        "L4",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "H1",
+        "L5",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "H2",
+        "L4",
+        "H2",
+        "L1",
+        "L4",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L4",
+        "H4",
+        "H3",
+        "L5",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L1",
+        "L4",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "H3",
+        "H4",
+        "L5",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L5",
+      "L3",
+      "SCAT",
+      "L4",
+      "L3",
+    ],
+    [
+      "H1",
+      "L5",
+      "L2",
+    ],
+    [
+      "H2",
+      "L4",
+      "H2",
+      "L1",
+      "L4",
+      "H4",
+    ],
+    [
+      "L4",
+      "H4",
+      "H3",
+      "L5",
+      "L2",
+    ],
+    [
+      "L1",
+      "L4",
+      "L1",
+    ],
+    [
+      "H3",
+      "H4",
+      "L5",
+      "L1",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 4 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L1",
+        "H3",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "H3",
+        "L2",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L2",
+        "L4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H4",
+        "H4",
+        "L1",
+        "H2",
+        "L2",
+        "L1",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L2",
+        "H4",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L5",
+        "L3",
+        "L1",
+        "L1",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L1",
+      "H3",
+      "L5",
+    ],
+    [
+      "H3",
+      "L2",
+      "L4",
+    ],
+    [
+      "L2",
+      "L4",
+      "L4",
+    ],
+    [
+      "H4",
+      "H4",
+      "L1",
+      "H2",
+      "L2",
+      "L1",
+      "H3",
+    ],
+    [
+      "L2",
+      "H4",
+      "L3",
+    ],
+    [
+      "L5",
+      "L3",
+      "L1",
+      "L1",
+      "H3",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 5 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "H3",
+        "L5",
+        "L2",
+        "L4",
+        "H4",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "H3",
+        "L1",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L2",
+        "L5",
+        "L5",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L2",
+        "L5",
+        "L3",
+        "L3",
+        "L5",
+        "L3",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "H3",
+        "H1",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L2",
+        "L3",
+        "L4",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "H3",
+      "L5",
+      "L2",
+      "L4",
+      "H4",
+      "H4",
+    ],
+    [
+      "H3",
+      "L1",
+      "L3",
+    ],
+    [
+      "L2",
+      "L5",
+      "L5",
+      "L2",
+    ],
+    [
+      "L2",
+      "L5",
+      "L3",
+      "L3",
+      "L5",
+      "L3",
+      "L2",
+    ],
+    [
+      "H3",
+      "H1",
+      "H3",
+    ],
+    [
+      "L2",
+      "L3",
+      "L4",
+      "L1",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 6 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L2",
+        "L1",
+        "L1",
+        "L5",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L5",
+        "L1",
+        "L5",
+        "H1",
+        "L4",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "H4",
+        "L5",
+        "H4",
+        "L3",
+        "L3",
+        "L5",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L3",
+        "L3",
+        "L3",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L2",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L1",
+        "H3",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.22,
+        "count": 3,
+        "kind": "ways",
+        "payX": 1.08,
+        "positions": [
+          [
+            0,
+            3,
+          ],
+          [
+            1,
+            0,
+          ],
+          [
+            1,
+            2,
+          ],
+          [
+            2,
+            1,
+          ],
+          [
+            2,
+            5,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "L5",
+        "ways": 4,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          3,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          1,
+          2,
+        ],
+        [
+          2,
+          1,
+        ],
+        [
+          2,
+          5,
+        ],
+      ],
+      "step": 1,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 1,
+          "reel": 0,
+          "symbols": [
+            "L2",
+            "L2",
+            "L1",
+            "L1",
+            "L1",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 1,
+          "symbols": [
+            "H4",
+            "L2",
+            "L1",
+            "H1",
+            "L4",
+            "L2",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 2,
+          "symbols": [
+            "L2",
+            "L5",
+            "H4",
+            "H4",
+            "L3",
+            "L3",
+            "H3",
+          ],
+        },
+      ],
+      "step": 1,
+      "t": "cascadeDrop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.14,
+        "count": 3,
+        "kind": "ways",
+        "payX": 0.72,
+        "positions": [
+          [
+            0,
+            0,
+          ],
+          [
+            0,
+            1,
+          ],
+          [
+            1,
+            1,
+          ],
+          [
+            1,
+            5,
+          ],
+          [
+            2,
+            0,
+          ],
+        ],
+        "step": 1,
+        "symbolId": "L2",
+        "ways": 4,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          0,
+        ],
+        [
+          0,
+          1,
+        ],
+        [
+          1,
+          1,
+        ],
+        [
+          1,
+          5,
+        ],
+        [
+          2,
+          0,
+        ],
+      ],
+      "step": 2,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 2,
+          "reel": 0,
+          "symbols": [
+            "H2",
+            "L3",
+            "L1",
+            "L1",
+            "L1",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 1,
+          "symbols": [
+            "L3",
+            "L5",
+            "H4",
+            "L1",
+            "H1",
+            "L4",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 2,
+          "symbols": [
+            "L4",
+            "L5",
+            "H4",
+            "H4",
+            "L3",
+            "L3",
+            "H3",
+          ],
+        },
+      ],
+      "step": 2,
+      "t": "cascadeDrop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 2.7,
+        "count": 6,
+        "kind": "ways",
+        "payX": 8.99,
+        "positions": [
+          [
+            0,
+            1,
+          ],
+          [
+            1,
+            0,
+          ],
+          [
+            2,
+            4,
+          ],
+          [
+            2,
+            5,
+          ],
+          [
+            3,
+            0,
+          ],
+          [
+            3,
+            1,
+          ],
+          [
+            3,
+            2,
+          ],
+          [
+            4,
+            1,
+          ],
+          [
+            5,
+            2,
+          ],
+        ],
+        "step": 2,
+        "symbolId": "L3",
+        "ways": 6,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          1,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          2,
+          4,
+        ],
+        [
+          2,
+          5,
+        ],
+        [
+          3,
+          0,
+        ],
+        [
+          3,
+          1,
+        ],
+        [
+          3,
+          2,
+        ],
+        [
+          4,
+          1,
+        ],
+        [
+          5,
+          2,
+        ],
+      ],
+      "step": 3,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 1,
+          "reel": 0,
+          "symbols": [
+            "L2",
+            "H2",
+            "L1",
+            "L1",
+            "L1",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 1,
+          "symbols": [
+            "L4",
+            "L5",
+            "H4",
+            "L1",
+            "H1",
+            "L4",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 2,
+          "symbols": [
+            "L2",
+            "H4",
+            "L4",
+            "L5",
+            "H4",
+            "H4",
+            "H3",
+          ],
+        },
+        {
+          "added": 3,
+          "reel": 3,
+          "symbols": [
+            "H4",
+            "L4",
+            "L1",
+            "L1",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 4,
+          "symbols": [
+            "H4",
+            "L2",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 5,
+          "symbols": [
+            "H4",
+            "L1",
+            "H3",
+          ],
+        },
+      ],
+      "step": 3,
+      "t": "cascadeDrop",
+    },
+    {
+      "amount": 3.06,
+      "t": "totalWin",
+      "x": 3.06,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L2",
+      "H2",
+      "L1",
+      "L1",
+      "L1",
+    ],
+    [
+      "L4",
+      "L5",
+      "H4",
+      "L1",
+      "H1",
+      "L4",
+    ],
+    [
+      "L2",
+      "H4",
+      "L4",
+      "L5",
+      "H4",
+      "H4",
+      "H3",
+    ],
+    [
+      "H4",
+      "L4",
+      "L1",
+      "L1",
+    ],
+    [
+      "H4",
+      "L2",
+    ],
+    [
+      "H4",
+      "L1",
+      "H3",
+    ],
+  ],
+  "totalWin": 3.06,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 7 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L4",
+        "L3",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L4",
+        "L4",
+        "L3",
+        "H3",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L3",
+        "L3",
+        "L3",
+        "L2",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L4",
+        "L2",
+        "L5",
+        "L1",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L4",
+        "L2",
+        "L1",
+        "L5",
+        "L4",
+        "H4",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L3",
+        "L3",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.72,
+        "count": 5,
+        "kind": "ways",
+        "payX": 3.6,
+        "positions": [
+          [
+            0,
+            2,
+          ],
+          [
+            1,
+            4,
+          ],
+          [
+            2,
+            3,
+          ],
+          [
+            2,
+            4,
+          ],
+          [
+            3,
+            1,
+          ],
+          [
+            4,
+            1,
+          ],
+          [
+            4,
+            6,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "L2",
+        "ways": 4,
+      },
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.11,
+        "count": 3,
+        "kind": "ways",
+        "payX": 0.72,
+        "positions": [
+          [
+            0,
+            1,
+          ],
+          [
+            1,
+            2,
+          ],
+          [
+            2,
+            0,
+          ],
+          [
+            2,
+            1,
+          ],
+          [
+            2,
+            2,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "L3",
+        "ways": 3,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          2,
+        ],
+        [
+          1,
+          4,
+        ],
+        [
+          2,
+          3,
+        ],
+        [
+          2,
+          4,
+        ],
+        [
+          3,
+          1,
+        ],
+        [
+          4,
+          1,
+        ],
+        [
+          4,
+          6,
+        ],
+        [
+          0,
+          1,
+        ],
+        [
+          1,
+          2,
+        ],
+        [
+          2,
+          0,
+        ],
+        [
+          2,
+          1,
+        ],
+        [
+          2,
+          2,
+        ],
+      ],
+      "step": 1,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 2,
+          "reel": 0,
+          "symbols": [
+            "L3",
+            "L3",
+            "L4",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 1,
+          "symbols": [
+            "L3",
+            "L3",
+            "L4",
+            "L4",
+            "H3",
+          ],
+        },
+        {
+          "added": 5,
+          "reel": 2,
+          "symbols": [
+            "L1",
+            "L2",
+            "L4",
+            "L5",
+            "L1",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 3,
+          "symbols": [
+            "H4",
+            "L4",
+            "L5",
+            "L1",
+            "H4",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 4,
+          "symbols": [
+            "H4",
+            "L1",
+            "L4",
+            "L1",
+            "L5",
+            "L4",
+            "H4",
+          ],
+        },
+      ],
+      "step": 1,
+      "t": "cascadeDrop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 1.08,
+        "count": 5,
+        "kind": "ways",
+        "payX": 5.4,
+        "positions": [
+          [
+            0,
+            2,
+          ],
+          [
+            1,
+            2,
+          ],
+          [
+            1,
+            3,
+          ],
+          [
+            2,
+            2,
+          ],
+          [
+            3,
+            1,
+          ],
+          [
+            4,
+            2,
+          ],
+          [
+            4,
+            5,
+          ],
+        ],
+        "step": 1,
+        "symbolId": "L4",
+        "ways": 4,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          2,
+        ],
+        [
+          1,
+          2,
+        ],
+        [
+          1,
+          3,
+        ],
+        [
+          2,
+          2,
+        ],
+        [
+          3,
+          1,
+        ],
+        [
+          4,
+          2,
+        ],
+        [
+          4,
+          5,
+        ],
+      ],
+      "step": 2,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 1,
+          "reel": 0,
+          "symbols": [
+            "L5",
+            "L3",
+            "L3",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 1,
+          "symbols": [
+            "L4",
+            "L5",
+            "L3",
+            "L3",
+            "H3",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 2,
+          "symbols": [
+            "L2",
+            "L1",
+            "L2",
+            "L5",
+            "L1",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 3,
+          "symbols": [
+            "L1",
+            "H4",
+            "L5",
+            "L1",
+            "H4",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 4,
+          "symbols": [
+            "L4",
+            "H4",
+            "H4",
+            "L1",
+            "L1",
+            "L5",
+            "H4",
+          ],
+        },
+      ],
+      "step": 2,
+      "t": "cascadeDrop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.27,
+        "count": 5,
+        "kind": "ways",
+        "payX": 5.4,
+        "positions": [
+          [
+            0,
+            0,
+          ],
+          [
+            1,
+            1,
+          ],
+          [
+            2,
+            3,
+          ],
+          [
+            3,
+            2,
+          ],
+          [
+            4,
+            5,
+          ],
+        ],
+        "step": 2,
+        "symbolId": "L5",
+        "ways": 1,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          0,
+        ],
+        [
+          1,
+          1,
+        ],
+        [
+          2,
+          3,
+        ],
+        [
+          3,
+          2,
+        ],
+        [
+          4,
+          5,
+        ],
+      ],
+      "step": 3,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 1,
+          "reel": 0,
+          "symbols": [
+            "L3",
+            "L3",
+            "L3",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 1,
+          "symbols": [
+            "L5",
+            "L4",
+            "L3",
+            "L3",
+            "H3",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 2,
+          "symbols": [
+            "L5",
+            "L2",
+            "L1",
+            "L2",
+            "L1",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 3,
+          "symbols": [
+            "L3",
+            "L1",
+            "H4",
+            "L1",
+            "H4",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 4,
+          "symbols": [
+            "L2",
+            "L4",
+            "H4",
+            "H4",
+            "L1",
+            "L1",
+            "H4",
+          ],
+        },
+      ],
+      "step": 3,
+      "t": "cascadeDrop",
+    },
+    {
+      "amount": 2.18,
+      "t": "totalWin",
+      "x": 2.18,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L3",
+      "L3",
+      "L3",
+    ],
+    [
+      "L5",
+      "L4",
+      "L3",
+      "L3",
+      "H3",
+    ],
+    [
+      "L5",
+      "L2",
+      "L1",
+      "L2",
+      "L1",
+    ],
+    [
+      "L3",
+      "L1",
+      "H4",
+      "L1",
+      "H4",
+    ],
+    [
+      "L2",
+      "L4",
+      "H4",
+      "H4",
+      "L1",
+      "L1",
+      "H4",
+    ],
+    [
+      "L3",
+      "L3",
+      "L3",
+    ],
+  ],
+  "totalWin": 2.18,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 8 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L2",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "H4",
+        "L3",
+        "L4",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L3",
+        "L1",
+        "SCAT",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L3",
+        "L3",
+        "L3",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L3",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L4",
+        "L1",
+        "L3",
+        "H2",
+        "SCAT",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L2",
+      "H1",
+    ],
+    [
+      "H4",
+      "L3",
+      "L4",
+      "L2",
+    ],
+    [
+      "L3",
+      "L1",
+      "SCAT",
+    ],
+    [
+      "L3",
+      "L3",
+      "L3",
+      "L1",
+    ],
+    [
+      "L3",
+      "L3",
+    ],
+    [
+      "L4",
+      "L1",
+      "L3",
+      "H2",
+      "SCAT",
+      "L2",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 9 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "H2",
+        "H4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L5",
+        "L5",
+        "L1",
+        "H3",
+        "L5",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "H1",
+        "H3",
+        "H4",
+        "H4",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H1",
+        "L5",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L2",
+        "SCAT",
+        "L1",
+        "L4",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "H4",
+        "L5",
+        "L3",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "H2",
+      "H4",
+      "L4",
+    ],
+    [
+      "L5",
+      "L5",
+      "L1",
+      "H3",
+      "L5",
+      "H1",
+    ],
+    [
+      "H1",
+      "H3",
+      "H4",
+      "H4",
+      "L3",
+    ],
+    [
+      "H1",
+      "L5",
+      "L1",
+    ],
+    [
+      "L2",
+      "SCAT",
+      "L1",
+      "L4",
+      "H3",
+    ],
+    [
+      "H4",
+      "L5",
+      "L3",
+      "L1",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 10 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L4",
+        "H2",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L4",
+        "L4",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L2",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L1",
+        "L3",
+        "L1",
+        "L1",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "WILD",
+        "L2",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L1",
+        "L5",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L4",
+      "H2",
+      "H2",
+    ],
+    [
+      "L4",
+      "L4",
+      "H3",
+    ],
+    [
+      "L2",
+      "L1",
+    ],
+    [
+      "L1",
+      "L3",
+      "L1",
+      "L1",
+      "L2",
+    ],
+    [
+      "WILD",
+      "L2",
+      "L5",
+    ],
+    [
+      "L1",
+      "L5",
+      "L5",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 11 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "H1",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L3",
+        "L1",
+        "WILD",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L3",
+        "L3",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H4",
+        "L4",
+        "H4",
+        "WILD",
+        "H3",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L5",
+        "L1",
+        "H1",
+        "L1",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "SCAT",
+        "H3",
+        "L3",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.65,
+        "count": 4,
+        "kind": "ways",
+        "payX": 2.16,
+        "positions": [
+          [
+            0,
+            1,
+          ],
+          [
+            1,
+            0,
+          ],
+          [
+            1,
+            2,
+          ],
+          [
+            2,
+            0,
+          ],
+          [
+            2,
+            1,
+          ],
+          [
+            2,
+            2,
+          ],
+          [
+            3,
+            3,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "L3",
+        "ways": 6,
+      },
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.04,
+        "count": 2,
+        "kind": "ways",
+        "payX": 0.72,
+        "positions": [
+          [
+            0,
+            0,
+          ],
+          [
+            1,
+            2,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "H1",
+        "ways": 1,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          1,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          1,
+          2,
+        ],
+        [
+          2,
+          0,
+        ],
+        [
+          2,
+          1,
+        ],
+        [
+          2,
+          2,
+        ],
+        [
+          3,
+          3,
+        ],
+        [
+          0,
+          0,
+        ],
+      ],
+      "step": 1,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 2,
+          "reel": 0,
+          "symbols": [
+            "H2",
+            "L3",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 1,
+          "symbols": [
+            "L5",
+            "L2",
+            "L1",
+            "L1",
+          ],
+        },
+        {
+          "added": 3,
+          "reel": 2,
+          "symbols": [
+            "L4",
+            "L2",
+            "H2",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 3,
+          "symbols": [
+            "L2",
+            "H4",
+            "L4",
+            "H4",
+            "H3",
+            "L1",
+          ],
+        },
+      ],
+      "step": 1,
+      "t": "cascadeDrop",
+    },
+    {
+      "amount": 0.69,
+      "t": "totalWin",
+      "x": 0.69,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "H2",
+      "L3",
+    ],
+    [
+      "L5",
+      "L2",
+      "L1",
+      "L1",
+    ],
+    [
+      "L4",
+      "L2",
+      "H2",
+    ],
+    [
+      "L2",
+      "H4",
+      "L4",
+      "H4",
+      "H3",
+      "L1",
+    ],
+    [
+      "L5",
+      "L1",
+      "H1",
+      "L1",
+      "L1",
+    ],
+    [
+      "SCAT",
+      "H3",
+      "L3",
+      "L5",
+    ],
+  ],
+  "totalWin": 0.69,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 12 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L5",
+        "L2",
+        "H4",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L2",
+        "L5",
+        "L1",
+        "L5",
+        "L4",
+        "SCAT",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L1",
+        "L1",
+        "L2",
+        "L3",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L4",
+        "L5",
+        "L5",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L5",
+        "L5",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L4",
+        "L2",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.07,
+        "count": 3,
+        "kind": "ways",
+        "payX": 0.72,
+        "positions": [
+          [
+            0,
+            1,
+          ],
+          [
+            1,
+            0,
+          ],
+          [
+            1,
+            6,
+          ],
+          [
+            2,
+            2,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "L2",
+        "ways": 2,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          1,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          1,
+          6,
+        ],
+        [
+          2,
+          2,
+        ],
+      ],
+      "step": 1,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 1,
+          "reel": 0,
+          "symbols": [
+            "L3",
+            "L5",
+            "H4",
+            "H3",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 1,
+          "symbols": [
+            "L2",
+            "L3",
+            "L5",
+            "L1",
+            "L5",
+            "L4",
+            "SCAT",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 2,
+          "symbols": [
+            "L5",
+            "L1",
+            "L1",
+            "L3",
+            "L3",
+          ],
+        },
+      ],
+      "step": 1,
+      "t": "cascadeDrop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.07,
+        "count": 3,
+        "kind": "ways",
+        "payX": 0.72,
+        "positions": [
+          [
+            0,
+            0,
+          ],
+          [
+            1,
+            1,
+          ],
+          [
+            2,
+            3,
+          ],
+          [
+            2,
+            4,
+          ],
+        ],
+        "step": 1,
+        "symbolId": "L3",
+        "ways": 2,
+      },
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 8.63,
+        "count": 6,
+        "kind": "ways",
+        "payX": 14.39,
+        "positions": [
+          [
+            0,
+            1,
+          ],
+          [
+            1,
+            2,
+          ],
+          [
+            1,
+            4,
+          ],
+          [
+            2,
+            0,
+          ],
+          [
+            3,
+            1,
+          ],
+          [
+            3,
+            2,
+          ],
+          [
+            4,
+            0,
+          ],
+          [
+            4,
+            1,
+          ],
+          [
+            4,
+            2,
+          ],
+          [
+            5,
+            2,
+          ],
+        ],
+        "step": 1,
+        "symbolId": "L5",
+        "ways": 12,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          0,
+        ],
+        [
+          1,
+          1,
+        ],
+        [
+          2,
+          3,
+        ],
+        [
+          2,
+          4,
+        ],
+        [
+          0,
+          1,
+        ],
+        [
+          1,
+          2,
+        ],
+        [
+          1,
+          4,
+        ],
+        [
+          2,
+          0,
+        ],
+        [
+          3,
+          1,
+        ],
+        [
+          3,
+          2,
+        ],
+        [
+          4,
+          0,
+        ],
+        [
+          4,
+          1,
+        ],
+        [
+          4,
+          2,
+        ],
+        [
+          5,
+          2,
+        ],
+      ],
+      "step": 2,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 2,
+          "reel": 0,
+          "symbols": [
+            "L3",
+            "L4",
+            "H4",
+            "H3",
+          ],
+        },
+        {
+          "added": 3,
+          "reel": 1,
+          "symbols": [
+            "L3",
+            "H3",
+            "L4",
+            "L2",
+            "L1",
+            "L4",
+            "SCAT",
+          ],
+        },
+        {
+          "added": 3,
+          "reel": 2,
+          "symbols": [
+            "L3",
+            "H4",
+            "L2",
+            "L1",
+            "L1",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 3,
+          "symbols": [
+            "H2",
+            "L2",
+            "L4",
+            "L4",
+          ],
+        },
+        {
+          "added": 3,
+          "reel": 4,
+          "symbols": [
+            "H2",
+            "H4",
+            "H3",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 5,
+          "symbols": [
+            "L4",
+            "L4",
+            "L2",
+          ],
+        },
+      ],
+      "step": 2,
+      "t": "cascadeDrop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.04,
+        "count": 3,
+        "kind": "ways",
+        "payX": 0.72,
+        "positions": [
+          [
+            0,
+            0,
+          ],
+          [
+            1,
+            0,
+          ],
+          [
+            2,
+            0,
+          ],
+        ],
+        "step": 2,
+        "symbolId": "L3",
+        "ways": 1,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          0,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          2,
+          0,
+        ],
+      ],
+      "step": 3,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 1,
+          "reel": 0,
+          "symbols": [
+            "H1",
+            "L4",
+            "H4",
+            "H3",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 1,
+          "symbols": [
+            "L3",
+            "H3",
+            "L4",
+            "L2",
+            "L1",
+            "L4",
+            "SCAT",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 2,
+          "symbols": [
+            "L2",
+            "H4",
+            "L2",
+            "L1",
+            "L1",
+          ],
+        },
+      ],
+      "step": 3,
+      "t": "cascadeDrop",
+    },
+    {
+      "amount": 8.81,
+      "t": "totalWin",
+      "x": 8.81,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "H1",
+      "L4",
+      "H4",
+      "H3",
+    ],
+    [
+      "L3",
+      "H3",
+      "L4",
+      "L2",
+      "L1",
+      "L4",
+      "SCAT",
+    ],
+    [
+      "L2",
+      "H4",
+      "L2",
+      "L1",
+      "L1",
+    ],
+    [
+      "H2",
+      "L2",
+      "L4",
+      "L4",
+    ],
+    [
+      "H2",
+      "H4",
+      "H3",
+    ],
+    [
+      "L4",
+      "L4",
+      "L2",
+    ],
+  ],
+  "totalWin": 8.81,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 13 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L3",
+        "H2",
+        "L3",
+        "L3",
+        "L2",
+        "L2",
+        "SCAT",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L5",
+        "L2",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "H4",
+        "L1",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L5",
+        "L3",
+        "H4",
+        "H1",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L3",
+        "L1",
+        "H3",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "H2",
+        "L3",
+        "L1",
+        "SCAT",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.07,
+        "count": 3,
+        "kind": "ways",
+        "payX": 0.72,
+        "positions": [
+          [
+            0,
+            4,
+          ],
+          [
+            0,
+            5,
+          ],
+          [
+            1,
+            1,
+          ],
+          [
+            2,
+            2,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "L2",
+        "ways": 2,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          4,
+        ],
+        [
+          0,
+          5,
+        ],
+        [
+          1,
+          1,
+        ],
+        [
+          2,
+          2,
+        ],
+      ],
+      "step": 1,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 2,
+          "reel": 0,
+          "symbols": [
+            "L3",
+            "L1",
+            "L3",
+            "H2",
+            "L3",
+            "L3",
+            "SCAT",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 1,
+          "symbols": [
+            "H2",
+            "L5",
+            "L1",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 2,
+          "symbols": [
+            "L3",
+            "H4",
+            "L1",
+          ],
+        },
+      ],
+      "step": 1,
+      "t": "cascadeDrop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.04,
+        "count": 3,
+        "kind": "ways",
+        "payX": 0.72,
+        "positions": [
+          [
+            0,
+            1,
+          ],
+          [
+            1,
+            2,
+          ],
+          [
+            2,
+            2,
+          ],
+        ],
+        "step": 1,
+        "symbolId": "L1",
+        "ways": 1,
+      },
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.04,
+        "count": 2,
+        "kind": "ways",
+        "payX": 0.72,
+        "positions": [
+          [
+            0,
+            3,
+          ],
+          [
+            1,
+            0,
+          ],
+        ],
+        "step": 1,
+        "symbolId": "H2",
+        "ways": 1,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          1,
+        ],
+        [
+          1,
+          2,
+        ],
+        [
+          2,
+          2,
+        ],
+        [
+          0,
+          3,
+        ],
+        [
+          1,
+          0,
+        ],
+      ],
+      "step": 2,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 2,
+          "reel": 0,
+          "symbols": [
+            "L3",
+            "L2",
+            "L3",
+            "L3",
+            "L3",
+            "L3",
+            "SCAT",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 1,
+          "symbols": [
+            "H1",
+            "L5",
+            "L5",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 2,
+          "symbols": [
+            "H4",
+            "L3",
+            "H4",
+          ],
+        },
+      ],
+      "step": 2,
+      "t": "cascadeDrop",
+    },
+    {
+      "amount": 0.15,
+      "t": "totalWin",
+      "x": 0.15,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L3",
+      "L2",
+      "L3",
+      "L3",
+      "L3",
+      "L3",
+      "SCAT",
+    ],
+    [
+      "H1",
+      "L5",
+      "L5",
+    ],
+    [
+      "H4",
+      "L3",
+      "H4",
+    ],
+    [
+      "L5",
+      "L3",
+      "H4",
+      "H1",
+      "L3",
+    ],
+    [
+      "L3",
+      "L1",
+      "H3",
+      "L3",
+    ],
+    [
+      "H2",
+      "L3",
+      "L1",
+      "SCAT",
+    ],
+  ],
+  "totalWin": 0.15,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 14 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L2",
+        "H3",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "H3",
+        "L2",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L5",
+        "L5",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H2",
+        "L2",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L3",
+        "L3",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "H1",
+        "L5",
+        "H1",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L2",
+      "H3",
+      "H3",
+    ],
+    [
+      "H3",
+      "L2",
+      "L5",
+    ],
+    [
+      "L5",
+      "L5",
+      "L5",
+    ],
+    [
+      "H2",
+      "L2",
+      "L2",
+    ],
+    [
+      "L3",
+      "L3",
+      "H2",
+    ],
+    [
+      "H1",
+      "L5",
+      "H1",
+      "L3",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 15 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L5",
+        "H2",
+        "SCAT",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "H3",
+        "H3",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L2",
+        "L2",
+        "L4",
+        "L1",
+        "L2",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H2",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "H4",
+        "H3",
+        "L4",
+        "WILD",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L4",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L5",
+      "H2",
+      "SCAT",
+    ],
+    [
+      "H3",
+      "H3",
+      "L1",
+    ],
+    [
+      "L2",
+      "L2",
+      "L4",
+      "L1",
+      "L2",
+      "L3",
+    ],
+    [
+      "H2",
+      "L1",
+    ],
+    [
+      "H4",
+      "H3",
+      "L4",
+      "WILD",
+    ],
+    [
+      "L4",
+      "L5",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 16 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L5",
+        "L1",
+        "L2",
+        "L1",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L2",
+        "L2",
+        "L5",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L4",
+        "L2",
+        "H4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L2",
+        "L4",
+        "L1",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L3",
+        "L1",
+        "L5",
+        "L4",
+        "L4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L2",
+        "L4",
+        "H3",
+        "L3",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.18,
+        "count": 4,
+        "kind": "ways",
+        "payX": 1.8,
+        "positions": [
+          [
+            0,
+            2,
+          ],
+          [
+            1,
+            0,
+          ],
+          [
+            1,
+            1,
+          ],
+          [
+            2,
+            1,
+          ],
+          [
+            3,
+            0,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "L2",
+        "ways": 2,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          2,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          1,
+          1,
+        ],
+        [
+          2,
+          1,
+        ],
+        [
+          3,
+          0,
+        ],
+      ],
+      "step": 1,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 1,
+          "reel": 0,
+          "symbols": [
+            "L2",
+            "L5",
+            "L1",
+            "L1",
+            "L1",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 1,
+          "symbols": [
+            "L4",
+            "L2",
+            "L5",
+            "L1",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 2,
+          "symbols": [
+            "L1",
+            "L4",
+            "H4",
+            "L4",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 3,
+          "symbols": [
+            "L1",
+            "L4",
+            "L1",
+            "L4",
+          ],
+        },
+      ],
+      "step": 1,
+      "t": "cascadeDrop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 1.08,
+        "count": 5,
+        "kind": "ways",
+        "payX": 3.6,
+        "positions": [
+          [
+            0,
+            2,
+          ],
+          [
+            0,
+            3,
+          ],
+          [
+            0,
+            4,
+          ],
+          [
+            1,
+            3,
+          ],
+          [
+            2,
+            0,
+          ],
+          [
+            3,
+            0,
+          ],
+          [
+            3,
+            2,
+          ],
+          [
+            4,
+            1,
+          ],
+        ],
+        "step": 1,
+        "symbolId": "L1",
+        "ways": 6,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          2,
+        ],
+        [
+          0,
+          3,
+        ],
+        [
+          0,
+          4,
+        ],
+        [
+          1,
+          3,
+        ],
+        [
+          2,
+          0,
+        ],
+        [
+          3,
+          0,
+        ],
+        [
+          3,
+          2,
+        ],
+        [
+          4,
+          1,
+        ],
+      ],
+      "step": 2,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 3,
+          "reel": 0,
+          "symbols": [
+            "L1",
+            "H3",
+            "H2",
+            "L2",
+            "L5",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 1,
+          "symbols": [
+            "L3",
+            "L4",
+            "L2",
+            "L5",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 2,
+          "symbols": [
+            "H3",
+            "L4",
+            "H4",
+            "L4",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 3,
+          "symbols": [
+            "H1",
+            "H3",
+            "L4",
+            "L4",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 4,
+          "symbols": [
+            "H4",
+            "L3",
+            "L5",
+            "L4",
+            "L4",
+            "L4",
+          ],
+        },
+      ],
+      "step": 2,
+      "t": "cascadeDrop",
+    },
+    {
+      "amount": 1.26,
+      "t": "totalWin",
+      "x": 1.26,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L1",
+      "H3",
+      "H2",
+      "L2",
+      "L5",
+    ],
+    [
+      "L3",
+      "L4",
+      "L2",
+      "L5",
+    ],
+    [
+      "H3",
+      "L4",
+      "H4",
+      "L4",
+    ],
+    [
+      "H1",
+      "H3",
+      "L4",
+      "L4",
+    ],
+    [
+      "H4",
+      "L3",
+      "L5",
+      "L4",
+      "L4",
+      "L4",
+    ],
+    [
+      "L2",
+      "L4",
+      "H3",
+      "L3",
+      "H2",
+    ],
+  ],
+  "totalWin": 1.26,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 17 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L2",
+        "L2",
+        "L2",
+        "H3",
+        "L5",
+        "L5",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L3",
+        "H1",
+        "L3",
+        "L4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "WILD",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H4",
+        "L1",
+        "L2",
+        "H2",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L1",
+        "H1",
+        "H2",
+        "H3",
+        "L2",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L2",
+        "H3",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.14,
+        "count": 3,
+        "kind": "ways",
+        "payX": 0.72,
+        "positions": [
+          [
+            0,
+            6,
+          ],
+          [
+            1,
+            0,
+          ],
+          [
+            1,
+            2,
+          ],
+          [
+            2,
+            0,
+          ],
+          [
+            2,
+            1,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "L3",
+        "ways": 4,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          6,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          1,
+          2,
+        ],
+        [
+          2,
+          0,
+        ],
+        [
+          2,
+          1,
+        ],
+      ],
+      "step": 1,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 1,
+          "reel": 0,
+          "symbols": [
+            "L1",
+            "L2",
+            "L2",
+            "L2",
+            "H3",
+            "L5",
+            "L5",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 1,
+          "symbols": [
+            "L4",
+            "L1",
+            "H1",
+            "L4",
+            "L4",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 2,
+          "symbols": [
+            "H2",
+            "SCAT",
+          ],
+        },
+      ],
+      "step": 1,
+      "t": "cascadeDrop",
+    },
+    {
+      "amount": 0.14,
+      "t": "totalWin",
+      "x": 0.14,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L1",
+      "L2",
+      "L2",
+      "L2",
+      "H3",
+      "L5",
+      "L5",
+    ],
+    [
+      "L4",
+      "L1",
+      "H1",
+      "L4",
+      "L4",
+    ],
+    [
+      "H2",
+      "SCAT",
+    ],
+    [
+      "H4",
+      "L1",
+      "L2",
+      "H2",
+      "H4",
+    ],
+    [
+      "L1",
+      "H1",
+      "H2",
+      "H3",
+      "L2",
+      "H3",
+    ],
+    [
+      "L2",
+      "H3",
+      "L5",
+    ],
+  ],
+  "totalWin": 0.14,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 18 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L5",
+        "H1",
+        "H3",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "SCAT",
+        "H3",
+        "H3",
+        "L4",
+        "H2",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L4",
+        "L3",
+        "H2",
+        "L3",
+        "L1",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L3",
+        "H2",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "H2",
+        "H2",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L3",
+        "H1",
+        "L2",
+        "SCAT",
+        "L4",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.04,
+        "count": 2,
+        "kind": "ways",
+        "payX": 0.72,
+        "positions": [
+          [
+            0,
+            1,
+          ],
+          [
+            1,
+            5,
+          ],
+        ],
+        "step": 0,
+        "symbolId": "H1",
+        "ways": 1,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          1,
+        ],
+        [
+          1,
+          5,
+        ],
+      ],
+      "step": 1,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 1,
+          "reel": 0,
+          "symbols": [
+            "H2",
+            "L5",
+            "H3",
+            "L5",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 1,
+          "symbols": [
+            "H2",
+            "SCAT",
+            "H3",
+            "H3",
+            "L4",
+            "H2",
+          ],
+        },
+      ],
+      "step": 1,
+      "t": "cascadeDrop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 3.6,
+        "count": 5,
+        "kind": "ways",
+        "payX": 17.99,
+        "positions": [
+          [
+            0,
+            0,
+          ],
+          [
+            1,
+            0,
+          ],
+          [
+            1,
+            5,
+          ],
+          [
+            2,
+            2,
+          ],
+          [
+            3,
+            1,
+          ],
+          [
+            4,
+            0,
+          ],
+          [
+            4,
+            1,
+          ],
+        ],
+        "step": 1,
+        "symbolId": "H2",
+        "ways": 4,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          0,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          1,
+          5,
+        ],
+        [
+          2,
+          2,
+        ],
+        [
+          3,
+          1,
+        ],
+        [
+          4,
+          0,
+        ],
+        [
+          4,
+          1,
+        ],
+      ],
+      "step": 2,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 1,
+          "reel": 0,
+          "symbols": [
+            "L2",
+            "L5",
+            "H3",
+            "L5",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 1,
+          "symbols": [
+            "L2",
+            "L2",
+            "SCAT",
+            "H3",
+            "H3",
+            "L4",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 2,
+          "symbols": [
+            "L4",
+            "L4",
+            "L3",
+            "L3",
+            "L1",
+            "L2",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 3,
+          "symbols": [
+            "L5",
+            "L3",
+            "L1",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 4,
+          "symbols": [
+            "H3",
+            "H4",
+            "L3",
+          ],
+        },
+      ],
+      "step": 2,
+      "t": "cascadeDrop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.07,
+        "count": 3,
+        "kind": "ways",
+        "payX": 0.72,
+        "positions": [
+          [
+            0,
+            0,
+          ],
+          [
+            1,
+            0,
+          ],
+          [
+            1,
+            1,
+          ],
+          [
+            2,
+            5,
+          ],
+        ],
+        "step": 2,
+        "symbolId": "L2",
+        "ways": 2,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          0,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          1,
+          1,
+        ],
+        [
+          2,
+          5,
+        ],
+      ],
+      "step": 3,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 1,
+          "reel": 0,
+          "symbols": [
+            "H1",
+            "L5",
+            "H3",
+            "L5",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 1,
+          "symbols": [
+            "H4",
+            "L4",
+            "SCAT",
+            "H3",
+            "H3",
+            "L4",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 2,
+          "symbols": [
+            "H3",
+            "L4",
+            "L4",
+            "L3",
+            "L3",
+            "L1",
+          ],
+        },
+      ],
+      "step": 3,
+      "t": "cascadeDrop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.22,
+        "count": 3,
+        "kind": "ways",
+        "payX": 2.16,
+        "positions": [
+          [
+            0,
+            2,
+          ],
+          [
+            1,
+            3,
+          ],
+          [
+            1,
+            4,
+          ],
+          [
+            2,
+            0,
+          ],
+        ],
+        "step": 3,
+        "symbolId": "H3",
+        "ways": 2,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          2,
+        ],
+        [
+          1,
+          3,
+        ],
+        [
+          1,
+          4,
+        ],
+        [
+          2,
+          0,
+        ],
+      ],
+      "step": 4,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 1,
+          "reel": 0,
+          "symbols": [
+            "H2",
+            "H1",
+            "L5",
+            "L5",
+          ],
+        },
+        {
+          "added": 2,
+          "reel": 1,
+          "symbols": [
+            "L5",
+            "WILD",
+            "H4",
+            "L4",
+            "SCAT",
+            "L4",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 2,
+          "symbols": [
+            "L1",
+            "L4",
+            "L4",
+            "L3",
+            "L3",
+            "L1",
+          ],
+        },
+      ],
+      "step": 4,
+      "t": "cascadeDrop",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.04,
+        "count": 2,
+        "kind": "ways",
+        "payX": 0.72,
+        "positions": [
+          [
+            0,
+            0,
+          ],
+          [
+            1,
+            1,
+          ],
+        ],
+        "step": 4,
+        "symbolId": "H2",
+        "ways": 1,
+      },
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.04,
+        "count": 2,
+        "kind": "ways",
+        "payX": 0.72,
+        "positions": [
+          [
+            0,
+            1,
+          ],
+          [
+            1,
+            1,
+          ],
+        ],
+        "step": 4,
+        "symbolId": "H1",
+        "ways": 1,
+      },
+    },
+    {
+      "cells": [
+        [
+          0,
+          0,
+        ],
+        [
+          1,
+          1,
+        ],
+        [
+          0,
+          1,
+        ],
+      ],
+      "step": 5,
+      "t": "cascadeRemove",
+    },
+    {
+      "columns": [
+        {
+          "added": 2,
+          "reel": 0,
+          "symbols": [
+            "H4",
+            "L2",
+            "L5",
+            "L5",
+          ],
+        },
+        {
+          "added": 1,
+          "reel": 1,
+          "symbols": [
+            "L4",
+            "L5",
+            "H4",
+            "L4",
+            "SCAT",
+            "L4",
+          ],
+        },
+      ],
+      "step": 5,
+      "t": "cascadeDrop",
+    },
+    {
+      "amount": 4.01,
+      "t": "totalWin",
+      "x": 4.01,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "H4",
+      "L2",
+      "L5",
+      "L5",
+    ],
+    [
+      "L4",
+      "L5",
+      "H4",
+      "L4",
+      "SCAT",
+      "L4",
+    ],
+    [
+      "L1",
+      "L4",
+      "L4",
+      "L3",
+      "L3",
+      "L1",
+    ],
+    [
+      "L5",
+      "L3",
+      "L1",
+    ],
+    [
+      "H3",
+      "H4",
+      "L3",
+    ],
+    [
+      "L3",
+      "H1",
+      "L2",
+      "SCAT",
+      "L4",
+      "L2",
+    ],
+  ],
+  "totalWin": 4.01,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 19 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "H2",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L5",
+        "L3",
+        "H4",
+        "L3",
+        "H1",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L1",
+        "L3",
+        "H4",
+        "H4",
+        "H2",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "SCAT",
+        "L2",
+        "H4",
+        "L2",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L3",
+        "L1",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "H2",
+        "L5",
+        "L2",
+        "L5",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "H2",
+      "H2",
+    ],
+    [
+      "L5",
+      "L3",
+      "H4",
+      "L3",
+      "H1",
+      "L4",
+    ],
+    [
+      "L1",
+      "L3",
+      "H4",
+      "H4",
+      "H2",
+      "H2",
+    ],
+    [
+      "SCAT",
+      "L2",
+      "H4",
+      "L2",
+      "L5",
+    ],
+    [
+      "L3",
+      "L1",
+      "L4",
+    ],
+    [
+      "H2",
+      "L5",
+      "L2",
+      "L5",
+      "L4",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: megaways-6 > seed 20 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L3",
+        "L3",
+        "L5",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L4",
+        "H1",
+        "H4",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L3",
+        "L3",
+        "L3",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L1",
+        "L1",
+        "L5",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L5",
+        "L2",
+        "L1",
+        "H4",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 5,
+      "symbols": [
+        "L4",
+        "L2",
+        "H4",
+        "H3",
+        "L3",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L3",
+      "L3",
+      "L5",
+      "H3",
+    ],
+    [
+      "L4",
+      "H1",
+      "H4",
+      "L5",
+    ],
+    [
+      "L3",
+      "L3",
+      "L3",
+      "H1",
+    ],
+    [
+      "L1",
+      "L1",
+      "L5",
+      "L4",
+    ],
+    [
+      "L5",
+      "L2",
+      "L1",
+      "H4",
+      "L2",
+    ],
+    [
+      "L4",
+      "L2",
+      "H4",
+      "H3",
+      "L3",
+      "H4",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
 exports[`golden rounds: tumble-6x5 > seed 1 1`] = `
 {
   "events": [

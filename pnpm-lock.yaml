@@ -177,7 +177,14 @@ importers:
         specifier: workspace:*
         version: link:../templates
 
-  packages/simulator: {}
+  packages/simulator:
+    dependencies:
+      '@sgpt/engine':
+        specifier: workspace:*
+        version: link:../engine
+      '@sgpt/schema':
+        specifier: workspace:*
+        version: link:../schema
 
   packages/templates:
     dependencies:

@@ -98,9 +98,12 @@ const CORE: Record<Stage, Hook> = {
     ctx.events.push({ t: "reelsStart" });
   },
   generateGrid: (ctx) => {
-    ctx.grid = ctx.game.reelTables.map((table, r) =>
-      Array.from({ length: ctx.game.rowsOf[r]! }, () => pickWeighted(ctx.rng, table)),
-    );
+    const heights = ctx.game.heightTables;
+    ctx.grid = ctx.game.reelTables.map((table, r) => {
+      // MegaWays: each reel lands with its own height this spin.
+      const h = heights ? pickWeighted(ctx.rng, heights[r]!) : ctx.game.rowsOf[r]!;
+      return Array.from({ length: h }, () => pickWeighted(ctx.rng, table));
+    });
   },
   modifyGrid: () => {},
   evaluate: (ctx) => {
@@ -213,10 +216,14 @@ export function runSpin(game: CompiledGame, opts: SpinOptions): SpinResult {
 }
 
 export function toIndexGrid(game: CompiledGame, ids: string[][]): Grid {
-  if (ids.length !== game.reels || ids.some((c, r) => c.length !== game.rowsOf[r])) {
-    const shape = game.rowsOf.every((n) => n === game.rows)
-      ? `${game.reels} reels × ${game.rows} rows`
-      : `${game.reels} reels with ${game.rowsOf.join("-")} rows`;
+  const badHeight = (len: number, r: number) =>
+    game.heightTables ? len < game.minRowsOf[r]! || len > game.rowsOf[r]! : len !== game.rowsOf[r];
+  if (ids.length !== game.reels || ids.some((c, r) => badHeight(c.length, r))) {
+    const shape = game.heightTables
+      ? `${game.reels} reels of ${game.minRowsOf[0]}–${game.rows} rows`
+      : game.rowsOf.every((n) => n === game.rows)
+        ? `${game.reels} reels × ${game.rows} rows`
+        : `${game.reels} reels with ${game.rowsOf.join("-")} rows`;
     throw new Error(`Forced grid must be ${shape}.`);
   }
   return ids.map((col) =>

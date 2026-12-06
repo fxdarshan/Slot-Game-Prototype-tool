@@ -29,27 +29,78 @@ export class Reel {
   private rowSprites: Sprite[] = [];
   private frozen = false;
 
+  /** Rows showing now (MegaWays reels change this every spin). */
+  private _rows: number;
+  /** Symbol size (square). */
+  private cell: number;
+  /** Height of a row's slot: equals `cell`, except on short MegaWays reels where it's taller. */
+  private slot: number;
+  private pitch: number;
+  /** Reel column width and window height: fixed for the reel's life. */
+  private readonly colW: number;
+  private readonly windowH: number;
+  private readonly ratio: number;
+
   constructor(
-    readonly rows: number,
-    private readonly cell: number,
-    private readonly pitch: number,
+    /** Tallest the reel can be. */
+    readonly maxRows: number,
+    cell: number,
+    pitch: number,
     private art: SymbolArt,
     /** Cosmetic filler while spinning (not the result). */
     private readonly randomSymbol: () => string,
   ) {
-    const h = rows * pitch - (pitch - cell);
+    this._rows = maxRows;
+    this.cell = cell;
+    this.slot = cell;
+    this.pitch = pitch;
+    this.colW = cell;
+    this.ratio = cell / pitch;
+    const h = maxRows * pitch - (pitch - cell);
+    this.windowH = h;
     const mask = new Graphics().rect(0, 0, cell, h).fill(0xffffff);
     this.glow.visible = false;
     this.view.addChild(this.glow, this.strip, mask);
     this.strip.mask = mask;
     // Enough sprites for a full column leaving while a full column arrives (drop style).
-    for (let i = 0; i < rows * 2 + 2; i++) {
+    for (let i = 0; i < maxRows * 2 + 2; i++) {
       const s = new Sprite();
       s.anchor.set(0.5);
       this.pool.push(s);
       this.strip.addChild(s);
     }
-    this.p = rows * pitch; // rest, m = rows
+    this.p = maxRows * pitch; // rest, m = rows
+  }
+
+  get rows(): number {
+    return this._rows;
+  }
+
+  /** Symbol box for a row, in reel coordinates (MegaWays reels shrink symbols to fit). */
+  box(row: number): { x: number; y: number; size: number } {
+    return {
+      x: (this.colW - this.cell) / 2,
+      y: row * this.pitch + (this.slot - this.cell) / 2,
+      size: this.cell,
+    };
+  }
+
+  /**
+   * MegaWays: show `h` symbols in the same window. Symbols scale to fit; the window never moves.
+   * Keeps the strip's position (in symbols), so it can change mid-spin.
+   */
+  setHeight(h: number): void {
+    if (h === this._rows || h < 1 || h > this.maxRows) return;
+    const idx = this.p / this.pitch;
+    this._rows = h;
+    // Solve h·pitch − gap = windowH with gap = pitch·(1 − ratio).
+    this.pitch = this.windowH / (h - 1 + this.ratio);
+    this.slot = this.pitch * this.ratio;
+    // Symbols stay square and never wider than the reel.
+    this.cell = Math.min(this.slot, this.colW);
+    this.p = idx * this.pitch;
+    for (const sp of this.pool) if (sp.texture && sp.texture !== Texture.EMPTY) this.fit(sp);
+    this.render(true);
   }
 
   setArt(art: SymbolArt): void {
@@ -72,6 +123,7 @@ export class Reel {
   /** Show symbols immediately, top to bottom. */
   show(symbols: string[]): void {
     this.kill();
+    this.setHeight(symbols.length);
     const m = Math.round(this.p / this.pitch);
     symbols.forEach((id, r) => this.content.set(m - r, id));
     this.p = m * this.pitch;
@@ -109,10 +161,10 @@ export class Reel {
         s.texture = tex;
         this.fit(s);
       }
-      s.x = this.cell / 2;
-      s.y = cellY(n, this.p, this.pitch) + this.cell / 2;
+      s.x = this.colW / 2;
+      s.y = cellY(n, this.p, this.pitch) + this.slot / 2;
       if (atRest) {
-        const r = Math.round((s.y - this.cell / 2) / this.pitch);
+        const r = Math.round((s.y - this.slot / 2) / this.pitch);
         if (r >= 0 && r < this.rows) this.rowSprites[r] = s;
       }
     });
@@ -153,6 +205,7 @@ export class Reel {
   /** Bring in the final symbols (top to bottom) and settle. Resolves on landing. */
   stop(symbols: string[], t: TimingProfile): Promise<void> {
     this.kill();
+    this.setHeight(symbols.length);
     const m = stopTarget(this.p, this.pitch, this.rows);
     symbols.forEach((id, r) => this.content.set(m - r, id));
     const target = m * this.pitch;
@@ -220,11 +273,12 @@ export class Reel {
    */
   dropIn(symbols: string[], t: TimingProfile): Promise<void> {
     this.kill();
+    this.setHeight(symbols.length);
     this.frozen = true;
     // Record the result first, so an interrupted drop still rests on the right symbols.
     const m = Math.round(this.p / this.pitch);
     symbols.forEach((id, r) => this.content.set(m - r, id));
-    const y = (row: number) => row * this.pitch + this.cell / 2;
+    const y = (row: number) => row * this.pitch + this.slot / 2;
     const stagger = t.dropRowStaggerMs / 1000;
     const next: Sprite[] = [];
     return new Promise((resolve) => {
@@ -247,7 +301,7 @@ export class Reel {
         this.fit(s);
         s.alpha = 1;
         s.visible = true;
-        s.x = this.cell / 2;
+        s.x = this.colW / 2;
         s.y = y(r) - this.offscreen;
         next[r] = s;
         tl.to(
@@ -299,10 +353,10 @@ export class Reel {
     gsap.killTweensOf(this.glow);
     this.glow.visible = on;
     if (!on) return;
-    const h = this.rows * this.pitch - (this.pitch - this.cell);
+    const h = this.windowH;
     this.glow
       .clear()
-      .roundRect(-8, -8, this.cell + 16, h + 16, 16)
+      .roundRect(-8, -8, this.colW + 16, h + 16, 16)
       .fill({ color: 0x3dd6f5, alpha: 0.22 })
       .stroke({ width: 4, color: 0x3dd6f5 });
     this.glow.alpha = 0.5;
@@ -353,7 +407,7 @@ export class Reel {
       if (!s) continue;
       (gone.has(r) ? recycled : survivors).push(s);
     }
-    const y = (row: number) => row * this.pitch + this.cell / 2;
+    const y = (row: number) => row * this.pitch + this.slot / 2;
     const dur = Math.max(0.01, ms / 1000);
     const next: Sprite[] = [];
     return new Promise((resolve) => {

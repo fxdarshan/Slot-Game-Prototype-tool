@@ -66,6 +66,21 @@ export const PaySystem = z.discriminatedUnion("type", [
     bothWays: z.boolean().default(false),
   }),
   z.object({ type: z.literal("ways") }),
+  /**
+   * Cluster pays: groups of the same symbol touching up/down/left/right pay by group size.
+   * Paytable keys are the smallest size of each band: { "5": 1, "7": 2 } pays 5–6 at ×1, 7+ at ×2.
+   */
+  z.object({ type: z.literal("cluster") }),
+  /**
+   * MegaWays-style: every spin each reel lands with a random height (minHeight … grid.rows),
+   * and ways = product of the heights. `heightWeights[reel]` maps height → relative odds;
+   * missing = every height equally likely.
+   */
+  z.object({
+    type: z.literal("megaways"),
+    minHeight: z.number().int().min(1).max(8).default(2),
+    heightWeights: z.array(z.record(z.string().regex(/^\d+$/), z.number().min(0))).optional(),
+  }),
 ]);
 export type PaySystem = z.infer<typeof PaySystem>;
 

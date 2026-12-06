@@ -137,6 +137,9 @@ export async function createPresenter(
   const frameLayer = new Container();
   const reelLayer = new Container();
   const winGfx = new Graphics();
+  /** Text tags drawn with win highlights (cluster sizes). */
+  const tagLayer = new Container();
+  let clusterTags: { x: number; y: number; text: string }[] = [];
   const hudLayer = new Container();
   const overlayLayer = new Container();
   const guideLayer = new Container();
@@ -146,6 +149,7 @@ export async function createPresenter(
     frameLayer,
     reelLayer,
     winGfx,
+    tagLayer,
     hudLayer,
     overlayLayer,
     guideLayer,
@@ -201,13 +205,39 @@ export async function createPresenter(
   badge.position.set(L.frame.x + L.frame.w - 10, L.frame.y - 6);
   badge.visible = false;
 
+  // MegaWays: live ways for the grid on screen.
+  const waysPill = new Container();
+  const waysBg = new Graphics();
+  const waysText = text("", 30, 0xe6ecf5, "800", 2);
+  waysPill.addChild(waysBg, waysText);
+  waysPill.position.set(L.frame.x + 10, L.frame.y - 6);
+  waysPill.visible = false;
+  function setWays(grid: string[][]) {
+    waysPill.visible = !!game.heightTables;
+    if (!game.heightTables) return;
+    const n = grid.reduce((a, col) => a * col.length, 1);
+    waysText.text = `${n.toLocaleString()} WAYS`;
+    const w = waysText.width + 40;
+    waysBg
+      .clear()
+      .roundRect(0, -32, w, 64, 32)
+      .fill({ color: 0x121826, alpha: 0.95 })
+      .stroke({ width: 3, color: 0x3dd6f5 });
+    waysText.position.set(w / 2, 0);
+    gsap.fromTo(
+      waysPill.scale,
+      { x: 1.15, y: 1.15 },
+      { x: 1, y: 1, duration: 0.3, ease: "back.out(3)" },
+    );
+  }
+
   const counter = new Container();
   const counterBg = new Graphics();
   const counterText = text("", 34, 0xe6ecf5, "700");
   counter.addChild(counterBg, counterText);
   counter.position.set(L.gridX + L.gridW / 2, Math.max(40, L.frame.y - 46));
   counter.visible = false;
-  hudLayer.addChild(label, badge, counter, total);
+  hudLayer.addChild(label, badge, counter, waysPill, total);
 
   function drawScene(inFeature = false) {
     bgLayer.removeChildren().forEach((c) => c.destroy({ children: true }));
@@ -267,10 +297,15 @@ export async function createPresenter(
   const alive = (gen: number) => gen === generation;
   const wait = (ms: number) =>
     new Promise<void>((res) => gsap.delayedCall(Math.max(0, ms) / 1000, res));
-  const centre = (reel: number, row: number) => ({
-    x: L.reelX[reel]! + L.cell / 2,
-    y: L.reelY[reel]! + row * L.pitch + L.cell / 2,
-  });
+  /** A cell's symbol box on the stage (MegaWays reels have smaller boxes when taller). */
+  const cellBox = (reel: number, row: number) => {
+    const b = reels[reel]?.box(row) ?? { x: 0, y: row * L.pitch, size: L.cell };
+    return { x: L.reelX[reel]! + b.x, y: L.reelY[reel]! + b.y, size: b.size };
+  };
+  const centre = (reel: number, row: number) => {
+    const b = cellBox(reel, row);
+    return { x: b.x + b.size / 2, y: b.y + b.size / 2 };
+  };
   const info = (): PlanInfo => ({
     rowsOf: game.rowsOf,
     timing,
@@ -305,6 +340,7 @@ export async function createPresenter(
   function clearWins() {
     gsap.killTweensOf([total, total.scale, label, badge, badge.scale]);
     winGfx.clear();
+    clearTags();
     label.visible = false;
     total.visible = false;
     reels.forEach((r) => r.resetEffects());
@@ -361,9 +397,15 @@ export async function createPresenter(
       .stroke({ width: 4, color: 0xffffff, alpha: 0.5 });
   }
 
+  function clearTags() {
+    clusterTags = [];
+    tagLayer.removeChildren().forEach((c) => c.destroy());
+  }
+
   function highlight(wins: Win[], opts: { lines?: boolean; colour?: number } = {}) {
     const h = pres.highlight;
     winGfx.clear();
+    clearTags();
     const winning = new Set<string>();
     for (const w of wins) for (const [r, row] of w.positions) winning.add(`${r}:${row}`);
     reels.forEach((reel, r) => {
@@ -408,24 +450,32 @@ export async function createPresenter(
           join: "round",
         });
       }
-      if (h.frames) {
+      if (h.frames && w.kind === "cluster") {
+        clusterOutline(
+          w,
+          wins.length > 1 ? LINE_COLOURS[wins.indexOf(w) % LINE_COLOURS.length]! : colour,
+        );
+      } else if (h.frames) {
         for (const [r, row] of w.positions) {
-          const x = L.reelX[r]!;
-          const y = L.reelY[r]! + row * L.pitch;
+          const b = cellBox(r, row);
           winGfx
-            .roundRect(x - 3, y - 3, L.cell + 6, L.cell + 6, L.cell * 0.16)
+            .roundRect(b.x - 3, b.y - 3, b.size + 6, b.size + 6, b.size * 0.16)
             .stroke({ width: 5, color: colour });
         }
       }
+    }
+    for (const t of clusterTags) {
+      const tx = text(t.text, 30, 0x0b0f17, "800");
+      tx.position.set(t.x, t.y);
+      tagLayer.addChild(tx);
     }
   }
 
   function framesOnly(cells: Cell[], colour: number) {
     for (const [r, row] of cells) {
-      const x = L.reelX[r]!;
-      const y = L.reelY[r]! + row * L.pitch;
+      const b = cellBox(r, row);
       winGfx
-        .roundRect(x - 3, y - 3, L.cell + 6, L.cell + 6, L.cell * 0.16)
+        .roundRect(b.x - 3, b.y - 3, b.size + 6, b.size + 6, b.size * 0.16)
         .stroke({ width: 6, color: colour });
       const s = reels[r]?.spriteAt(row);
       if (s) {
@@ -442,13 +492,56 @@ export async function createPresenter(
     }
   }
 
+  /**
+   * Cluster win: one outline around the whole group (edges with no neighbour in the group) and
+   * a size tag on its top-left cell.
+   */
+  function clusterOutline(w: Win, colour: number) {
+    const inside = new Set(w.positions.map(([r, row]) => `${r}:${row}`));
+    const pad = L.gap / 2;
+    // Tint first, then the outline as one path (a fill in between would end the path).
+    for (const [r, row] of w.positions) {
+      const b = cellBox(r, row);
+      winGfx
+        .rect(b.x - pad, b.y - pad, b.size + pad * 2, b.size + pad * 2)
+        .fill({ color: colour, alpha: 0.14 });
+    }
+    for (const [r, row] of w.positions) {
+      const b = cellBox(r, row);
+      const x0 = b.x - pad;
+      const y0 = b.y - pad;
+      const x1 = b.x + b.size + pad;
+      const y1 = b.y + b.size + pad;
+      if (!inside.has(`${r}:${row - 1}`)) winGfx.moveTo(x0, y0).lineTo(x1, y0);
+      if (!inside.has(`${r}:${row + 1}`)) winGfx.moveTo(x0, y1).lineTo(x1, y1);
+      if (!inside.has(`${r - 1}:${row}`)) winGfx.moveTo(x0, y0).lineTo(x0, y1);
+      if (!inside.has(`${r + 1}:${row}`)) winGfx.moveTo(x1, y0).lineTo(x1, y1);
+    }
+    winGfx.stroke({ width: 6, color: colour, cap: "round", join: "round" });
+    const [r0, row0] = w.positions[0]!;
+    const b = cellBox(r0, row0);
+    const tag = String(w.count);
+    const tw = 26 + tag.length * 18;
+    winGfx
+      .roundRect(b.x - pad - 6, b.y - pad - 22, tw, 44, 22)
+      .fill(colour)
+      .stroke({ width: 3, color: 0xffffff, alpha: 0.7 });
+    clusterTags.push({ x: b.x - pad - 6 + tw / 2, y: b.y - pad, text: tag });
+  }
+
   function describe(w: Win): string {
     const what =
       w.kind === "line"
         ? `Line ${w.lineIndex! + 1}`
         : w.kind === "ways"
-          ? `${w.ways} way${w.ways === 1 ? "" : "s"}`
-          : "Scatter";
+          ? `${w.ways!.toLocaleString()} way${w.ways === 1 ? "" : "s"}`
+          : w.kind === "cluster"
+            ? `Cluster of ${w.count}`
+            : "Scatter";
+    if (w.kind === "cluster") {
+      const mult = w.multiplier && w.multiplier !== 1 ? ` ×${w.multiplier}` : "";
+      return `${what} · ${w.symbolId}${mult} · ${fmt.format(w.amount)}`;
+    }
     const mult = w.multiplier && w.multiplier !== 1 ? ` ×${w.multiplier}` : "";
     return `${what} · ${w.symbolId} ×${w.count}${mult} · ${fmt.format(w.amount)}`;
   }
@@ -526,6 +619,7 @@ export async function createPresenter(
       }),
     );
     if (!alive(gen)) return plan;
+    setWays(first);
 
     const baseWin = opts.baseWin ?? 0;
     const tumble = game.spinMode === "tumble";
@@ -549,6 +643,7 @@ export async function createPresenter(
           await wait(timing.tumbleWinMs);
           if (!alive(gen)) break;
           winGfx.clear();
+          clearTags();
           label.visible = false;
           const byReel = new Map<number, number[]>();
           for (const [r, row] of e.cells) byReel.set(r, [...(byReel.get(r) ?? []), row]);
@@ -851,6 +946,7 @@ export async function createPresenter(
       setCounter(null);
       setBadge(1);
       reels.forEach((r, i) => r.show(grid[i]!));
+      setWays(grid);
     },
 
     async presentRound(round) {

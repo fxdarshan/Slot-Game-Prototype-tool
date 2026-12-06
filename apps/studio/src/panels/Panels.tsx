@@ -1,5 +1,12 @@
 import { useState } from "react";
-import { DEFAULT_LAYOUT, rowsOf, spinStyleOf, waysCount } from "@sgpt/schema";
+import {
+  averageWays,
+  compileGame,
+  DEFAULT_LAYOUT,
+  rowsOf,
+  spinStyleOf,
+  waysCount,
+} from "@sgpt/schema";
 import {
   Button,
   Card,
@@ -17,7 +24,7 @@ import {
   useIssues,
 } from "../components/ui";
 import { fmtMoney, useGame } from "../store/gameStore";
-import { generateLines, resizeGrid } from "../lib/edit";
+import { generateLines, resizeGrid, switchPaySystem } from "../lib/edit";
 import { SymbolsPanel, PaytablePanel } from "./SymbolsPaytable";
 import { MathsPanel } from "./MathsPanel";
 import { FeaturesPanel } from "./FeaturesPanel";
@@ -237,28 +244,32 @@ function GridPanel() {
           />
         </Field>
       </div>
-      <Toggle
-        label="Different rows per reel"
-        hint="For shapes like 3-4-5-4-3"
-        checked={irregular}
-        onChange={(on) =>
-          edit((c) => {
-            if (on) {
-              const r = c.grid.rows;
-              const n = c.grid.reels;
-              const mid = (n - 1) / 2;
-              resizeGrid(
-                c,
-                n,
-                r,
-                Array.from({ length: n }, (_, i) => Math.max(1, r - Math.round(Math.abs(i - mid)))),
-              );
-            } else {
-              resizeGrid(c, c.grid.reels, c.grid.rows);
-            }
-          })
-        }
-      />
+      {(d.paySystem.type === "lines" || d.paySystem.type === "ways") && (
+        <Toggle
+          label="Different rows per reel"
+          hint="For shapes like 3-4-5-4-3"
+          checked={irregular}
+          onChange={(on) =>
+            edit((c) => {
+              if (on) {
+                const r = c.grid.rows;
+                const n = c.grid.reels;
+                const mid = (n - 1) / 2;
+                resizeGrid(
+                  c,
+                  n,
+                  r,
+                  Array.from({ length: n }, (_, i) =>
+                    Math.max(1, r - Math.round(Math.abs(i - mid))),
+                  ),
+                );
+              } else {
+                resizeGrid(c, c.grid.reels, c.grid.rows);
+              }
+            })
+          }
+        />
+      )}
       {irregular && (
         <div className="flex gap-1.5">
           {counts.map((n, r) => (
@@ -289,35 +300,24 @@ function GridPanel() {
         <Segmented
           label="Pay system"
           value={d.paySystem.type}
-          onChange={(v) =>
-            edit((c) => {
-              if (v === c.paySystem.type) return;
-              if (v === "ways") {
-                c.paySystem = { type: "ways" };
-                if (c.bet.payBasis === "lineBet") {
-                  c.bet.payBasis = "virtualLineBet";
-                  c.bet.virtualLines = 25;
-                }
-              } else {
-                const want =
-                  c.grid.reels === 5 && c.grid.rows === 3 ? 20 : Math.min(25, c.grid.rows * 5);
-                c.paySystem = {
-                  type: "lines",
-                  lines: generateLines(rowsOf(c), want),
-                  bothWays: false,
-                };
-                c.bet.payBasis = "lineBet";
-              }
-            })
-          }
+          onChange={(v) => edit((c) => switchPaySystem(c, v))}
           options={[
             { value: "lines", label: "Lines" },
             { value: "ways", label: "Ways" },
-            { value: "cluster" as "lines", label: "Cluster", disabled: true, title: "Phase 3" },
-            { value: "megaways" as "lines", label: "Mega", disabled: true, title: "Phase 3" },
+            { value: "cluster", label: "Cluster" },
+            { value: "megaways", label: "Mega", title: "MegaWays: reel heights change every spin" },
           ]}
         />
       </Field>
+      {d.paySystem.type === "cluster" && (
+        <Card>
+          <div className="text-sm text-muted">
+            <b className="text-text">Cluster pays</b> — groups of the same symbol touching up, down,
+            left or right pay by size. Wilds join any group. Set the size bands in the Paytable.
+          </div>
+        </Card>
+      )}
+      {d.paySystem.type === "megaways" && <MegaWaysSettings />}
       {d.paySystem.type === "ways" ? (
         <Card>
           <div className="text-sm text-muted">
@@ -325,7 +325,7 @@ function GridPanel() {
             matching symbols on adjacent reels, from the left, pay in any row.
           </div>
         </Card>
-      ) : (
+      ) : d.paySystem.type !== "lines" ? null : (
         <>
           <Toggle
             label="Pay both ways"
@@ -864,5 +864,93 @@ function LookPanel() {
         Reset {orientation} layout
       </Button>
     </>
+  );
+}
+
+/** MegaWays: smallest reel height and each reel's height odds (P3-WP1-T3). */
+function MegaWaysSettings() {
+  const d = useGame((s) => s.draft);
+  const edit = useGame((s) => s.edit);
+  const issues = useIssues(["paySystem"]);
+  if (d.paySystem.type !== "megaways") return null;
+  const ps = d.paySystem;
+  const lo = Math.min(ps.minHeight, d.grid.rows);
+  const heights = Array.from({ length: d.grid.rows - lo + 1 }, (_, i) => lo + i);
+  const weightOf = (r: number, h: number) => ps.heightWeights?.[r]?.[String(h)] ?? 1;
+  let avg = 0;
+  try {
+    avg = averageWays(
+      compileGame({ ...d, grid: { reels: d.grid.reels, rows: d.grid.rows } } as never),
+    );
+  } catch {
+    avg = 0;
+  }
+  const max = d.grid.rows ** d.grid.reels;
+  return (
+    <Card>
+      <div className="text-sm text-muted">
+        Every spin, each reel lands with {lo}–{d.grid.rows} symbols. Up to{" "}
+        <b className="text-text">{max.toLocaleString()} ways</b>
+        {avg > 0 && <> · about {Math.round(avg).toLocaleString()} on average</>}.
+      </div>
+      <Field label="Smallest reel height" hint="The tallest is the grid's row count.">
+        <Stepper
+          label="smallest reel height"
+          value={ps.minHeight}
+          min={1}
+          max={d.grid.rows}
+          onChange={(v) =>
+            edit((c) => c.paySystem.type === "megaways" && (c.paySystem.minHeight = v))
+          }
+        />
+      </Field>
+      <SectionLabel>Height odds per reel</SectionLabel>
+      <p className="text-xs text-dim">
+        How often each reel lands with each height. Bigger = more often.
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full text-xs" data-testid="height-odds">
+          <thead>
+            <tr className="text-muted">
+              <th className="pb-1 text-left font-medium">Height</th>
+              {Array.from({ length: d.grid.reels }, (_, r) => (
+                <th key={r} className="pb-1 text-center font-medium">
+                  R{r + 1}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {heights.map((h) => (
+              <tr key={h} className="border-t border-border">
+                <td className="py-1 pr-1 text-muted">{h}</td>
+                {Array.from({ length: d.grid.reels }, (_, r) => (
+                  <td key={r} className="px-0.5 py-1">
+                    <NumberInput
+                      label={`Reel ${r + 1} height ${h} odds`}
+                      className="px-1 py-1 text-center text-xs"
+                      value={weightOf(r, h)}
+                      min={0}
+                      max={1000}
+                      onChange={(v) =>
+                        edit((c) => {
+                          if (c.paySystem.type !== "megaways") return;
+                          const hw = (c.paySystem.heightWeights ??= Array.from(
+                            { length: c.grid.reels },
+                            () => Object.fromEntries(heights.map((x) => [String(x), 1])),
+                          ));
+                          (hw[r] ??= {})[String(h)] = v ?? 0;
+                        }, `mw.${r}.${h}`)
+                      }
+                    />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <IssueLines issues={issues} />
+    </Card>
   );
 }

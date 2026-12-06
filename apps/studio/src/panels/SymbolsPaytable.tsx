@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { SymbolDef } from "@sgpt/schema";
+import { rowsOf, type SymbolDef } from "@sgpt/schema";
 import {
   Button,
   Card,
@@ -13,7 +13,7 @@ import {
 } from "../components/ui";
 import { SymbolIcon } from "../components/SymbolIcon";
 import { fmtMoney, useGame } from "../store/gameStore";
-import { addSpecial, addSymbol, removeSymbol, renameSymbol } from "../lib/edit";
+import { addSpecial, addSymbol, CLUSTER_BANDS, removeSymbol, renameSymbol } from "../lib/edit";
 
 // ---------- Symbols (Phase 2 WP3-T1/T2) ----------
 
@@ -236,8 +236,22 @@ export function PaytablePanel() {
   const edit = useGame((s) => s.edit);
   const bet = useGame((s) => s.draft.bet.levels[s.betIndex] ?? s.draft.bet.levels[0]!);
   const issues = useIssues(["paytable"]);
+  const cluster = d.paySystem.type === "cluster";
   const maxCount = d.grid.reels;
-  const counts = Array.from({ length: Math.max(0, maxCount - 1) }, (_, i) => i + 2);
+  const [extra, setExtra] = useState<number | undefined>(undefined);
+  const counts = cluster
+    ? [
+        ...new Set([
+          ...d.paytable.flatMap((e) => Object.keys(e.pays).map(Number)),
+          ...CLUSTER_BANDS.filter((b) => b <= rowsOf(d).reduce((a, x) => a + x, 0)),
+        ]),
+      ].sort((a, b) => a - b)
+    : Array.from({ length: Math.max(0, maxCount - 1) }, (_, i) => i + 2);
+  const header = (n: number, i: number) => {
+    if (!cluster) return `×${n}`;
+    const next = counts[i + 1];
+    return next === undefined ? `${n}+` : next === n + 1 ? `${n}` : `${n}–${next - 1}`;
+  };
   const basis =
     d.bet.payBasis === "lineBet"
       ? "line bet"
@@ -258,15 +272,17 @@ export function PaytablePanel() {
       <p className="text-sm text-muted">
         Multiples of the <b className="text-text">{basis}</b>; scatters multiply the total bet.
         Leave a cell empty for no pay.
+        {cluster &&
+          " Columns are cluster sizes: a group pays the value of the biggest column it reaches."}
       </p>
       <div className="overflow-x-auto">
         <table className="w-full text-sm" data-testid="paytable">
           <thead>
             <tr className="text-xs text-muted">
               <th className="pb-1 text-left font-medium">Symbol</th>
-              {counts.map((n) => (
+              {counts.map((n, i) => (
                 <th key={n} className="pb-1 text-center font-medium">
-                  ×{n}
+                  {header(n, i)}
                 </th>
               ))}
             </tr>
@@ -309,6 +325,41 @@ export function PaytablePanel() {
           </tbody>
         </table>
       </div>
+      {cluster && (
+        <div className="flex items-end gap-2">
+          <Field label="Add a cluster size">
+            <NumberInput
+              label="New cluster size"
+              value={extra}
+              min={2}
+              max={64}
+              allowEmpty
+              onChange={setExtra}
+            />
+          </Field>
+          <Button
+            small
+            disabled={!extra || counts.includes(extra)}
+            onClick={() =>
+              edit((c) => {
+                if (!extra) return;
+                // Start the new band at the pay it already gets (from the band below), so nothing changes until edited.
+                for (const e of c.paytable) {
+                  if (c.symbols.find((s) => s.id === e.symbolId)?.kind !== "regular") continue;
+                  const below = Object.keys(e.pays)
+                    .map(Number)
+                    .filter((k) => k < extra)
+                    .sort((a, b) => b - a)[0];
+                  if (below !== undefined) e.pays[String(extra)] = e.pays[String(below)]!;
+                }
+                setExtra(undefined);
+              })
+            }
+          >
+            Add column
+          </Button>
+        </div>
+      )}
       <IssueLines issues={issues} />
       <PaytablePreview unit={unit} bet={bet} />
     </>

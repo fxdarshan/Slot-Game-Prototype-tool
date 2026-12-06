@@ -31,6 +31,15 @@ export function resizeGrid(
     const w = f.config.weights as Record<string, number>[] | undefined;
     if (Array.isArray(w)) f.config.weights = resizeWeights(w);
   }
+  if (c.paySystem.type === "megaways" && c.paySystem.heightWeights) {
+    const hw = resizeWeights(c.paySystem.heightWeights);
+    c.paySystem.heightWeights = hw.map((w) => {
+      const out: Record<string, number> = {};
+      for (let h = 1; h <= rows; h++)
+        if (w[String(h)] !== undefined) out[String(h)] = w[String(h)]!;
+      return out;
+    });
+  }
   if (c.paySystem.type === "lines") {
     const counts = rowsOf(c);
     const changed =
@@ -225,3 +234,85 @@ export function sectionOf(path: Issue["path"]): string {
   if (a === "presentation") return b === "timing" ? "spin" : "look";
   return "basics";
 }
+
+export type PayType = GameConfig["paySystem"]["type"];
+
+/** Cluster size bands used when a game switches to cluster pays. */
+export const CLUSTER_BANDS = [5, 7, 9, 11, 13, 15];
+
+/**
+ * Switch the pay system and keep the rest of the game playable: bet basis, paytable columns
+ * (counts for lines/ways, size bands for clusters) and grid rules (MegaWays needs one height).
+ * Pays are rescaled roughly; tune them in the Paytable panel or the Maths panel.
+ */
+export function switchPaySystem(c: GameConfig, to: PayType): void {
+  const from = c.paySystem.type;
+  if (from === to) return;
+  const regular = c.symbols.filter((s) => s.kind === "regular");
+  const top = (id: string) => {
+    const e = c.paytable.find((x) => x.symbolId === id);
+    return e ? Math.max(0, ...Object.values(e.pays)) : 0;
+  };
+  const lowest = Math.max(0.0001, Math.min(...regular.map((s) => top(s.id) || Infinity)));
+  // Relative value of each symbol, from its best pay today (1 = the cheapest symbol).
+  const rel = new Map(regular.map((s) => [s.id, Math.max(1, (top(s.id) || lowest) / lowest)]));
+  const isSpecial = (id: string) => c.symbols.find((s) => s.id === id)?.kind !== "regular";
+  const keepSpecial = c.paytable.filter((e) => isSpecial(e.symbolId));
+
+  if (to === "lines") {
+    const counts = rowsOf(c);
+    const want = c.grid.reels === 5 && c.grid.rows === 3 ? 20 : Math.min(25, c.grid.rows * 5);
+    c.paySystem = { type: "lines", lines: generateLines(counts, want), bothWays: false };
+    c.bet.payBasis = "lineBet";
+  } else if (to === "ways") {
+    c.paySystem = { type: "ways" };
+    c.bet.payBasis = "virtualLineBet";
+    c.bet.virtualLines = 25;
+  } else if (to === "cluster") {
+    c.paySystem = { type: "cluster" };
+    c.bet.payBasis = "totalBet";
+    if (c.grid.rowsPerReel) delete c.grid.rowsPerReel;
+  } else {
+    c.paySystem = { type: "megaways", minHeight: 2 };
+    c.bet.payBasis = "virtualLineBet";
+    c.bet.virtualLines = 20;
+    if (c.grid.rowsPerReel) delete c.grid.rowsPerReel;
+    if (c.grid.rows < 4) c.grid.rows = Math.max(c.grid.rows, 6);
+  }
+
+  // Rebuild regular-symbol pays when the columns change meaning (counts ↔ cluster sizes).
+  const crossing =
+    (from === "cluster") !== (to === "cluster") || to === "megaways" || from === "megaways";
+  if (crossing) {
+    const reels = c.grid.reels;
+    c.paytable = [
+      ...regular.map((s) => {
+        const k = rel.get(s.id) ?? 1;
+        const pays: Record<string, number> = {};
+        if (to === "cluster") {
+          const cells = rowsOf(c).reduce((a, b) => a + b, 0);
+          CLUSTER_BANDS.filter((b) => b <= cells).forEach((b, i) => {
+            pays[String(b)] = round2(0.25 * k * [1, 2, 4, 10, 25, 80][i]!);
+          });
+        } else {
+          for (let n = 3; n <= reels; n++) {
+            const base = to === "lines" ? [5, 15, 50, 150, 500, 1500] : [0.25, 0.6, 1.5, 4, 10, 30];
+            pays[String(n)] = round2(base[n - 3]! * k);
+          }
+        }
+        return { symbolId: s.id, pays };
+      }),
+      ...keepSpecial.filter((e) => {
+        const sym = c.symbols.find((s) => s.id === e.symbolId);
+        // Wilds don't pay on their own in ways, cluster or MegaWays games.
+        return sym?.kind !== "wild" || to === "lines";
+      }),
+    ];
+  } else if (to !== "lines") {
+    c.paytable = c.paytable.filter(
+      (e) => c.symbols.find((s) => s.id === e.symbolId)?.kind !== "wild",
+    );
+  }
+}
+
+const round2 = (x: number) => Math.round(x * 100) / 100;

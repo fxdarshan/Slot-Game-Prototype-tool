@@ -5,7 +5,7 @@ export type Grid = number[][];
 export type Cell = readonly [reel: number, row: number];
 
 export interface Win {
-  kind: "line" | "ways" | "scatter";
+  kind: "line" | "ways" | "scatter" | "cluster";
   symbolId: string;
   /** N of a kind (line/ways: reels matched; scatter: symbols on the grid). */
   count: number;

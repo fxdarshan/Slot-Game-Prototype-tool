@@ -39,7 +39,7 @@ import {
   storageAvailable,
   type RecentEntry,
 } from "../persistence/db";
-import { generateLines, resizeGrid } from "../lib/edit";
+import { resizeGrid, switchPaySystem } from "../lib/edit";
 
 export const START_BALANCE = 1000;
 export const SPEEDS = [0.25, 0.5, 1, 2, 4] as const;
@@ -64,7 +64,7 @@ export interface WizardChoices {
   name: string;
   reels: number;
   rows: number;
-  pay: "lines" | "ways";
+  pay: "lines" | "ways" | "cluster" | "megaways";
   spin: "normal" | "tumble";
   freeSpins: boolean;
 }
@@ -355,21 +355,7 @@ export const useGame = create<GameState>((set, get) => {
       d.meta.name = c.name.trim() || d.meta.name;
       d.meta.id = newProjectId();
       if (d.grid.reels !== c.reels || d.grid.rows !== c.rows) resizeGrid(d, c.reels, c.rows);
-      if (c.pay !== d.paySystem.type) {
-        if (c.pay === "ways") {
-          d.paySystem = { type: "ways" };
-          d.bet.payBasis = "virtualLineBet";
-          d.bet.virtualLines = 25;
-          d.paytable = d.paytable.filter(
-            (e) => d.symbols.find((s) => s.id === e.symbolId)?.kind !== "wild",
-          );
-        } else {
-          const counts = Array.from({ length: c.reels }, () => c.rows);
-          const want = c.reels === 5 && c.rows === 3 ? 20 : Math.min(25, c.rows * 5);
-          d.paySystem = { type: "lines", lines: generateLines(counts, want), bothWays: false };
-          d.bet.payBasis = "lineBet";
-        }
-      }
+      if (c.pay !== d.paySystem.type) switchPaySystem(d, c.pay);
       d.spin.mode = c.spin;
       if (!c.freeSpins) d.features = d.features.filter((f) => f.type !== "freeSpins");
       else if (!d.features.some((f) => f.type === "freeSpins")) {
