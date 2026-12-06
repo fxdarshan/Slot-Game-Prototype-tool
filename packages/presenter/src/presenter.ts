@@ -496,9 +496,14 @@ export async function createPresenter(
     await Promise.all(
       reels.map(async (reel, i) => {
         if (dropStyle) {
-          await wait(plan.outStartMs[i]!);
+          // Both timed from the spin start, so the empty moment is exactly as long as planned.
+          const out = wait(plan.outStartMs[i]!).then(() =>
+            alive(gen) ? reel.dropOut(timing) : undefined,
+          );
+          await wait(plan.stopStartMs[i]!);
+          await out;
           if (!alive(gen)) return;
-          await reel.dropSpin(first[i]!, timing);
+          await reel.dropIn(first[i]!, timing);
         } else {
           await wait(plan.stopStartMs[i]!);
           if (!alive(gen)) return;

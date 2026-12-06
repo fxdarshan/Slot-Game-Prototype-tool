@@ -2,6 +2,13 @@
 
 All notable changes to MockD (the slot game prototype tool). Dates are in IST.
 
+## [0.2.2] — 2026-12-06 · Tumble new spin, as in real tumble games
+
+### Changed
+- **Tumble games: new spin now clears the screen.** On every new spin, all symbols fall off the bottom of the screen reel by reel. The reels stay empty for a moment (35 ms ≈ 2 frames by default), then all the new symbols fall in from the top, reel by reel. This replaces the 0.2.1 "stack" drop, which never emptied the screen.
+- The new symbols enter already moving, so they're visible from their first frame. The empty moment is exactly what the slider says.
+- Spin panel → Drop timing: **Old symbols fall off**, **Empty screen**, **New symbols fall in**, **Delay between rows**, plus Delay between reels (Tumble 6×5 template: 40 ms).
+
 ## [0.2.1] — 2026-12-06 · Tumble spin fix
 
 ### Fixed

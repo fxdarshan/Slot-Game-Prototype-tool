@@ -151,13 +151,14 @@ export const TimingProfile = z.object({
   spinSpeed: z.number().min(2).max(80).default(24),
   /** 0 = hard stop, 1 = big bounce. */
   stopBounce: z.number().min(0).max(1).default(0.4),
-  /**
-   * Drop style: time for one symbol to fall a full reel. The new column rides directly on top of
-   * the old one, so as old symbols leave the bottom, new ones fill in from above.
-   */
-  dropMs: z.number().min(50).max(3000).default(420),
-  /** Drop style: delay between symbols in the falling stack (bottom first). */
-  dropRowStaggerMs: z.number().min(0).max(300).default(30),
+  /** Drop style: time for the old symbols to fall off the bottom of the screen. */
+  dropOutMs: z.number().min(50).max(3000).default(300),
+  /** Drop style: how long the reels stay empty before the new symbols fall in (35 ms ≈ 2 frames). */
+  dropBlankMs: z.number().min(0).max(1000).default(35),
+  /** Drop style: time for the new symbols to fall in from the top. */
+  dropInMs: z.number().min(50).max(3000).default(380),
+  /** Drop style: delay between rows as a column falls (bottom row first). */
+  dropRowStaggerMs: z.number().min(0).max(300).default(25),
   /** Extra spin time per reel while anticipating a feature. */
   anticipationMs: z.number().min(0).max(5000).default(1200),
   /** Time all wins are shown together before cycling. */

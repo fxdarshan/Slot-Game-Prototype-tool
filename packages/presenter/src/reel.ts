@@ -4,6 +4,9 @@ import type { TimingProfile } from "@sgpt/schema";
 import { cellY, stopTarget, visibleCells } from "./reelMath";
 import { settleMs } from "./timeline";
 
+/** Gravity that starts already moving, so a falling symbol is visible from its first frame. */
+const fallIn = (p: number): number => 0.45 * p + 0.55 * p * p;
+
 export interface SymbolArt {
   texture(id: string): Texture;
   /** Frames for a state (`land`, `win`), if a sprite sheet was dropped in. */
@@ -174,29 +177,59 @@ export class Reel {
     });
   }
 
+  /** Drop style: how far a symbol falls to leave (or enter) the reel window. */
+  private get offscreen(): number {
+    // One reel height: the column ends (or starts) just outside the window, touching its edge.
+    return this.rows * this.pitch;
+  }
+
   /**
-   * Drop style (tumble games): the reel's new column rides directly on top of the old one and the
-   * whole stack falls one reel height, bottom symbol first. Old symbols leave through the bottom as
-   * new ones fill in from above, so the reel is never empty.
+   * Drop style (tumble games), part 1: the symbols on screen fall off the bottom, bottom row
+   * first, and the reel is left empty.
    */
-  dropSpin(symbols: string[], t: TimingProfile): Promise<void> {
+  dropOut(t: TimingProfile): Promise<void> {
     this.kill();
     this.resetEffects();
     this.frozen = true;
-    const old = this.rowSprites.slice(0, this.rows).filter(Boolean) as Sprite[];
-    const free = this.pool.filter((s) => !old.includes(s));
-    const fall = this.rows * this.pitch;
-    const y = (row: number) => row * this.pitch + this.cell / 2;
-    const rowOf = (s: Sprite) => Math.round((s.y - this.cell / 2) / this.pitch);
+    const old = this.rowSprites.slice(0, this.rows);
+    for (const s of this.pool) if (!old.includes(s)) s.visible = false;
     const stagger = t.dropRowStaggerMs / 1000;
-    const dur = t.dropMs / 1000;
+    return new Promise((resolve) => {
+      const tl = gsap.timeline({
+        onComplete: () => {
+          for (const s of old) if (s) s.visible = false;
+          this.rowSprites = [];
+          resolve();
+        },
+      });
+      old.forEach((s, r) => {
+        if (!s) return;
+        tl.to(
+          s,
+          { y: s.y + this.offscreen, duration: t.dropOutMs / 1000, ease: "power2.in" },
+          (this.rows - 1 - r) * stagger,
+        );
+      });
+      this.motion = tl;
+    });
+  }
+
+  /**
+   * Drop style, part 2: the new symbols fall in from just above the reel, bottom row first, and
+   * land. They enter already moving, so they show up the moment the empty screen ends.
+   */
+  dropIn(symbols: string[], t: TimingProfile): Promise<void> {
+    this.kill();
+    this.frozen = true;
+    // Record the result first, so an interrupted drop still rests on the right symbols.
+    const m = Math.round(this.p / this.pitch);
+    symbols.forEach((id, r) => this.content.set(m - r, id));
+    const y = (row: number) => row * this.pitch + this.cell / 2;
+    const stagger = t.dropRowStaggerMs / 1000;
     const next: Sprite[] = [];
     return new Promise((resolve) => {
       const tl = gsap.timeline({
         onComplete: () => {
-          const m = Math.round(this.p / this.pitch);
-          symbols.forEach((id, r) => this.content.set(m - r, id));
-          for (const s of old) s.visible = false;
           this.rowSprites = next;
           this.frozen = false;
           this.render(true);
@@ -204,22 +237,24 @@ export class Reel {
           resolve();
         },
       });
-      // Stack order, bottom first: old rows (bottom → top), then new rows (bottom → top).
-      old.forEach((s) => {
-        const k = this.rows - 1 - rowOf(s);
-        tl.to(s, { y: s.y + fall, duration: dur, ease: "power2.in" }, k * stagger);
-      });
-      symbols.forEach((id, r) => {
-        const s = free[r]!;
-        s.texture = this.art.texture(id);
+      this.pool.forEach((s, k) => {
+        if (k >= symbols.length) {
+          s.visible = false;
+          return;
+        }
+        const r = k;
+        s.texture = this.art.texture(symbols[r]!);
         this.fit(s);
         s.alpha = 1;
         s.visible = true;
         s.x = this.cell / 2;
-        s.y = y(r) - fall;
+        s.y = y(r) - this.offscreen;
         next[r] = s;
-        const k = this.rows + (this.rows - 1 - r);
-        tl.to(s, { y: y(r), duration: dur, ease: "power2.in" }, k * stagger);
+        tl.to(
+          s,
+          { y: y(r), duration: t.dropInMs / 1000, ease: fallIn },
+          (this.rows - 1 - r) * stagger,
+        );
       });
       this.motion = tl;
     });

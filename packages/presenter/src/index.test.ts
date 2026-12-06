@@ -7,6 +7,7 @@ import {
   cellY,
   computeLayout,
   dropLandMs,
+  dropOutTotalMs,
   DESIGN,
   DESIGNS,
   fitToViewport,
@@ -156,26 +157,33 @@ describe("drop-style spins (tumble games)", () => {
   const t = compileGame(mustParseConfig({ ...tumble6x5, features: [] }));
   const r = runSpin(t, { totalBet: 1, seed: 4 });
   const p = planSpin(r, info({ rowsOf: t.rowsOf, tumble: true, style: "drop" }));
+  const outEnd = (reel: number) => p.outStartMs[reel]! + dropOutTotalMs(5, timing);
 
-  it("starts dropping at once (no spin phase) and staggers reels", () => {
+  it("old symbols start falling off at once, reel by reel", () => {
     expect(p.outStartMs[0]).toBe(0);
     expect(p.outStartMs[1]! - p.outStartMs[0]!).toBe(timing.reelStopStaggerMs);
-    expect(p.segments[0]!.id).toBe("stop");
-    expect(p.segments[0]!.label).toBe("Symbols drop ×6");
+    expect(p.segments[0]!.label).toBe("Symbols fall off · blank");
   });
 
-  it("a reel lands one stack-fall after it starts", () => {
-    for (let reel = 0; reel < 6; reel++) {
-      expect(p.landMs[reel]! - p.outStartMs[reel]!).toBe(dropLandMs(5, timing));
-    }
+  it("the whole screen is empty for dropBlankMs before any new symbol falls in", () => {
+    const allGone = Math.max(...[0, 1, 2, 3, 4, 5].map(outEnd));
+    expect(Math.min(...p.stopStartMs)).toBe(allGone + timing.dropBlankMs);
   });
 
-  it("anticipating reels hold their old symbols until their turn", () => {
+  it("new symbols fall in reel by reel and land", () => {
+    expect(p.stopStartMs[1]! - p.stopStartMs[0]!).toBe(timing.reelStopStaggerMs);
+    expect(p.landMs[0]! - p.stopStartMs[0]!).toBe(dropLandMs(5, timing));
+  });
+
+  it("anticipation holds the last reels empty a little longer", () => {
     const g = compileGame(mustParseConfig({ ...classic5x3Lines, features: [] }));
     const nm = runSpin(g, { totalBet: 1, seed: 3, forcedGrid: nearMissGrid(g, "SCAT", 3, 3) });
     const q = planSpin(nm, info({ style: "drop", anticipation: { symbolId: "SCAT", needed: 3 } }));
     expect(q.anticipating.length).toBeGreaterThan(0);
-    const last = q.anticipating[q.anticipating.length - 1]!;
-    expect(q.outStartMs[last]).toBeGreaterThanOrEqual(timing.anticipationMs);
+    const reel = q.anticipating[0]!;
+    const before = q.order[q.order.indexOf(reel) - 1]!;
+    expect(q.stopStartMs[reel]! - q.stopStartMs[before]!).toBeGreaterThanOrEqual(
+      timing.anticipationMs,
+    );
   });
 });

@@ -21,7 +21,7 @@ Decisions that change what gets built. **Provisional** means the default from th
 | D16 | Player HUD | The exported player uses a small plain-DOM HUD (no React) to stay light: 795 KB single file. | Decided | Claude | 2026-12-06 | Phase 2 |
 | D17 | Grid handles on the stage | Grid size is set with steppers in the Grid panel; dragging grid handles on the stage is deferred (plan risk fallback). Layout zones *are* draggable on the stage. | Decided | Claude | 2026-12-06 | Phase 2 |
 | D18 | Projects storage | Autosave in the browser (IndexedDB) plus `.slotproj` zip files; nothing leaves the computer unless exported. | Decided | Claude | 2026-12-06 | Phase 2 |
-| D19 | New-spin motion for tumble games | "Drop" spin: the new column rides on top of the old and the stack falls as one, so no reel is ever empty. `spin.style` = auto/reels/drop; auto picks drop for tumble games. | Decided | Claude (from Darshan's report) | 2026-12-06 | 0.2.1 |
+| D19 | New-spin motion for tumble games | "Drop" spin as in real tumble games: all symbols fall off the screen, the reels stay empty for `dropBlankMs` (default 35 ms ≈ 2 frames), then the new symbols fall in from the top. `spin.style` = auto/reels/drop; auto picks drop for tumble games. | Confirmed | Darshan | 2026-12-06 | 0.2.2 (0.2.1 tried a no-gap stack drop; changed at Darshan's request) |
 | D10 | Tooling versions | Node 22+, pnpm 10, TypeScript 5.9, Vite 7, React 19, Tailwind 4, Vitest 4, Playwright | Decided | Claude | 2026-12-06 | All |
 
 ## How to change a decision

@@ -582,7 +582,7 @@ function SpinPanel() {
         label="New spin style"
         hint={
           style === "drop"
-            ? "Old symbols fall out and new ones fall straight in, column by column — the tumble-game look."
+            ? "All symbols fall off the screen, the reels stay empty for a moment, then the new symbols fall in from the top — the tumble-game look."
             : "Classic spinning reel strips that stop one by one."
         }
       >
@@ -610,16 +610,34 @@ function SpinPanel() {
       {style === "drop" ? (
         <>
           <Slider
-            label="Drop time"
-            value={t.dropMs}
+            label="Old symbols fall off"
+            value={t.dropOutMs}
             min={50}
             max={1500}
             step={10}
             unit=" ms"
-            onChange={set("dropMs")}
+            onChange={set("dropOutMs")}
           />
           <Slider
-            label="Delay between symbols"
+            label="Empty screen"
+            value={t.dropBlankMs}
+            min={0}
+            max={500}
+            step={5}
+            unit=" ms"
+            onChange={set("dropBlankMs")}
+          />
+          <Slider
+            label="New symbols fall in"
+            value={t.dropInMs}
+            min={50}
+            max={1500}
+            step={10}
+            unit=" ms"
+            onChange={set("dropInMs")}
+          />
+          <Slider
+            label="Delay between rows"
             value={t.dropRowStaggerMs}
             min={0}
             max={200}

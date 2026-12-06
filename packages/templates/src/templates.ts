@@ -165,7 +165,7 @@ export const tumble6x5: GameConfigInput = {
   },
   spin: { mode: "tumble", tumble: { maxCascades: 20, multiplierLadder: [1, 2, 3, 5] } },
   // Tumble games drop reel by reel, quicker than classic reels stop.
-  presentation: { timing: { reelStopStaggerMs: 70 } },
+  presentation: { timing: { reelStopStaggerMs: 40 } },
   features: [
     {
       id: "freeSpins",
