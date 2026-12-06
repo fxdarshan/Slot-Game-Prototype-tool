@@ -98,7 +98,7 @@ test("MVP flow: wizard → edit grid → add symbol → force free spins → exp
   const playerErrors = errorsOf(player);
   await player.goto(`file://${file}.html`);
   await expect(player).toHaveTitle("Gold Train test · MockD");
-  await player.locator("#force").click();
+  await player.locator("[data-force=freeSpins]").click();
   await expect(player.locator("#status")).toContainText("FREE SPINS", { timeout: 30_000 });
   expect(playerErrors).toEqual([]);
   expect(errors).toEqual([]);

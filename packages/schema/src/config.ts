@@ -185,6 +185,13 @@ export const TimingProfile = z.object({
   tumbleWinMs: z.number().min(0).max(5000).default(700),
   tumbleRemoveMs: z.number().min(0).max(3000).default(280),
   tumbleDropMs: z.number().min(0).max(3000).default(380),
+  /** Hold & Win: one respin (empty cells spin, new cash lands)… */
+  respinMs: z.number().min(100).max(5000).default(900),
+  /** …and each value collected at the end. */
+  collectStepMs: z.number().min(20).max(2000).default(160),
+  /** Pick and wheel bonuses: one pick reveal, one wheel spin. */
+  pickRevealMs: z.number().min(100).max(5000).default(700),
+  wheelSpinMs: z.number().min(500).max(15000).default(4200),
   /** Feature intro and outro placeholder screens. */
   featureIntroMs: z.number().min(0).max(10000).default(2200),
   featureOutroMs: z.number().min(0).max(10000).default(2600),

@@ -123,7 +123,11 @@ export interface GameState {
   // Play
   attachPresenter(p: Presenter | null): void;
   initialGrid(): string[][];
-  spin(opts?: { forcedGrid?: string[][]; seed?: number }): Promise<void>;
+  spin(opts?: {
+    forcedGrid?: string[][];
+    seed?: number;
+    cheat?: { featureId: string; data: unknown };
+  }): Promise<void>;
   replay(): Promise<void>;
   forceFeature(featureId: string, cheatId: string): Promise<void>;
   nearMiss(): Promise<void>;
@@ -502,7 +506,11 @@ export const useGame = create<GameState>((set, get) => {
         return;
       }
       const before = s.session.balance;
-      const r = s.session.play(bet, { forcedGrid: opts?.forcedGrid, seed: opts?.seed });
+      const r = s.session.play(bet, {
+        forcedGrid: opts?.forcedGrid,
+        seed: opts?.seed,
+        cheat: opts?.cheat,
+      });
       await play(r, s.presenter, { before });
     },
 
@@ -521,8 +529,13 @@ export const useGame = create<GameState>((set, get) => {
       const m = inst && getModule(inst.type);
       const cheat = m?.cheats.find((c) => c.id === cheatId);
       if (!inst || !m || !cheat) return;
-      const grid = cheat.makeGrid(m.schema.parse(inst.config), s.game, randomSeed());
-      await get().spin({ forcedGrid: grid });
+      const cfg = m.schema.parse(inst.config);
+      const grid = cheat.makeGrid(cfg, s.game, randomSeed());
+      const data = cheat.runCheat?.(cfg);
+      await get().spin({
+        forcedGrid: grid,
+        ...(data !== undefined ? { cheat: { featureId: featureId, data } } : {}),
+      });
     },
 
     async nearMiss() {

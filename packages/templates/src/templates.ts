@@ -354,3 +354,59 @@ export const megaways6: GameConfigInput = {
     },
   ],
 };
+
+const HW_PAY_SCALE = 1.15;
+
+/** Hold & Win 5×3: 20 lines; 6+ cash symbols lock and award 3 respins that reset. */
+export const holdWin5x3: GameConfigInput = {
+  ...classic5x3Lines,
+  meta: { id: "hold-win-5x3", name: "Hold & Win 5×3", orientation: "landscape" },
+  symbols: [
+    ...STANDARD_SYMBOLS.filter((s) => s.id !== "SCAT"),
+    {
+      id: "CASH",
+      name: "Cash",
+      tier: "special",
+      kind: "cash",
+      placeholder: { shape: "hex", color: "#F59E0B" },
+    },
+  ],
+  paytable: LINE_PAYS.filter((e) => e.symbolId !== "SCAT").map((e) => ({
+    symbolId: e.symbolId,
+    pays: Object.fromEntries(
+      Object.entries(e.pays).map(([k, v]) => [k, Math.round(v * HW_PAY_SCALE)]),
+    ),
+  })),
+  reels: {
+    mode: "weights",
+    weights: Array.from({ length: 5 }, (_, r) => ({
+      L1: 20,
+      L2: 20,
+      L3: 18,
+      L4: 18,
+      L5: 16,
+      H4: 10,
+      H3: 9,
+      H2: 8,
+      H1: 6,
+      WILD: r >= 1 && r <= 3 ? 5 : 0,
+      CASH: 14,
+    })),
+  },
+  features: [
+    {
+      id: "holdAndWin",
+      type: "holdAndWin",
+      config: {
+        title: "HOLD & WIN",
+        cashSymbol: "CASH",
+        trigger: 6,
+        respins: 3,
+        landChance: 0.115,
+        values: { "1": 40, "2": 25, "3": 15, "5": 10, "10": 6, "25": 3, MINI: 1.5, MINOR: 0.5 },
+        jackpots: { MINI: 20, MINOR: 50, MAJOR: 200, GRAND: 1000 },
+        fullGrid: { jackpot: "GRAND", bonusX: 0 },
+      },
+    },
+  ],
+};

@@ -80,7 +80,10 @@ async function start() {
     ${
       reviewer
         ? `<div class="review" id="review"><span class="label">Review</span>
-            ${features.length ? `<button id="force">Force ${esc(features[0]!.title.toLowerCase())}</button>` : ""}
+            ${features
+              .filter((f) => !f.modifier)
+              .map((f) => `<button data-force="${esc(f.id)}">Force ${esc(f.title.toLowerCase())}</button>`)
+              .join("")}
             ${features.some((f) => f.anticipation) ? `<button id="near">Near miss</button>` : ""}
             <button id="replay" disabled>Replay last</button>
             <span class="label" style="margin-left:8px">Speed</span>
@@ -178,12 +181,14 @@ async function start() {
       void spin();
     }
   });
-  $("force")?.addEventListener("click", () => {
-    const inst = config.features.find((f) => f.id === features[0]!.id)!;
-    const m = getModule(inst.type)!;
-    const cheat = m.cheats[0];
-    if (cheat) void spin(cheat.makeGrid(m.schema.parse(inst.config), game, randomSeed()));
-  });
+  document.querySelectorAll<HTMLButtonElement>("[data-force]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const inst = config.features.find((f) => f.id === b.dataset.force)!;
+      const m = getModule(inst.type)!;
+      const cheat = m.cheats[0];
+      if (cheat) void spin(cheat.makeGrid(m.schema.parse(inst.config), game, randomSeed()));
+    }),
+  );
   $("near")?.addEventListener("click", () => {
     const a = features.find((f) => f.anticipation)!.anticipation!;
     void spin(nearMissGrid(game, a.symbolId, a.needed, randomSeed()));

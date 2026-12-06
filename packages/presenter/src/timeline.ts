@@ -1,5 +1,5 @@
 import type { TimingProfile } from "@sgpt/schema";
-import type { RoundResult, SpinResult } from "@sgpt/engine";
+import type { HoldAndWinRun, RoundResult, SpinResult } from "@sgpt/engine";
 
 /**
  * The plan for presenting a spin or a round (architecture.md §9.1). The presenter uses these
@@ -232,6 +232,9 @@ export function tierMs(tier: RoundPlan["tier"], tiers: PlanInfo["tiers"]): numbe
 }
 
 export const TRIGGER_MS = 1300;
+/** Hold & Win: one cash symbol locking in, and the full-grid moment. */
+export const LOCK_MS = 140;
+export const FULL_GRID_MS = 2200;
 export const RETRIGGER_MS = 1200;
 
 export function planRound(round: RoundResult, info: PlanInfo): RoundPlan {
@@ -251,13 +254,24 @@ export function planRound(round: RoundResult, info: PlanInfo): RoundPlan {
     });
     t += intro;
     let spinsMs = 0;
-    for (const s of f.spins) {
-      spinsMs += planSpin(s.result, { ...info, anticipation: undefined }, { quick: true }).readyMs;
-      if (s.retrigger) spinsMs += RETRIGGER_MS;
+    let what = `${title(f.title)} ×${f.spins.length}`;
+    if ((f.kind ?? "spins") === "spins") {
+      for (const s of f.spins) {
+        spinsMs += planSpin(
+          s.result,
+          { ...info, anticipation: undefined },
+          { quick: true },
+        ).readyMs;
+        if (s.retrigger) spinsMs += RETRIGGER_MS;
+      }
+    } else {
+      const m = bonusMs(f, info.timing);
+      spinsMs = m.ms;
+      what = m.label;
     }
     segments.push({
       id: "fs-spins",
-      label: `${title(f.title)} ×${f.spins.length}`,
+      label: what,
       detail: `${(spinsMs / 1000).toFixed(1)} s`,
       startMs: t,
       durationMs: spinsMs,
@@ -303,4 +317,36 @@ export function planRound(round: RoundResult, info: PlanInfo): RoundPlan {
 
 function title(s: string): string {
   return s.charAt(0) + s.slice(1).toLowerCase();
+}
+
+/** Time for a non-spin feature's middle part (respins, picks, wheel spins). */
+export function bonusMs(
+  f: { kind?: string; title: string; data?: unknown },
+  t: TimingProfile,
+): { ms: number; label: string } {
+  if (f.kind === "holdAndWin") {
+    const d = f.data as HoldAndWinRun;
+    const landed = d.steps.reduce((a, s) => a + s.landed.length, 0);
+    const cells = d.start.length + landed;
+    const ms =
+      d.start.length * LOCK_MS +
+      d.steps.length * t.respinMs +
+      landed * LOCK_MS +
+      cells * t.collectStepMs +
+      (d.full ? FULL_GRID_MS : 0);
+    return { ms, label: `${title(f.title)} · ${d.steps.length} respins` };
+  }
+  const d = f.data as { picks?: unknown[]; spins?: unknown[] } | undefined;
+  if (f.kind === "pick") {
+    const n = d?.picks?.length ?? 0;
+    return { ms: n * (t.pickRevealMs + 400), label: `${title(f.title)} · ${n} picks` };
+  }
+  if (f.kind === "wheel") {
+    const n = d?.spins?.length ?? 1;
+    return {
+      ms: n * (t.wheelSpinMs + 900),
+      label: `${title(f.title)} · ${n} spin${n === 1 ? "" : "s"}`,
+    };
+  }
+  return { ms: 0, label: title(f.title) };
 }

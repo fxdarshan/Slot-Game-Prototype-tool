@@ -26,12 +26,43 @@ export interface FeatureSpin {
 }
 
 export interface FeatureRun {
+  /** How the presenter plays it. Omitted = "spins" (free spins). */
+  kind?: "spins" | "holdAndWin" | "pick" | "wheel";
   title: string;
+  /** Spins, respins or picks awarded at the start. */
   awarded: number;
   multiplier: number;
+  /** Free spins played (empty for other kinds). */
   spins: FeatureSpin[];
+  /** Kind-specific detail (HoldAndWinRun, PickRun, WheelRun…). */
+  data?: unknown;
   totalWin: number;
   capped: boolean;
+}
+
+/** A cash value on a cell (Hold & Win), as a multiple of the total bet. */
+export interface CashCell {
+  reel: number;
+  row: number;
+  /** × total bet (jackpots use their prize). */
+  value: number;
+  /** Jackpot name, when this cell is a jackpot. */
+  jackpot?: string;
+}
+
+export interface HoldAndWinRun {
+  reels: number;
+  rows: number;
+  respins: number;
+  /** Cells locked when the feature starts. */
+  start: CashCell[];
+  /** Each respin: what landed and how many respins are left after it. */
+  steps: { landed: CashCell[]; left: number }[];
+  full: boolean;
+  /** × total bet, added when the grid is full. */
+  fullPrize: number;
+  /** Jackpot won for a full grid, if set. */
+  fullJackpot?: string;
 }
 
 export interface FeatureRunContext {
@@ -41,6 +72,8 @@ export interface FeatureRunContext {
   capLeft: number;
   /** Modifier hooks (wilds, multipliers) that also apply to spins inside the feature. */
   hooks: HookMap;
+  /** Cheat data for this feature's run (e.g. Hold & Win "jump to state"). */
+  cheat?: unknown;
 }
 
 export interface FeatureRuntime {
@@ -92,6 +125,8 @@ export interface RoundOptions {
   features?: FeatureRuntime[];
   hooks?: HookMap;
   carry?: Carry;
+  /** Cheat data passed to one feature's run. */
+  cheat?: { featureId: string; data: unknown };
 }
 
 export function playRound(game: CompiledGame, opts: RoundOptions): RoundResult {
@@ -120,6 +155,7 @@ export function playRound(game: CompiledGame, opts: RoundOptions): RoundResult {
         totalBet: opts.totalBet,
         capLeft: cap - base.totalWin,
         hooks: spinHooks,
+        cheat: opts.cheat?.featureId === f.id ? opts.cheat.data : undefined,
       });
       feature = { ...run, id: f.id, type: f.type, trigger };
       break;

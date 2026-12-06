@@ -13,6 +13,8 @@ export interface PlayOptions {
   forcedGrid?: string[][];
   /** Play this exact seed instead of the next one (e.g. a seed found by a cheat search). */
   seed?: number;
+  /** Cheat data for one feature's run (e.g. Hold & Win "jump to state"). */
+  cheat?: { featureId: string; data: unknown };
 }
 
 export interface Session {
@@ -40,7 +42,13 @@ export function createSession(
   let last: RoundResult | null = null;
   // Sticky wilds and other carried state follow the session from round to round.
   let carry: Carry = {};
-  const round = (seed: number, totalBet: number, forcedGrid?: string[][], from: Carry = carry) =>
+  const round = (
+    seed: number,
+    totalBet: number,
+    forcedGrid?: string[][],
+    from: Carry = carry,
+    cheat?: PlayOptions["cheat"],
+  ) =>
     playRound(game, {
       seed,
       totalBet,
@@ -48,6 +56,7 @@ export function createSession(
       features: init.features,
       hooks: init.hooks,
       carry: from,
+      cheat,
     });
   return {
     sessionSeed: init.seed,
@@ -66,7 +75,7 @@ export function createSession(
       const seed = opts?.seed ?? spinSeed(init.seed, index);
       index++;
       balance = money(balance - totalBet);
-      const r = round(seed, totalBet, opts?.forcedGrid);
+      const r = round(seed, totalBet, opts?.forcedGrid, carry, opts?.cheat);
       balance = money(balance + r.totalWin);
       carry = r.carryOut;
       last = r;

@@ -2,7 +2,15 @@
  * @sgpt/templates — starter game configs (architecture.md §10.3).
  */
 import type { GameConfigInput } from "@sgpt/schema";
-import { blank5x3, classic5x3Lines, cluster7x7, megaways6, tumble6x5, ways243 } from "./templates";
+import {
+  blank5x3,
+  classic5x3Lines,
+  cluster7x7,
+  holdWin5x3,
+  megaways6,
+  tumble6x5,
+  ways243,
+} from "./templates";
 
 export interface TemplateInfo {
   id: string;
@@ -41,6 +49,14 @@ export const TEMPLATES: readonly TemplateInfo[] = [
     config: tumble6x5,
   },
   {
+    id: "hold-win-5x3",
+    name: "Hold & Win 5×3",
+    description:
+      "20 lines. Six or more cash symbols lock in place and award 3 respins; each new one resets them. Mini and Minor jackpots, Grand for a full grid.",
+    tags: ["Lines", "Hold & Win", "Jackpots"],
+    config: holdWin5x3,
+  },
+  {
     id: "blank",
     name: "Blank 5×3",
     description:
@@ -74,7 +90,15 @@ export function getTemplate(id: string): TemplateInfo {
   return t;
 }
 
-export { classic5x3Lines, ways243, tumble6x5, blank5x3, cluster7x7, megaways6 } from "./templates";
+export {
+  classic5x3Lines,
+  ways243,
+  tumble6x5,
+  blank5x3,
+  cluster7x7,
+  megaways6,
+  holdWin5x3,
+} from "./templates";
 export { STANDARD_SYMBOLS, LINES_5X3_20, STANDARD_BET_LEVELS } from "./shared";
 
 export const packageInfo = {

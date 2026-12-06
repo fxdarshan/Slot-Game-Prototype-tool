@@ -23,6 +23,8 @@ export interface CheatDefinition<C> {
   description: string;
   /** Build the base-game grid that produces this outcome. */
   makeGrid(cfg: C, game: CompiledGame, seed: number): string[][];
+  /** Optional data for the feature's run (e.g. start Hold & Win nearly full). */
+  runCheat?: (cfg: C) => unknown;
 }
 
 export interface FeatureModule<C = unknown> {

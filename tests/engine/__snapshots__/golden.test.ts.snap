@@ -9426,6 +9426,2336 @@ exports[`golden rounds: cluster-7x7 > seed 20 1`] = `
 }
 `;
 
+exports[`golden rounds: hold-win-5x3 > seed 1 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L5",
+        "H3",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L4",
+        "L4",
+        "CASH",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L3",
+        "L5",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H1",
+        "L4",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L5",
+        "L4",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "cells": [
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 1,
+          "row": 2,
+          "value": 3,
+        },
+      ],
+      "feature": "holdAndWin",
+      "kind": "cash",
+      "t": "cellValues",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L5",
+      "H3",
+      "H1",
+    ],
+    [
+      "L4",
+      "L4",
+      "CASH",
+    ],
+    [
+      "L3",
+      "L5",
+      "L3",
+    ],
+    [
+      "H1",
+      "L4",
+      "H2",
+    ],
+    [
+      "L5",
+      "L4",
+      "L2",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 2 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L4",
+        "CASH",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L5",
+        "L3",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L2",
+        "H4",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H3",
+        "L4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L1",
+        "L5",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "cells": [
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 0,
+          "row": 1,
+          "value": 2,
+        },
+      ],
+      "feature": "holdAndWin",
+      "kind": "cash",
+      "t": "cellValues",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L4",
+      "CASH",
+      "H3",
+    ],
+    [
+      "L5",
+      "L3",
+      "H2",
+    ],
+    [
+      "L2",
+      "H4",
+      "H1",
+    ],
+    [
+      "H3",
+      "L4",
+      "L4",
+    ],
+    [
+      "L1",
+      "L5",
+      "L1",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 3 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "H4",
+        "L5",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "CASH",
+        "L5",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L2",
+        "CASH",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L2",
+        "WILD",
+        "WILD",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L4",
+        "CASH",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "cells": [
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 1,
+          "row": 0,
+          "value": 2,
+        },
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 2,
+          "row": 1,
+          "value": 3,
+        },
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 4,
+          "row": 1,
+          "value": 2,
+        },
+      ],
+      "feature": "holdAndWin",
+      "kind": "cash",
+      "t": "cellValues",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 4.3,
+        "count": 4,
+        "direction": "ltr",
+        "kind": "line",
+        "lineIndex": 14,
+        "payX": 86,
+        "positions": [
+          [
+            0,
+            1,
+          ],
+          [
+            1,
+            1,
+          ],
+          [
+            2,
+            2,
+          ],
+          [
+            3,
+            1,
+          ],
+        ],
+        "symbolId": "L5",
+      },
+    },
+    {
+      "amount": 4.3,
+      "t": "totalWin",
+      "x": 4.3,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "H4",
+      "L5",
+      "L3",
+    ],
+    [
+      "CASH",
+      "L5",
+      "L4",
+    ],
+    [
+      "L2",
+      "CASH",
+      "L5",
+    ],
+    [
+      "L2",
+      "WILD",
+      "WILD",
+    ],
+    [
+      "L4",
+      "CASH",
+      "L1",
+    ],
+  ],
+  "totalWin": 4.3,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 4 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L2",
+        "L1",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "H4",
+        "L2",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L2",
+        "L4",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L2",
+        "L4",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "CASH",
+        "H4",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "cells": [
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 4,
+          "row": 0,
+          "value": 1,
+        },
+      ],
+      "feature": "holdAndWin",
+      "kind": "cash",
+      "t": "cellValues",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.85,
+        "count": 3,
+        "direction": "ltr",
+        "kind": "line",
+        "lineIndex": 3,
+        "payX": 17,
+        "positions": [
+          [
+            0,
+            0,
+          ],
+          [
+            1,
+            1,
+          ],
+          [
+            2,
+            2,
+          ],
+        ],
+        "symbolId": "L2",
+      },
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.85,
+        "count": 3,
+        "direction": "ltr",
+        "kind": "line",
+        "lineIndex": 11,
+        "payX": 17,
+        "positions": [
+          [
+            0,
+            0,
+          ],
+          [
+            1,
+            1,
+          ],
+          [
+            2,
+            0,
+          ],
+        ],
+        "symbolId": "L2",
+      },
+    },
+    {
+      "amount": 1.7,
+      "t": "totalWin",
+      "x": 1.7,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L2",
+      "L1",
+      "H1",
+    ],
+    [
+      "H4",
+      "L2",
+      "H1",
+    ],
+    [
+      "L2",
+      "L4",
+      "L2",
+    ],
+    [
+      "L2",
+      "L4",
+      "L5",
+    ],
+    [
+      "CASH",
+      "H4",
+      "H3",
+    ],
+  ],
+  "totalWin": 1.7,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 5 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "H2",
+        "H2",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L2",
+        "L4",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "H2",
+        "L2",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L1",
+        "L4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L2",
+        "L5",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "H2",
+      "H2",
+      "L5",
+    ],
+    [
+      "L2",
+      "L4",
+      "H3",
+    ],
+    [
+      "H2",
+      "L2",
+      "H1",
+    ],
+    [
+      "L1",
+      "L4",
+      "L4",
+    ],
+    [
+      "L2",
+      "L5",
+      "L5",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 6 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "H3",
+        "L2",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L1",
+        "L5",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "CASH",
+        "H4",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H4",
+        "CASH",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L2",
+        "CASH",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "cells": [
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 2,
+          "row": 0,
+          "value": 3,
+        },
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 3,
+          "row": 1,
+          "value": 5,
+        },
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 4,
+          "row": 1,
+          "value": 2,
+        },
+      ],
+      "feature": "holdAndWin",
+      "kind": "cash",
+      "t": "cellValues",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.85,
+        "count": 3,
+        "direction": "ltr",
+        "kind": "line",
+        "lineIndex": 2,
+        "payX": 17,
+        "positions": [
+          [
+            0,
+            2,
+          ],
+          [
+            1,
+            2,
+          ],
+          [
+            2,
+            2,
+          ],
+        ],
+        "symbolId": "L1",
+      },
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.85,
+        "count": 3,
+        "direction": "ltr",
+        "kind": "line",
+        "lineIndex": 18,
+        "payX": 17,
+        "positions": [
+          [
+            0,
+            2,
+          ],
+          [
+            1,
+            0,
+          ],
+          [
+            2,
+            2,
+          ],
+        ],
+        "symbolId": "L1",
+      },
+    },
+    {
+      "amount": 1.7,
+      "t": "totalWin",
+      "x": 1.7,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "H3",
+      "L2",
+      "L1",
+    ],
+    [
+      "L1",
+      "L5",
+      "L1",
+    ],
+    [
+      "CASH",
+      "H4",
+      "L1",
+    ],
+    [
+      "H4",
+      "CASH",
+      "L4",
+    ],
+    [
+      "L2",
+      "CASH",
+      "H3",
+    ],
+  ],
+  "totalWin": 1.7,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 7 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L2",
+        "L4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L2",
+        "L5",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L4",
+        "L3",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L2",
+        "L5",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L3",
+        "L3",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L2",
+      "L4",
+      "L4",
+    ],
+    [
+      "L2",
+      "L5",
+      "L4",
+    ],
+    [
+      "L4",
+      "L3",
+      "H1",
+    ],
+    [
+      "L2",
+      "L5",
+      "L3",
+    ],
+    [
+      "L3",
+      "L3",
+      "L2",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 8 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L1",
+        "L3",
+        "CASH",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L4",
+        "H3",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L4",
+        "L2",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L3",
+        "L1",
+        "CASH",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L3",
+        "L3",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "cells": [
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 0,
+          "row": 2,
+          "value": 2,
+        },
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 3,
+          "row": 2,
+          "value": 1,
+        },
+      ],
+      "feature": "holdAndWin",
+      "kind": "cash",
+      "t": "cellValues",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L1",
+      "L3",
+      "CASH",
+    ],
+    [
+      "L4",
+      "H3",
+      "L4",
+    ],
+    [
+      "L4",
+      "L2",
+      "L1",
+    ],
+    [
+      "L3",
+      "L1",
+      "CASH",
+    ],
+    [
+      "L3",
+      "L3",
+      "L4",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 9 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L3",
+        "CASH",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L4",
+        "CASH",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L5",
+        "L1",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L5",
+        "CASH",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "CASH",
+        "H2",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "cells": [
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 0,
+          "row": 1,
+          "value": 3,
+        },
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 1,
+          "row": 1,
+          "value": 2,
+        },
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 3,
+          "row": 1,
+          "value": 1,
+        },
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 4,
+          "row": 0,
+          "value": 10,
+        },
+      ],
+      "feature": "holdAndWin",
+      "kind": "cash",
+      "t": "cellValues",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L3",
+      "CASH",
+      "H3",
+    ],
+    [
+      "L4",
+      "CASH",
+      "H4",
+    ],
+    [
+      "L5",
+      "L1",
+      "H2",
+    ],
+    [
+      "L5",
+      "CASH",
+      "L5",
+    ],
+    [
+      "CASH",
+      "H2",
+      "H3",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 10 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L2",
+        "L4",
+        "CASH",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "WILD",
+        "L2",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L5",
+        "H1",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L2",
+        "L1",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L1",
+        "L3",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "cells": [
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 0,
+          "row": 2,
+          "value": 1,
+        },
+      ],
+      "feature": "holdAndWin",
+      "kind": "cash",
+      "t": "cellValues",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L2",
+      "L4",
+      "CASH",
+    ],
+    [
+      "WILD",
+      "L2",
+      "L5",
+    ],
+    [
+      "L5",
+      "H1",
+      "L1",
+    ],
+    [
+      "L2",
+      "L1",
+      "H3",
+    ],
+    [
+      "L1",
+      "L3",
+      "L1",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 11 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L1",
+        "CASH",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L4",
+        "L3",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "CASH",
+        "L1",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L4",
+        "L3",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "H1",
+        "H3",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "cells": [
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 0,
+          "row": 1,
+          "value": 3,
+        },
+        {
+          "jackpot": "MINI",
+          "label": "MINI",
+          "reel": 2,
+          "row": 0,
+          "value": 20,
+        },
+      ],
+      "feature": "holdAndWin",
+      "kind": "cash",
+      "t": "cellValues",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L1",
+      "CASH",
+      "L3",
+    ],
+    [
+      "L4",
+      "L3",
+      "L1",
+    ],
+    [
+      "CASH",
+      "L1",
+      "L2",
+    ],
+    [
+      "L4",
+      "L3",
+      "L4",
+    ],
+    [
+      "H1",
+      "H3",
+      "L5",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 12 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L4",
+        "L5",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "H2",
+        "H1",
+        "CASH",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L3",
+        "L5",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H3",
+        "L4",
+        "CASH",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L3",
+        "L5",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "cells": [
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 1,
+          "row": 2,
+          "value": 1,
+        },
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 3,
+          "row": 2,
+          "value": 1,
+        },
+      ],
+      "feature": "holdAndWin",
+      "kind": "cash",
+      "t": "cellValues",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L4",
+      "L5",
+      "L2",
+    ],
+    [
+      "H2",
+      "H1",
+      "CASH",
+    ],
+    [
+      "L3",
+      "L5",
+      "L1",
+    ],
+    [
+      "H3",
+      "L4",
+      "CASH",
+    ],
+    [
+      "L3",
+      "L5",
+      "L1",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 13 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "CASH",
+        "L4",
+        "CASH",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L3",
+        "L4",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L2",
+        "CASH",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H4",
+        "L2",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L2",
+        "H2",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "cells": [
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 0,
+          "row": 0,
+          "value": 1,
+        },
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 0,
+          "row": 2,
+          "value": 2,
+        },
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 2,
+          "row": 1,
+          "value": 2,
+        },
+      ],
+      "feature": "holdAndWin",
+      "kind": "cash",
+      "t": "cellValues",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "CASH",
+      "L4",
+      "CASH",
+    ],
+    [
+      "L3",
+      "L4",
+      "L2",
+    ],
+    [
+      "L2",
+      "CASH",
+      "L3",
+    ],
+    [
+      "H4",
+      "L2",
+      "L1",
+    ],
+    [
+      "L2",
+      "H2",
+      "L1",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 14 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L1",
+        "L2",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "H1",
+        "L2",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L2",
+        "H3",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L5",
+        "H4",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L2",
+        "CASH",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "cells": [
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 4,
+          "row": 1,
+          "value": 1,
+        },
+      ],
+      "feature": "holdAndWin",
+      "kind": "cash",
+      "t": "cellValues",
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.85,
+        "count": 3,
+        "direction": "ltr",
+        "kind": "line",
+        "lineIndex": 13,
+        "payX": 17,
+        "positions": [
+          [
+            0,
+            1,
+          ],
+          [
+            1,
+            1,
+          ],
+          [
+            2,
+            0,
+          ],
+        ],
+        "symbolId": "L2",
+      },
+    },
+    {
+      "t": "win",
+      "win": {
+        "amount": 0.85,
+        "count": 3,
+        "direction": "ltr",
+        "kind": "line",
+        "lineIndex": 14,
+        "payX": 17,
+        "positions": [
+          [
+            0,
+            1,
+          ],
+          [
+            1,
+            1,
+          ],
+          [
+            2,
+            2,
+          ],
+        ],
+        "symbolId": "L2",
+      },
+    },
+    {
+      "amount": 1.7,
+      "t": "totalWin",
+      "x": 1.7,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L1",
+      "L2",
+      "H2",
+    ],
+    [
+      "H1",
+      "L2",
+      "H1",
+    ],
+    [
+      "L2",
+      "H3",
+      "L2",
+    ],
+    [
+      "L5",
+      "H4",
+      "L5",
+    ],
+    [
+      "L2",
+      "CASH",
+      "L2",
+    ],
+  ],
+  "totalWin": 1.7,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 15 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L2",
+        "L5",
+        "CASH",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "CASH",
+        "L2",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "H1",
+        "L1",
+        "H2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L3",
+        "L2",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L1",
+        "L2",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "cells": [
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 0,
+          "row": 2,
+          "value": 1,
+        },
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 1,
+          "row": 0,
+          "value": 5,
+        },
+      ],
+      "feature": "holdAndWin",
+      "kind": "cash",
+      "t": "cellValues",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L2",
+      "L5",
+      "CASH",
+    ],
+    [
+      "CASH",
+      "L2",
+      "H1",
+    ],
+    [
+      "H1",
+      "L1",
+      "H2",
+    ],
+    [
+      "L3",
+      "L2",
+      "L5",
+    ],
+    [
+      "L1",
+      "L2",
+      "L3",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 16 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "H3",
+        "L5",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L2",
+        "L2",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L4",
+        "L2",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H3",
+        "L1",
+        "L5",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L4",
+        "L2",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "H3",
+      "L5",
+      "L1",
+    ],
+    [
+      "L2",
+      "L2",
+      "L1",
+    ],
+    [
+      "L4",
+      "L2",
+      "L2",
+    ],
+    [
+      "H3",
+      "L1",
+      "L5",
+    ],
+    [
+      "L4",
+      "L2",
+      "H3",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 17 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "CASH",
+        "L2",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "L3",
+        "WILD",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "H4",
+        "L3",
+        "H4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L4",
+        "CASH",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L5",
+        "L4",
+        "L1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "cells": [
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 0,
+          "row": 0,
+          "value": 25,
+        },
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 3,
+          "row": 1,
+          "value": 2,
+        },
+      ],
+      "feature": "holdAndWin",
+      "kind": "cash",
+      "t": "cellValues",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "CASH",
+      "L2",
+      "L2",
+    ],
+    [
+      "L3",
+      "WILD",
+      "H4",
+    ],
+    [
+      "H4",
+      "L3",
+      "H4",
+    ],
+    [
+      "L4",
+      "CASH",
+      "L3",
+    ],
+    [
+      "L5",
+      "L4",
+      "L1",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 18 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L3",
+        "H4",
+        "CASH",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "H1",
+        "L5",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "CASH",
+        "H2",
+        "H1",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L4",
+        "WILD",
+        "CASH",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "H2",
+        "L5",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "cells": [
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 0,
+          "row": 2,
+          "value": 10,
+        },
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 2,
+          "row": 0,
+          "value": 2,
+        },
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 3,
+          "row": 2,
+          "value": 1,
+        },
+      ],
+      "feature": "holdAndWin",
+      "kind": "cash",
+      "t": "cellValues",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L3",
+      "H4",
+      "CASH",
+    ],
+    [
+      "H1",
+      "L5",
+      "H1",
+    ],
+    [
+      "CASH",
+      "H2",
+      "H1",
+    ],
+    [
+      "L4",
+      "WILD",
+      "CASH",
+    ],
+    [
+      "H2",
+      "L5",
+      "L3",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 19 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L1",
+        "H1",
+        "CASH",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "H1",
+        "H4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "H3",
+        "L3",
+        "CASH",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "L4",
+        "H1",
+        "L2",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L3",
+        "H3",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "cells": [
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 0,
+          "row": 2,
+          "value": 10,
+        },
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 2,
+          "row": 2,
+          "value": 10,
+        },
+      ],
+      "feature": "holdAndWin",
+      "kind": "cash",
+      "t": "cellValues",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L1",
+      "H1",
+      "CASH",
+    ],
+    [
+      "H1",
+      "H4",
+      "L4",
+    ],
+    [
+      "H3",
+      "L3",
+      "CASH",
+    ],
+    [
+      "L4",
+      "H1",
+      "L2",
+    ],
+    [
+      "L3",
+      "H3",
+      "H3",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
+exports[`golden rounds: hold-win-5x3 > seed 20 1`] = `
+{
+  "events": [
+    {
+      "t": "reelsStart",
+    },
+    {
+      "reel": 0,
+      "symbols": [
+        "L3",
+        "L3",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 1,
+      "symbols": [
+        "H4",
+        "H1",
+        "L3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 2,
+      "symbols": [
+        "L4",
+        "CASH",
+        "H3",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 3,
+      "symbols": [
+        "H4",
+        "L4",
+        "L4",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "reel": 4,
+      "symbols": [
+        "L4",
+        "L4",
+        "CASH",
+      ],
+      "t": "reelStop",
+    },
+    {
+      "cells": [
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 2,
+          "row": 1,
+          "value": 2,
+        },
+        {
+          "jackpot": undefined,
+          "label": undefined,
+          "reel": 4,
+          "row": 2,
+          "value": 1,
+        },
+      ],
+      "feature": "holdAndWin",
+      "kind": "cash",
+      "t": "cellValues",
+    },
+    {
+      "amount": 0,
+      "t": "totalWin",
+      "x": 0,
+    },
+  ],
+  "feature": undefined,
+  "grid": [
+    [
+      "L3",
+      "L3",
+      "L4",
+    ],
+    [
+      "H4",
+      "H1",
+      "L3",
+    ],
+    [
+      "L4",
+      "CASH",
+      "H3",
+    ],
+    [
+      "H4",
+      "L4",
+      "L4",
+    ],
+    [
+      "L4",
+      "L4",
+      "CASH",
+    ],
+  ],
+  "totalWin": 0,
+}
+`;
+
 exports[`golden rounds: megaways-6 > seed 1 1`] = `
 {
   "events": [

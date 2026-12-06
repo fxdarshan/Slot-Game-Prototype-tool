@@ -58,8 +58,10 @@ export type GameEvent =
   /** Multiplier values shown on cells (multiplier symbols or multiplier spots). */
   | {
       t: "cellValues";
-      kind: "symbol" | "spot";
-      cells: { reel: number; row: number; value: number }[];
+      /** symbol: multiplier symbols · spot: multiplier spots · cash: cash values (× total bet). */
+      kind: "symbol" | "spot" | "cash";
+      /** `label` replaces the value on screen (jackpot names). */
+      cells: { reel: number; row: number; value: number; label?: string }[];
       feature: string;
     }
   /** A multiplier applied to the whole spin win (e.g. multiplier symbols at the end of tumbles). */

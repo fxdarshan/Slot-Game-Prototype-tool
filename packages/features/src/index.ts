@@ -7,23 +7,22 @@ import type { FeatureRuntime } from "@sgpt/engine";
 import type { FeatureModule, PlannedFeature } from "./contract";
 import { freeSpins } from "./freeSpins";
 import { MODIFIER_MODULES } from "./modifiers";
+import { holdAndWin } from "./holdAndWin";
 
 export * from "./contract";
 export { freeSpins, FreeSpinsConfig } from "./freeSpins";
 export * from "./modifiers";
+export * from "./holdAndWin";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const FEATURE_MODULES: readonly FeatureModule<any>[] = [freeSpins, ...MODIFIER_MODULES];
+export const FEATURE_MODULES: readonly FeatureModule<any>[] = [
+  freeSpins,
+  holdAndWin,
+  ...MODIFIER_MODULES,
+];
 
 /** Modules still to come, shown in the gallery with their phase (implementation_plan.md §6–7). */
 export const PLANNED_FEATURES: readonly PlannedFeature[] = [
-  {
-    type: "holdAndWin",
-    label: "Hold & Win",
-    category: "bonus",
-    phase: 3,
-    description: "Cash symbols lock in place; respins reset when new ones land.",
-  },
   {
     type: "pickBonus",
     label: "Pick bonus",

@@ -15,6 +15,9 @@ import {
 import { useGame } from "../store/gameStore";
 import { addSpecial } from "../lib/edit";
 import { MODIFIER_EDITORS } from "./ModifierEditors";
+import { BONUS_EDITORS } from "./BonusEditors";
+
+const EDITORS = { ...MODIFIER_EDITORS, ...BONUS_EDITORS };
 
 const CAT_COLOUR: Record<string, string> = {
   core: "#94A3B8",
@@ -62,9 +65,9 @@ export function FeaturesPanel() {
               />
             </div>
             {open === f.id && f.type === "freeSpins" && <FreeSpinsEditor index={i} />}
-            {open === f.id && MODIFIER_EDITORS[f.type] && (
+            {open === f.id && EDITORS[f.type] && (
               <ModuleEditor index={i} label={m?.label ?? f.type}>
-                {MODIFIER_EDITORS[f.type]!({ index: i })}
+                {EDITORS[f.type]!({ index: i })}
               </ModuleEditor>
             )}
           </div>
@@ -87,7 +90,8 @@ export function FeaturesPanel() {
                 edit((c) => {
                   const id = m.type;
                   // Modules that need a special symbol get one if the game has none.
-                  const needs: Record<string, "wild" | "multiplier"> = {
+                  const needs: Record<string, "wild" | "multiplier" | "cash"> = {
+                    holdAndWin: "cash",
                     expandingWild: "wild",
                     stickyWild: "wild",
                     randomWilds: "wild",
