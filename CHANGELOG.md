@@ -2,6 +2,22 @@
 
 All notable changes to MockD (the slot game prototype tool). Dates are in IST.
 
+## [0.3.0-alpha.1] — 2026-12-06 · Phase 3, part 1: new mechanics
+
+### Added
+- **Cluster pays**: groups of 5+ touching symbols pay by size band; wilds join any group. Outlines and size tags on wins.
+- **MegaWays**: reels land with 2–7 symbols each spin (height odds per reel); live ways counter; symbols rescale per reel.
+- **Wild modules**: expanding wilds (on win or always), sticky wilds (stay N spins, never tumbled away), random wilds (chance, count odds, reels, no-win only).
+- **Multiplier modules**: multiplier symbols (multiply the whole spin win, or wilds that multiply their own wins) and multiplier spots (cells that grow where wins pop).
+- **Hold & Win**: cash values and jackpot labels, respins that reset, own grid size, full-grid Grand, collect sequence; cheats "Force Hold & Win" and "nearly full, 1 respin".
+- Templates: **Cluster 7×7 · Tumble**, **MegaWays 6 reels**, **Hold & Win 5×3** (all 94–97% demo RTP).
+- Simulator core package (chunked, mergeable stats with a win histogram and volatility index).
+- Each modifier can act in the base game, free spins, or both.
+
+### Changed
+- Scatter pays are now bands: 6 scatters pay the "5" value when there's no "6".
+- Reels land on the generated grid; modifiers then change it on screen (events after landing).
+
 ## [0.2.2] — 2026-12-06 · Tumble new spin, as in real tumble games
 
 ### Changed
