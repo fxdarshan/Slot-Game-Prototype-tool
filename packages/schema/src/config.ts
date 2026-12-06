@@ -106,7 +106,12 @@ export type ReelsConfig = z.infer<typeof ReelsConfig>;
 
 export const SpinConfig = z.object({
   mode: z.enum(["normal", "tumble"]).default("normal"),
-  /** Order the reels stop in. */
+  /**
+   * How a new spin looks. "reels": classic spinning reel strips. "drop": the old symbols fall out
+   * and the new ones fall straight in (tumble games). "auto": drop for tumble games, reels otherwise.
+   */
+  style: z.enum(["auto", "reels", "drop"]).default("auto"),
+  /** Order the reels stop (or drop) in. */
   stopOrder: z.enum(["ltr", "together", "random"]).default("ltr"),
   /** Slow the remaining reels when a feature is one trigger symbol away. */
   anticipation: z.boolean().default(true),
@@ -120,6 +125,12 @@ export const SpinConfig = z.object({
     .default({ maxCascades: 20, multiplierLadder: [] }),
 });
 export type SpinConfig = z.infer<typeof SpinConfig>;
+
+/** The spin style actually used ("auto" resolved). */
+export function spinStyleOf(spin: Pick<SpinConfig, "style" | "mode">): "reels" | "drop" {
+  if (spin.style === "auto") return spin.mode === "tumble" ? "drop" : "reels";
+  return spin.style;
+}
 
 /** A feature module switched on for this game. Its config is checked by the module's own schema. */
 export const FeatureInstance = z.object({
@@ -140,6 +151,13 @@ export const TimingProfile = z.object({
   spinSpeed: z.number().min(2).max(80).default(24),
   /** 0 = hard stop, 1 = big bounce. */
   stopBounce: z.number().min(0).max(1).default(0.4),
+  /**
+   * Drop style: time for one symbol to fall a full reel. The new column rides directly on top of
+   * the old one, so as old symbols leave the bottom, new ones fill in from above.
+   */
+  dropMs: z.number().min(50).max(3000).default(420),
+  /** Drop style: delay between symbols in the falling stack (bottom first). */
+  dropRowStaggerMs: z.number().min(0).max(300).default(30),
   /** Extra spin time per reel while anticipating a feature. */
   anticipationMs: z.number().min(0).max(5000).default(1200),
   /** Time all wins are shown together before cycling. */

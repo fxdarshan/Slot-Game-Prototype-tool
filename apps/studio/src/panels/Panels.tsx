@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DEFAULT_LAYOUT, rowsOf, waysCount } from "@sgpt/schema";
+import { DEFAULT_LAYOUT, rowsOf, spinStyleOf, waysCount } from "@sgpt/schema";
 import {
   Button,
   Card,
@@ -486,6 +486,7 @@ function SpinPanel() {
     edit((c) => (c.presentation.timing[k] = v), `timing.${k}`);
   const [ladder, setLadder] = useState(d.spin.tumble.multiplierLadder.join(", "));
   const tumbleIssues = useIssues(["spin", "tumble"]);
+  const style = spinStyleOf(d.spin);
   return (
     <>
       <Field label="Spin type">
@@ -577,18 +578,28 @@ function SpinPanel() {
         checked={d.spin.anticipation}
         onChange={(v) => edit((c) => (c.spin.anticipation = v))}
       />
-      <SectionLabel>Reel timing</SectionLabel>
+      <Field
+        label="New spin style"
+        hint={
+          style === "drop"
+            ? "Old symbols fall out and new ones fall straight in, column by column — the tumble-game look."
+            : "Classic spinning reel strips that stop one by one."
+        }
+      >
+        <Segmented
+          label="New spin style"
+          value={d.spin.style}
+          onChange={(v) => edit((c) => (c.spin.style = v))}
+          options={[
+            { value: "auto", label: `Auto (${d.spin.mode === "tumble" ? "drop" : "reels"})` },
+            { value: "reels", label: "Spin reels" },
+            { value: "drop", label: "Drop" },
+          ]}
+        />
+      </Field>
+      <SectionLabel>{style === "drop" ? "Drop timing" : "Reel timing"}</SectionLabel>
       <Slider
-        label="Spin time before first stop"
-        value={t.spinDurationMs}
-        min={0}
-        max={3000}
-        step={50}
-        unit=" ms"
-        onChange={set("spinDurationMs")}
-      />
-      <Slider
-        label="Stop stagger between reels"
+        label={style === "drop" ? "Delay between reels" : "Stop stagger between reels"}
         value={t.reelStopStaggerMs}
         min={0}
         max={800}
@@ -596,33 +607,67 @@ function SpinPanel() {
         unit=" ms"
         onChange={set("reelStopStaggerMs")}
       />
-      <Slider
-        label="Spin speed"
-        value={t.spinSpeed}
-        min={4}
-        max={60}
-        step={1}
-        unit=" sym/s"
-        onChange={set("spinSpeed")}
-      />
-      <Slider
-        label="Stop bounce"
-        value={t.stopBounce}
-        min={0}
-        max={1}
-        step={0.05}
-        unit=""
-        onChange={set("stopBounce")}
-      />
-      <Slider
-        label="Wind-up before spinning"
-        value={t.windUpMs}
-        min={0}
-        max={500}
-        step={10}
-        unit=" ms"
-        onChange={set("windUpMs")}
-      />
+      {style === "drop" ? (
+        <>
+          <Slider
+            label="Drop time"
+            value={t.dropMs}
+            min={50}
+            max={1500}
+            step={10}
+            unit=" ms"
+            onChange={set("dropMs")}
+          />
+          <Slider
+            label="Delay between symbols"
+            value={t.dropRowStaggerMs}
+            min={0}
+            max={200}
+            step={5}
+            unit=" ms"
+            onChange={set("dropRowStaggerMs")}
+          />
+        </>
+      ) : (
+        <>
+          <Slider
+            label="Spin time before first stop"
+            value={t.spinDurationMs}
+            min={0}
+            max={3000}
+            step={50}
+            unit=" ms"
+            onChange={set("spinDurationMs")}
+          />
+          <Slider
+            label="Spin speed"
+            value={t.spinSpeed}
+            min={4}
+            max={60}
+            step={1}
+            unit=" sym/s"
+            onChange={set("spinSpeed")}
+          />
+          <Slider
+            label="Stop bounce"
+            value={t.stopBounce}
+            min={0}
+            max={1}
+            step={0.05}
+            unit=""
+            onChange={set("stopBounce")}
+          />
+          <Slider
+            label="Wind-up before spinning"
+            value={t.windUpMs}
+            min={0}
+            max={500}
+            step={10}
+            unit=" ms"
+            onChange={set("windUpMs")}
+          />
+        </>
+      )}
       {d.spin.anticipation && (
         <Slider
           label="Anticipation per reel"

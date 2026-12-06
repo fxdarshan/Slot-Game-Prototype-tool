@@ -6,6 +6,7 @@ import { classic5x3Lines, tumble6x5 } from "@sgpt/templates";
 import {
   cellY,
   computeLayout,
+  dropLandMs,
   DESIGN,
   DESIGNS,
   fitToViewport,
@@ -148,5 +149,33 @@ describe("round plans", () => {
     expect(tierFor(12, tiers)).toBe("big");
     expect(tierFor(30, tiers)).toBe("mega");
     expect(tierFor(80, tiers)).toBe("epic");
+  });
+});
+
+describe("drop-style spins (tumble games)", () => {
+  const t = compileGame(mustParseConfig({ ...tumble6x5, features: [] }));
+  const r = runSpin(t, { totalBet: 1, seed: 4 });
+  const p = planSpin(r, info({ rowsOf: t.rowsOf, tumble: true, style: "drop" }));
+
+  it("starts dropping at once (no spin phase) and staggers reels", () => {
+    expect(p.outStartMs[0]).toBe(0);
+    expect(p.outStartMs[1]! - p.outStartMs[0]!).toBe(timing.reelStopStaggerMs);
+    expect(p.segments[0]!.id).toBe("stop");
+    expect(p.segments[0]!.label).toBe("Symbols drop ×6");
+  });
+
+  it("a reel lands one stack-fall after it starts", () => {
+    for (let reel = 0; reel < 6; reel++) {
+      expect(p.landMs[reel]! - p.outStartMs[reel]!).toBe(dropLandMs(5, timing));
+    }
+  });
+
+  it("anticipating reels hold their old symbols until their turn", () => {
+    const g = compileGame(mustParseConfig({ ...classic5x3Lines, features: [] }));
+    const nm = runSpin(g, { totalBet: 1, seed: 3, forcedGrid: nearMissGrid(g, "SCAT", 3, 3) });
+    const q = planSpin(nm, info({ style: "drop", anticipation: { symbolId: "SCAT", needed: 3 } }));
+    expect(q.anticipating.length).toBeGreaterThan(0);
+    const last = q.anticipating[q.anticipating.length - 1]!;
+    expect(q.outStartMs[last]).toBeGreaterThanOrEqual(timing.anticipationMs);
   });
 });

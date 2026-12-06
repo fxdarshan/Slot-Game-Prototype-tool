@@ -39,7 +39,8 @@ export class Reel {
     this.glow.visible = false;
     this.view.addChild(this.glow, this.strip, mask);
     this.strip.mask = mask;
-    for (let i = 0; i < rows + 2; i++) {
+    // Enough sprites for a full column leaving while a full column arrives (drop style).
+    for (let i = 0; i < rows * 2 + 2; i++) {
       const s = new Sprite();
       s.anchor.set(0.5);
       this.pool.push(s);
@@ -169,6 +170,57 @@ export class Reel {
       });
       tl.to(this, { p: approach, duration: Math.max(0, approach - this.p) / v, ease: "none" });
       tl.to(this, { p: target, duration: settleMs(t) / 1000, ease });
+      this.motion = tl;
+    });
+  }
+
+  /**
+   * Drop style (tumble games): the reel's new column rides directly on top of the old one and the
+   * whole stack falls one reel height, bottom symbol first. Old symbols leave through the bottom as
+   * new ones fill in from above, so the reel is never empty.
+   */
+  dropSpin(symbols: string[], t: TimingProfile): Promise<void> {
+    this.kill();
+    this.resetEffects();
+    this.frozen = true;
+    const old = this.rowSprites.slice(0, this.rows).filter(Boolean) as Sprite[];
+    const free = this.pool.filter((s) => !old.includes(s));
+    const fall = this.rows * this.pitch;
+    const y = (row: number) => row * this.pitch + this.cell / 2;
+    const rowOf = (s: Sprite) => Math.round((s.y - this.cell / 2) / this.pitch);
+    const stagger = t.dropRowStaggerMs / 1000;
+    const dur = t.dropMs / 1000;
+    const next: Sprite[] = [];
+    return new Promise((resolve) => {
+      const tl = gsap.timeline({
+        onComplete: () => {
+          const m = Math.round(this.p / this.pitch);
+          symbols.forEach((id, r) => this.content.set(m - r, id));
+          for (const s of old) s.visible = false;
+          this.rowSprites = next;
+          this.frozen = false;
+          this.render(true);
+          this.land();
+          resolve();
+        },
+      });
+      // Stack order, bottom first: old rows (bottom → top), then new rows (bottom → top).
+      old.forEach((s) => {
+        const k = this.rows - 1 - rowOf(s);
+        tl.to(s, { y: s.y + fall, duration: dur, ease: "power2.in" }, k * stagger);
+      });
+      symbols.forEach((id, r) => {
+        const s = free[r]!;
+        s.texture = this.art.texture(id);
+        this.fit(s);
+        s.alpha = 1;
+        s.visible = true;
+        s.x = this.cell / 2;
+        s.y = y(r) - fall;
+        next[r] = s;
+        const k = this.rows + (this.rows - 1 - r);
+        tl.to(s, { y: y(r), duration: dur, ease: "power2.in" }, k * stagger);
+      });
       this.motion = tl;
     });
   }

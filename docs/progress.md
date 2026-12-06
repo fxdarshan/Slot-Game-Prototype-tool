@@ -6,6 +6,7 @@ One line per merged task. Newest first.
 
 | Date | Task | Notes |
 |---|---|---|
+| 2026-12-06 | Fix 0.2.1 | Darshan reported that tumble spins left the reels blank for a frame or two before new symbols dropped. Added a drop spin (old and new symbols fall as one stack per reel) plus a spin style setting and drop timings (D19). Checked with a frame-by-frame capture: no column is ever empty. |
 | 2026-12-06 | P2-WP11 | 4 browser tests: shell; MVP flow (wizard → edit grid → add symbol → force free spins → export → play the export); tumble + near miss + big win + art drop; autosave + .slotproj round trip. Help dialog. |
 | 2026-12-06 | P2-WP10 | Autosave to IndexedDB (waits for commit), recent projects, `.slotproj` zip save/open, duplicate as variation, undo/redo (Ctrl+Z/Y, slider drags merged), single-file playable export (reviewer/clean) with size shown; storage-off fallback message. |
 | 2026-12-06 | P2-WP9 | Cheats: force free spins (module cheat), near miss, big win and mega win (seed search), paint a grid; replay; speed ¼×–Turbo; pause; safe-area and phone-crop overlays. |

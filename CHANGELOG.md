@@ -2,6 +2,14 @@
 
 All notable changes to MockD (the slot game prototype tool). Dates are in IST.
 
+## [0.2.1] — 2026-12-06 · Tumble spin fix
+
+### Fixed
+- **Tumble games: no more blank reels on a new spin.** A tumble game's new spin used the classic spinning-strip motion. The old symbols scrolled off, and for a moment the reels showed nothing before the new symbols arrived. Tumble games now use a **drop** spin: each reel's new column sits directly on top of the old one, and the whole stack falls together. Old symbols leave through the bottom while new ones fill in from above, reel by reel, so a reel is never empty.
+
+### Added
+- Spin panel → **New spin style**: Auto (drop for tumble games, spinning reels otherwise), Spin reels, or Drop. Drop has its own timing: delay between reels, drop time, and delay between symbols.
+
 ## [0.2.0] — 2026-12-06 · Phase 2: MVP, "See it spin"
 
 ### Added

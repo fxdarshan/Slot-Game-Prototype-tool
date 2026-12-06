@@ -8,7 +8,13 @@ import {
   type Texture,
 } from "pixi.js";
 import { gsap } from "gsap";
-import type { CompiledGame, LayoutZones, PresentationConfig, TimingProfile } from "@sgpt/schema";
+import {
+  spinStyleOf,
+  type CompiledGame,
+  type LayoutZones,
+  type PresentationConfig,
+  type TimingProfile,
+} from "@sgpt/schema";
 import type { Cell, RoundResult, SpinResult, Win } from "@sgpt/engine";
 import { emptyAssets, type LoadedAssets } from "./assets";
 import {
@@ -269,6 +275,7 @@ export async function createPresenter(
     rowsOf: game.rowsOf,
     timing,
     stopOrder: game.config.spin.stopOrder,
+    style: spinStyleOf(game.config.spin),
     anticipation: game.config.spin.anticipation ? options.anticipation : undefined,
     tumble: game.spinMode === "tumble",
     tiers: pres.winTiers,
@@ -475,7 +482,8 @@ export async function createPresenter(
     const first = landedGrid(result);
     const a = info().anticipation;
 
-    reels.forEach((r) => r.start(timing));
+    const dropStyle = info().style === "drop";
+    if (!dropStyle) reels.forEach((r) => r.start(timing));
     // Anticipation glow on reels that spin on.
     if (plan.anticipating.length) {
       const startGlow =
@@ -487,9 +495,15 @@ export async function createPresenter(
     }
     await Promise.all(
       reels.map(async (reel, i) => {
-        await wait(plan.stopStartMs[i]!);
-        if (!alive(gen)) return;
-        await reel.stop(first[i]!, timing);
+        if (dropStyle) {
+          await wait(plan.outStartMs[i]!);
+          if (!alive(gen)) return;
+          await reel.dropSpin(first[i]!, timing);
+        } else {
+          await wait(plan.stopStartMs[i]!);
+          if (!alive(gen)) return;
+          await reel.stop(first[i]!, timing);
+        }
         // Trigger symbols pulse as they land while anticipating.
         if (a && plan.anticipating.length && alive(gen)) {
           first[i]!.forEach((s, row) => {

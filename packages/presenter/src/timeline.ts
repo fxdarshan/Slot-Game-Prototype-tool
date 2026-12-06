@@ -20,6 +20,8 @@ export interface PlanInfo {
   rowsOf: number[];
   timing: TimingProfile;
   stopOrder: "ltr" | "together" | "random";
+  /** "reels": spinning strips; "drop": old symbols fall out, new ones fall in. Default "reels". */
+  style?: "reels" | "drop";
   /** Trigger symbol and count for anticipation (off when undefined). */
   anticipation?: { symbolId: string; needed: number };
   tumble: boolean;
@@ -33,7 +35,9 @@ export interface PlanInfo {
 export interface SpinPlan {
   /** Reels in the order they stop. */
   order: number[];
-  /** Per reel (by reel index): when it begins to stop and when it has landed. */
+  /** Drop style, per reel: when its stack (old symbols, then new ones on top) starts to fall. 0 for spinning reels. */
+  outStartMs: number[];
+  /** Per reel (by reel index): when it begins to stop (or new symbols begin to fall in) and when it has landed. */
   stopStartMs: number[];
   landMs: number[];
   /** Reels that spin on in anticipation of a feature. */
@@ -79,6 +83,11 @@ export function stopOrderFor(reels: number, order: PlanInfo["stopOrder"], seed: 
   return list;
 }
 
+/** Drop style: time from a reel's stack starting to fall until its new symbols have landed. */
+export function dropLandMs(rows: number, t: TimingProfile): number {
+  return t.dropMs + (rows * 2 - 1) * t.dropRowStaggerMs + 120;
+}
+
 export function tumbleStepMs(t: TimingProfile): number {
   return t.tumbleWinMs + t.tumbleRemoveMs + t.tumbleDropMs;
 }
@@ -92,8 +101,10 @@ export function planSpin(
   const reels = info.rowsOf.length;
   const grid = landedGrid(result);
   const order = stopOrderFor(reels, info.stopOrder, result.seed);
-  const base = t.windUpMs + t.spinDurationMs;
+  const drop = info.style === "drop";
+  const base = drop ? 0 : t.windUpMs + t.spinDurationMs;
   const stopStartMs = new Array<number>(reels).fill(0);
+  const outStartMs = new Array<number>(reels).fill(0);
   const anticipating: number[] = [];
   let seen = 0;
   let prev = 0;
@@ -105,10 +116,14 @@ export function planSpin(
       start = Math.max(start, prev + t.anticipationMs);
     }
     stopStartMs[reel] = start;
+    // Drop style: the old and new symbols fall as one stack, so the reel is never empty.
+    outStartMs[reel] = drop ? start : 0;
     prev = start;
     if (a) seen += grid[reel]?.filter((s) => s === a.symbolId).length ?? 0;
   });
-  const landMs = stopStartMs.map((s, r) => s + stopTravelMs(info.rowsOf[r]!, t));
+  const landMs = stopStartMs.map(
+    (s, r) => s + (drop ? dropLandMs(info.rowsOf[r]!, t) : stopTravelMs(info.rowsOf[r]!, t)),
+  );
   const winsStartMs = Math.max(...landMs);
   const tumbleSteps = result.events.filter((e) => e.t === "cascadeRemove").length;
   const tumbleMs = tumbleSteps * tumbleStepMs(t);
@@ -121,29 +136,34 @@ export function planSpin(
   const readyMs = winsStartMs + tumbleMs + showAll;
 
   const first = Math.min(...stopStartMs);
-  const segments: TimelineSegment[] = [
-    {
-      id: "spin",
-      label: "Reels spin",
-      detail: `${Math.round(first)} ms`,
-      startMs: 0,
-      durationMs: first,
-      kind: "spin",
-    },
-    {
-      id: "stop",
-      label: `Reels stop ×${reels}`,
-      detail: `${Math.round(winsStartMs - first)} ms · ${info.stopOrder === "together" ? "together" : `${t.reelStopStaggerMs} ms stagger`}${
-        info.stopOrder === "random" ? " · random order" : ""
-      }`,
-      startMs: first,
-      durationMs: winsStartMs - first,
-      kind: anticipating.length ? "anticipation" : "stop",
-    },
-  ];
+  const order_ = `${info.stopOrder === "together" ? "together" : `${t.reelStopStaggerMs} ms stagger`}${
+    info.stopOrder === "random" ? " · random order" : ""
+  }`;
+  const reach: TimelineSegment = {
+    id: "stop",
+    label: drop ? `Symbols drop ×${reels}` : `Reels stop ×${reels}`,
+    detail: `${Math.round(winsStartMs - first)} ms · ${order_}`,
+    startMs: first,
+    durationMs: winsStartMs - first,
+    kind: anticipating.length ? "anticipation" : "stop",
+  };
   if (anticipating.length) {
-    segments[1]!.label = `Stops + anticipation ×${anticipating.length}`;
+    reach.label = `${drop ? "Drops" : "Stops"} + anticipation ×${anticipating.length}`;
   }
+  // Drop style has no free-spinning phase: the stack starts falling at once.
+  const segments: TimelineSegment[] = drop
+    ? [reach]
+    : [
+        {
+          id: "spin",
+          label: "Reels spin",
+          detail: `${Math.round(first)} ms`,
+          startMs: 0,
+          durationMs: first,
+          kind: "spin",
+        },
+        reach,
+      ];
   if (tumbleSteps > 0) {
     segments.push({
       id: "tumble",
@@ -173,7 +193,17 @@ export function planSpin(
       kind: "idle",
     });
   }
-  return { order, stopStartMs, landMs, anticipating, winsStartMs, tumbleSteps, readyMs, segments };
+  return {
+    order,
+    outStartMs,
+    stopStartMs,
+    landMs,
+    anticipating,
+    winsStartMs,
+    tumbleSteps,
+    readyMs,
+    segments,
+  };
 }
 
 export function tierFor(x: number, tiers: PlanInfo["tiers"]): RoundPlan["tier"] {
