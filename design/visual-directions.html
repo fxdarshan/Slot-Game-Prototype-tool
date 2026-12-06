@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MockD — Visual Directions</title>
+<style>
+  /* ---------- Direction tokens ---------- */
+  .dir-a { /* Midnight Studio */
+    --bg:#0B0F17; --surface:#121826; --surface-2:#1A2233; --surface-3:#232D42; --border:#2A3550;
+    --text:#E6ECF5; --muted:#8A96AD; --dim:#5D6880;
+    --accent:#3DD6F5; --accent-ink:#04222B; --accent-2:#7C8CFF;
+    --stage:#070A10; --stage-frame:#1E2A40;
+    --radius:12px; --radius-sm:8px; --glow:0 0 0 1px rgba(61,214,245,.35), 0 6px 24px rgba(61,214,245,.12);
+    --font:"Inter","Segoe UI",system-ui,sans-serif; --head-weight:600; --tracking:0;
+  }
+  .dir-b { /* Neon Casino */
+    --bg:#0E0818; --surface:#170F27; --surface-2:#211636; --surface-3:#2C1E47; --border:#3B2A5E;
+    --text:#F4EEFF; --muted:#A898C8; --dim:#6E5F8E;
+    --accent:#F5C04A; --accent-ink:#2A1B00; --accent-2:#FF4FB8;
+    --stage:#08040F; --stage-frame:#3B2A5E;
+    --radius:16px; --radius-sm:10px; --glow:0 0 0 1px rgba(245,192,74,.45), 0 0 28px rgba(255,79,184,.22);
+    --font:"Poppins","Segoe UI",system-ui,sans-serif; --head-weight:700; --tracking:.02em;
+  }
+  .dir-c { /* Graphite Pro */
+    --bg:#141416; --surface:#1C1C1F; --surface-2:#232327; --surface-3:#2C2C31; --border:#36363C;
+    --text:#ECECEE; --muted:#9A9AA3; --dim:#66666E;
+    --accent:#FF6B4A; --accent-ink:#2B0A02; --accent-2:#4AA8FF;
+    --stage:#0C0C0D; --stage-frame:#2C2C31;
+    --radius:6px; --radius-sm:4px; --glow:0 0 0 1px rgba(255,107,74,.5);
+    --font:"Inter","Segoe UI",system-ui,sans-serif; --head-weight:600; --tracking:0;
+  }
+  /* Feature category colours (shared) */
+  :root { --cat-core:#94A3B8; --cat-modifier:#A78BFA; --cat-fs:#38BDF8; --cat-bonus:#F472B6; --cat-jackpot:#FACC15; --cat-cluster:#34D399; }
+
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#05070B; color:#E6ECF5; font-family:"Segoe UI",system-ui,sans-serif; }
+  .picker { position:sticky; top:0; z-index:10; display:flex; gap:12px; align-items:center; padding:14px 20px; background:#05070Bee; backdrop-filter:blur(6px); border-bottom:1px solid #1d2433; flex-wrap:wrap; }
+  .picker h1 { font-size:15px; font-weight:600; margin-right:12px; color:#c9d3e6; }
+  .picker button { border:1px solid #2a3550; background:#111723; color:#c9d3e6; padding:8px 14px; border-radius:999px; cursor:pointer; font:inherit; font-size:14px; }
+  .picker button.on { background:#E6ECF5; color:#0B0F17; border-color:#E6ECF5; }
+  .picker .note { margin-left:auto; font-size:13px; color:#7e8aa3; }
+  .desc { max-width:1440px; margin:18px auto 0; padding:0 20px; font-size:14px; color:#9aa6bd; line-height:1.6; }
+  .desc b { color:#E6ECF5; }
+
+  /* ---------- Studio mock ---------- */
+  .studio { font-family:var(--font); background:var(--bg); color:var(--text); max-width:1440px; margin:16px auto 40px; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; display:grid; grid-template-columns:64px 300px 1fr 280px; grid-template-rows:56px 1fr 120px; height:820px; }
+  .top { grid-column:1/-1; display:flex; align-items:center; gap:14px; padding:0 16px; background:var(--surface); border-bottom:1px solid var(--border); }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:var(--head-weight); letter-spacing:var(--tracking); }
+  .logo-mark { width:28px; height:28px; border-radius:var(--radius-sm); background:linear-gradient(135deg,var(--accent),var(--accent-2)); display:grid; place-items:center; color:var(--accent-ink); font-weight:800; font-size:13px; }
+  .proj { padding:6px 12px; border-radius:var(--radius-sm); background:var(--surface-2); color:var(--text); font-size:14px; }
+  .chip { font-size:12px; padding:4px 10px; border-radius:999px; background:var(--surface-3); color:var(--muted); }
+  .spacer { flex:1; }
+  .icon-btn { width:34px; height:34px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--surface-2); color:var(--muted); display:grid; place-items:center; font-size:15px; }
+  .btn { padding:8px 14px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-size:14px; font-family:inherit; }
+  .btn.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:600; }
+
+  .rail { grid-row:2/4; background:var(--surface); border-right:1px solid var(--border); display:flex; flex-direction:column; align-items:center; gap:6px; padding-top:10px; }
+  .rail-item { width:48px; padding:7px 0 6px; border-radius:var(--radius-sm); display:flex; flex-direction:column; align-items:center; gap:3px; color:var(--dim); font-size:9.5px; }
+  .rail-item svg { width:20px; height:20px; }
+  .rail-item.on { background:var(--surface-3); color:var(--accent); box-shadow:var(--glow); }
+
+  .drawer { grid-row:2/4; background:var(--surface); border-right:1px solid var(--border); padding:18px; overflow:hidden; display:flex; flex-direction:column; gap:18px; }
+  .drawer h2 { font-size:18px; font-weight:var(--head-weight); letter-spacing:var(--tracking); }
+  .drawer .sub { font-size:13px; color:var(--muted); margin-top:4px; }
+  .field label { display:block; font-size:12px; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:.06em; }
+  .stepper { display:flex; align-items:center; background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-sm); overflow:hidden; }
+  .stepper span { flex:1; text-align:center; font-size:18px; font-weight:600; }
+  .stepper b { width:40px; height:40px; display:grid; place-items:center; color:var(--muted); background:var(--surface-3); font-weight:400; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .seg { display:flex; background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:3px; gap:3px; }
+  .seg span { flex:1; text-align:center; padding:8px 0; font-size:13px; border-radius:calc(var(--radius-sm) - 2px); color:var(--muted); }
+  .seg span.on { background:var(--accent); color:var(--accent-ink); font-weight:600; }
+  .toggle-row { display:flex; justify-content:space-between; align-items:center; font-size:14px; }
+  .toggle { width:38px; height:22px; border-radius:999px; background:var(--accent); position:relative; }
+  .toggle::after { content:""; position:absolute; right:3px; top:3px; width:16px; height:16px; border-radius:50%; background:var(--accent-ink); }
+  .toggle.off { background:var(--surface-3); }
+  .toggle.off::after { left:3px; right:auto; background:var(--muted); }
+  .hint { font-size:12.5px; color:var(--muted); line-height:1.5; background:var(--surface-2); border-radius:var(--radius-sm); padding:10px 12px; border-left:3px solid var(--accent); }
+  .lines-mini { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
+  .lines-mini i { height:26px; border-radius:4px; background:var(--surface-2); border:1px solid var(--border); position:relative; }
+  .lines-mini i::after { content:""; position:absolute; left:4px; right:4px; top:50%; height:2px; background:var(--lc,#888); transform:translateY(var(--ly,0)) rotate(var(--lr,0deg)); }
+
+  .stage-wrap { grid-row:2; background:var(--stage); display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; gap:16px; }
+  .stage-label { position:absolute; top:12px; left:14px; font-size:12px; color:var(--dim); }
+  .stage-tools { position:absolute; top:10px; right:12px; display:flex; gap:6px; }
+  .stage-tools span { font-size:12px; padding:4px 8px; border-radius:var(--radius-sm); background:var(--surface-2); color:var(--muted); border:1px solid var(--border); }
+  .game { width:640px; aspect-ratio:16/9; border-radius:var(--radius-sm); background:repeating-linear-gradient(45deg,#1a1f29 0 14px,#161a22 14px 28px); border:1px dashed #3b4252; position:relative; display:flex; align-items:center; justify-content:center; }
+  .zone-tag { position:absolute; font-size:10px; color:#8c95a6; background:#0c0f14cc; padding:2px 6px; border-radius:3px; }
+  .logo-zone { position:absolute; top:12px; left:50%; transform:translateX(-50%); width:180px; height:34px; border:1px dashed #5a6377; border-radius:4px; display:grid; place-items:center; font-size:11px; color:#8c95a6; }
+  .frame { padding:10px; background:#232833; border:2px solid #4a5263; border-radius:10px; margin-top:20px; }
+  .grid { display:grid; grid-template-columns:repeat(5,64px); grid-template-rows:repeat(3,64px); gap:6px; position:relative; }
+  .tile { border-radius:8px; display:grid; place-items:center; position:relative; }
+  .tile svg { width:100%; height:100%; }
+  .winline { position:absolute; inset:0; pointer-events:none; z-index:2; }
+  .hud { display:flex; align-items:center; gap:28px; color:var(--muted); font-size:13px; }
+  .hud b { display:block; color:var(--text); font-size:17px; }
+  .spin { width:58px; height:58px; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:grid; place-items:center; font-size:24px; box-shadow:var(--glow); }
+
+  .right { grid-row:2/4; grid-column:4; background:var(--surface); border-left:1px solid var(--border); padding:18px; display:flex; flex-direction:column; gap:18px; }
+  .right h3 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:600; }
+  .cheat { display:flex; align-items:center; gap:10px; padding:10px 12px; background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-sm); font-size:14px; }
+  .dot { width:10px; height:10px; border-radius:50%; flex:none; }
+  .rec { display:flex; align-items:center; justify-content:center; gap:8px; padding:10px; border-radius:var(--radius-sm); border:1px solid #f871714d; color:#fca5a5; font-size:14px; background:#f8717114; }
+  .rec i { width:10px; height:10px; border-radius:50%; background:#f87171; }
+
+  .timeline { grid-row:3; grid-column:3; background:var(--surface); border-top:1px solid var(--border); padding:12px 16px; display:flex; flex-direction:column; gap:10px; }
+  .tl-head { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); }
+  .tl { display:flex; gap:3px; height:44px; }
+  .tl div { border-radius:var(--radius-sm); padding:6px 8px; font-size:11px; color:#0B0F17; font-weight:600; overflow:hidden; white-space:nowrap; display:flex; flex-direction:column; justify-content:center; }
+  .tl div small { font-weight:500; opacity:.75; }
+  .tl-scrub { height:4px; background:var(--surface-3); border-radius:2px; position:relative; }
+  .tl-scrub::after { content:""; position:absolute; left:0; width:38%; top:0; bottom:0; background:var(--accent); border-radius:2px; }
+
+  .swatches { max-width:1440px; margin:-24px auto 40px; padding:0 20px; display:flex; gap:10px; flex-wrap:wrap; }
+  .sw { display:flex; align-items:center; gap:8px; font-size:12px; color:#9aa6bd; background:#0c1018; border:1px solid #1d2433; border-radius:8px; padding:6px 10px 6px 6px; }
+  .sw i { width:22px; height:22px; border-radius:5px; border:1px solid #ffffff22; }
+</style>
+</head>
+<body>
+  <div class="picker">
+    <h1>MockD · Visual directions</h1>
+    <button data-dir="a" class="on">A · Midnight Studio</button>
+    <button data-dir="b">B · Neon Casino</button>
+    <button data-dir="c">C · Graphite Pro</button>
+    <span class="note">Phase 0 · WP2 — pick one to lock the design tokens</span>
+  </div>
+
+  <p class="desc" id="desc"></p>
+
+  <div class="studio dir-a" id="studio">
+    <!-- Top bar -->
+    <div class="top">
+      <div class="logo"><div class="logo-mark">M</div>MockD</div>
+      <div class="proj">The Lost Gold Train · v3</div>
+      <span class="chip">Template: Classic 5×3 lines</span>
+      <div class="spacer"></div>
+      <div class="icon-btn" title="Undo">↶</div>
+      <div class="icon-btn" title="Redo">↷</div>
+      <button class="btn">Save</button>
+      <button class="btn primary">Share / Export</button>
+    </div>
+
+    <!-- Left rail -->
+    <div class="rail" id="rail"></div>
+
+    <!-- Drawer: Grid panel -->
+    <div class="drawer">
+      <div>
+        <h2>Grid</h2>
+        <div class="sub">Set the reel area. You can also drag the handles on the stage.</div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Reels</label><div class="stepper"><b>−</b><span>5</span><b>+</b></div></div>
+        <div class="field"><label>Rows</label><div class="stepper"><b>−</b><span>3</span><b>+</b></div></div>
+      </div>
+      <div class="field"><label>Pay system</label>
+        <div class="seg"><span class="on">Lines</span><span>Ways</span><span>Cluster</span><span>Mega</span></div>
+      </div>
+      <div class="field"><label>Lines · 20</label>
+        <div class="lines-mini">
+          <i style="--lc:#38BDF8"></i><i style="--lc:#F472B6;--ly:-8px"></i><i style="--lc:#34D399;--ly:8px"></i><i style="--lc:#FACC15;--lr:18deg"></i><i style="--lc:#A78BFA;--lr:-18deg"></i>
+        </div>
+      </div>
+      <div class="toggle-row">Pay both ways <span class="toggle off"></span></div>
+      <div class="toggle-row">Show all lines on stage <span class="toggle"></span></div>
+      <div class="hint">Tip: click cells on the stage to draw a new line. Lines that leave the grid are highlighted in red.</div>
+    </div>
+
+    <!-- Stage -->
+    <div class="stage-wrap">
+      <div class="stage-label">Live game · 1920×1080 · Greybox look</div>
+      <div class="stage-tools"><span>16:9</span><span>Safe area</span><span>Colour-coded</span></div>
+      <div class="game">
+        <span class="zone-tag" style="left:8px;top:8px">BACKGROUND</span>
+        <div class="logo-zone">LOGO</div>
+        <div class="frame">
+          <div class="grid" id="grid">
+            <svg class="winline" viewBox="0 0 344 204" preserveAspectRatio="none"><polyline points="32,32 102,102 172,172 242,102 312,32" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="hud">
+        <div>Balance<b>1,000.00</b></div>
+        <div>Bet<b>1.00</b></div>
+        <div class="spin">↻</div>
+        <div>Win<b style="color:var(--accent)">12.50</b></div>
+        <div>Auto<b>Off</b></div>
+      </div>
+    </div>
+
+    <!-- Right: test panel -->
+    <div class="right">
+      <h3>Test & review</h3>
+      <div class="cheat"><span class="dot" style="background:var(--cat-fs)"></span>Force Free Spins</div>
+      <div class="cheat"><span class="dot" style="background:var(--cat-core)"></span>Force near miss</div>
+      <div class="cheat"><span class="dot" style="background:var(--cat-jackpot)"></span>Force big win (50–100×)</div>
+      <div class="cheat"><span class="dot" style="background:var(--cat-bonus)"></span>Paint a grid…</div>
+      <div class="field"><label>Speed</label><div class="seg"><span>¼×</span><span>½×</span><span class="on">1×</span><span>2×</span><span>Turbo</span></div></div>
+      <div class="toggle-row">Safe-area overlay <span class="toggle"></span></div>
+      <div class="toggle-row">Device frame <span class="toggle off"></span></div>
+      <div class="rec"><i></i>Record next sequence</div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline">
+      <div class="tl-head"><span>Event timeline · last spin · seed 48211</span><span>Total 3.4 s</span></div>
+      <div class="tl">
+        <div style="flex:2;background:#94A3B8">Reels start<small>200 ms</small></div>
+        <div style="flex:5;background:#7C8CFF">Reels stop ×5<small>1,000 ms · 120 ms stagger</small></div>
+        <div style="flex:6;background:var(--accent)">Line win ×2<small>1,200 ms</small></div>
+        <div style="flex:4;background:#FACC15">Count-up<small>800 ms</small></div>
+        <div style="flex:1;background:#34D399">Idle<small>…</small></div>
+      </div>
+      <div class="tl-scrub"></div>
+    </div>
+  </div>
+
+  <div class="swatches" id="swatches"></div>
+
+<script>
+  const DIRS = {
+    a: { name: "A · Midnight Studio",
+         desc: "<b>Midnight Studio</b> — calm charcoal and navy, with a cyan accent and soft rounded cards. It feels like a modern creative app (Figma or Unity dark). The game stays the brightest thing on screen. <b>Recommended</b>, because it keeps attention on the stage and reads well during long review sessions.",
+         sw: [["Background","#0B0F17"],["Surface","#121826"],["Surface 2","#1A2233"],["Border","#2A3550"],["Text","#E6ECF5"],["Muted","#8A96AD"],["Accent","#3DD6F5"],["Accent 2","#7C8CFF"]] },
+    b: { name: "B · Neon Casino",
+         desc: "<b>Neon Casino</b> — deep purple-black, with gold and magenta accents, glow and big rounded corners. It feels like a game itself, which is fun for demos and clients. The risk is that the UI competes with the slot art for attention.",
+         sw: [["Background","#0E0818"],["Surface","#170F27"],["Surface 2","#211636"],["Border","#3B2A5E"],["Text","#F4EEFF"],["Muted","#A898C8"],["Accent","#F5C04A"],["Accent 2","#FF4FB8"]] },
+    c: { name: "C · Graphite Pro",
+         desc: "<b>Graphite Pro</b> — neutral graphite, a coral accent, tight corners and a dense, flat layout. It feels like a pro animation tool (Spine, After Effects). It is the most neutral backdrop for judging colour, but the least friendly for first-time users.",
+         sw: [["Background","#141416"],["Surface","#1C1C1F"],["Surface 2","#232327"],["Border","#36363C"],["Text","#ECECEE"],["Muted","#9A9AA3"],["Accent","#FF6B4A"],["Accent 2","#4AA8FF"]] },
+  };
+
+  // Left rail
+  const NAV = [
+    ["Basics","M4 6h16M4 12h16M4 18h10"],["Grid","M4 4h16v16H4zM4 10h16M4 15h16M9 4v16M15 4v16"],
+    ["Symbols","M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"],["Paytable","M4 5h16v14H4zM4 10h16M10 5v14"],
+    ["Maths","M5 19V9M10 19V5M15 19v-7M20 19v-4"],["Spin","M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"],
+    ["Features","M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"],["Look","M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-1.4-1.2-1.6-1.2-2.8 0-.9.7-1.7 1.7-1.7H17a4 4 0 0 0 4-4C21 6.3 17 3 12 3z"],
+    ["Assets","M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4"],
+  ];
+  document.getElementById("rail").innerHTML = NAV.map(([n,d],i)=>
+    `<div class="rail-item ${i===1?"on":""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${d}"/></svg>${n}</div>`).join("");
+
+  // Greybox placeholder tiles
+  const shape = (k,fill,stroke)=>{
+    if(k==="star") return `<polygon points="32,6 39,24 58,24 43,36 49,55 32,44 15,55 21,36 6,24 25,24" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+    if(k==="diamond") return `<polygon points="32,5 59,32 32,59 5,32" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+    return `<rect x="4" y="4" width="56" height="56" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+  };
+  const T = { L1:["box","#4a515e"],L2:["box","#4a515e"],L3:["box","#4a515e"],L4:["box","#4a515e"],
+              H1:["box","#7d8697"],H2:["box","#7d8697"],H3:["box","#7d8697"],WILD:["star","#d9dde5"],SCAT:["diamond","#b9bfcb"] };
+  const G = ["H1","L2","H3","L1","SCAT", "L3","H1","L1","H2","L4", "WILD","L2","WILD","L3","L2"];
+  const win = new Set(["0","6","12"]); // H1 · H1 · WILD on a V line = 3 of a kind
+  document.getElementById("grid").insertAdjacentHTML("afterbegin", G.map((s,i)=>{
+    const [k,f]=T[s]; const dark = f==="#d9dde5"||f==="#b9bfcb";
+    return `<div class="tile"><svg viewBox="0 0 64 64">${shape(k,f, win.has(String(i))?"var(--accent)":"#2b313b")}
+      <text x="32" y="${k==="star"?40:37}" text-anchor="middle" font-size="${k==="star"?9:s.length>2?11:15}" font-weight="700" font-family="Segoe UI, system-ui" fill="${dark?"#1b1f27":"#f1f3f7"}">${s}</text></svg></div>`;
+  }).join(""));
+
+  function setDir(d){
+    const st=document.getElementById("studio"); st.className="studio dir-"+d;
+    document.querySelectorAll(".picker button").forEach(b=>b.classList.toggle("on",b.dataset.dir===d));
+    document.getElementById("desc").innerHTML = DIRS[d].desc;
+    document.getElementById("swatches").innerHTML = DIRS[d].sw.map(([n,c])=>`<span class="sw"><i style="background:${c}"></i>${n} ${c}</span>`).join("");
+  }
+  document.querySelectorAll(".picker button").forEach(b=>b.onclick=()=>setDir(b.dataset.dir));
+  setDir("a");
+</script>
+</body>
+</html>
